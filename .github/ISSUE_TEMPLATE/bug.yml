@@ -1,0 +1,30 @@
+name: Bug
+description: Quelque chose ne marche pas
+title: "Bug : "
+labels: [bug]
+body:
+  - type: textarea
+    id: quoi
+    attributes:
+      label: Que se passe-t-il ?
+      description: Ce que tu as fait, ce que tu attendais, ce que tu as vu.
+    validations:
+      required: true
+  - type: input
+    id: machine
+    attributes:
+      label: Ta machine
+      placeholder: Windows 11 ou Linux, carte graphique, version de VISE
+    validations:
+      required: true
+  - type: textarea
+    id: verifier
+    attributes:
+      label: Ce que dit « python teuf.py verifier »
+      description: Remplace ton nom d'utilisateur s'il apparaît dans les chemins.
+      render: text
+  - type: textarea
+    id: journal
+    attributes:
+      label: Les lignes de vise.log qui contiennent « teuf »
+      render: text

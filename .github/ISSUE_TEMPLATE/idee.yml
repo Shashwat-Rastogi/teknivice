@@ -1,0 +1,19 @@
+name: Idée
+description: Une galère de teuf, un bout d'histoire, une envie
+title: "Idée : "
+labels: [idée]
+body:
+  - type: textarea
+    id: idee
+    attributes:
+      label: Raconte
+      description: Ce qui arrive, et ce que le joueur peut y faire.
+    validations:
+      required: true
+  - type: dropdown
+    id: ou
+    attributes:
+      label: Ça va où ?
+      options: [Mode libre, Mode partie, Mode histoire, Lumières et mapping, Je ne sais pas]
+    validations:
+      required: true

@@ -1,0 +1,34 @@
+name: Morceau libre
+description: Proposer un morceau sous licence libre
+title: "Morceau : "
+labels: [musique]
+body:
+  - type: markdown
+    attributes:
+      value: "Ne joins pas le fichier. « Free download » ne suffit pas : il faut une licence écrite."
+  - type: input
+    id: morceau
+    attributes:
+      label: Artiste et titre
+    validations:
+      required: true
+  - type: input
+    id: lien
+    attributes:
+      label: Lien vers la page où la licence est écrite
+    validations:
+      required: true
+  - type: dropdown
+    id: licence
+    attributes:
+      label: Licence
+      options: [CC0, CC BY, CC BY-SA, "C'est mon morceau, je choisis avec vous"]
+    validations:
+      required: true
+  - type: dropdown
+    id: ambiance
+    attributes:
+      label: Ambiance
+      options: [tribe, tekno, acid, melo]
+    validations:
+      required: true

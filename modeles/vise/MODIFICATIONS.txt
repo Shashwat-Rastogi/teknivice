@@ -1,0 +1,4 @@
+Copie de scripts/stream-prop de VISE 1.0.1 (MIT, voir LICENSE), avec deux changements dans drawable_write.py :
+- une couleur par sommet (Mesh.col), pour les faisceaux qui s'effacent ;
+- pas de boîte par pièce quand le modèle n'a qu'une pièce (elle écrasait la suite).
+dgtex.py et ttpf.py viennent de scripts/stream-texture (même version) ; dgtex.py cherche rhash.py dans son propre dossier.

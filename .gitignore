@@ -1,0 +1,22 @@
+# ta musique : jamais en ligne
+musique/*
+!musique/LISEZMOI.md
+mod/teuf/
+mod/lib/teuf_morceaux.luau
+*.wav
+*.mp3
+*.flac
+
+# fabriqué ici, avec des bouts de fichiers du jeu dedans : jamais en ligne
+construit/
+*.zdr
+*.ztyp
+*.dgtex
+
+# propre à chaque machine
+reglages.json
+perso/
+graphify-out/
+__pycache__/
+.pytest_cache/
+.venv/
