@@ -22,7 +22,7 @@ jobs:
           cache-dependency-path: requirements-dev.txt
       - run: pip install -r requirements-dev.txt
       - run: python -m pytest
-      - run: python teuf.py apercu "MT-130"
+      - run: python teuf.py apercu "Kick 12"
       # l'installation en un double-clic : prépare Python et répond, sans le jeu
       - if: runner.os == 'Windows'
         shell: cmd
