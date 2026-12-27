@@ -6,6 +6,8 @@
 
 ![Une teuf dans une clairière, la nuit : le mur, la déco mappée, la régie face au mur](docs/images/jeu_ouverture.jpg)
 
+> **Inspiré par [Pose ton son](https://posetonson.com)**, le jeu de free party gratuit dans le navigateur. Sans lui, ce mod n'existerait pas : [va y jouer](#merci-à-pose-ton-son).
+
 > **C'est un début.** Le mode libre et les murs tournent en jeu. Le mode partie est codé et testé hors du jeu, pas encore joué. Le mode histoire n'est qu'un plan pour l'instant. L'état exact est [plus bas](#où-on-en-est).
 
 ## Ce que fait le mod
@@ -55,10 +57,10 @@ Relance le jeu, va sur un terrain plat, appuie sur **F5**. Le pas à pas est dan
 
 | Quoi | État |
 | :--- | :--- |
-| Mode libre : mur Ksam Ostranyt, teknival, DJ, régie, lumières, mapping, fumée | joué en jeu |
+| Mode libre : mur de Ksam Ostranyt, teknival, DJ, régie, lumières, mapping, fumée | joué en jeu |
 | Mode partie : argent, public, police, soucis, achats | codé et testé hors du jeu, à jouer |
 | Radio du jeu quand on n'a pas mis de musique | codée et testée hors du jeu, à écouter en jeu |
-| Mode histoire : tutoriel, camtar, transport, bar, équipe | [écrit sur le papier](docs/histoire.md), à coder |
+| Mode histoire : tutoriel, camtar, transport, bar, équipe | [écrit sur le papier](docs/histoire.md), à coder ; son décor, la teuf de Ksam Ostranyt, tourne déjà |
 | Windows | commandes prévues pour, **pas encore essayées** : développé sous Linux |
 
 La suite est dans la [feuille de route](docs/feuille-de-route.md).
@@ -75,9 +77,16 @@ Avec Python seul, sans le jeu, `python teuf.py apercu` dessine déjà tous les c
 - **Aucun fichier de GTA VI.** Les modèles 3D sont fabriqués chez toi, à partir de ton propre jeu. Ne partage pas les fichiers fabriqués : ils contiennent des morceaux du jeu.
 - **Aucun moyen d'avoir le jeu**, et rien pour le jeu en ligne : c'est un mod solo.
 
-## Merci et mentions
+## Merci à Pose ton son
 
-- L'idée de départ vient du jeu **Pose ton son** (posetonson.com). Ce projet n'y est pas affilié et n'en reprend ni code ni image.
+L'idée vient de là. [**Pose ton son**](https://posetonson.com) est un jeu gratuit, dans le navigateur, sur ordi comme sur téléphone : tu choisis ton coin sur la vraie carte, tu achètes ton matos, tu charges le camion, tu montes et tu branches ton mur, puis le public arrive. Plus de 180 appareils de sono, des camions, la météo, les voisins, et une vraie documentation sur la free party.
+
+C'est un énorme travail, fait par quelqu'un qui connaît le sujet, et c'est en y jouant qu'est venue l'envie de vivre la même chose dans GTA VI. Le nom « Pose ta teuf » et les « galettes » du mode partie sont des clins d'œil. **Si ce mod te plaît, commence par jouer à [Pose ton son](https://posetonson.com/jeu) et parles-en autour de toi.**
+
+Les deux projets sont séparés : celui-ci n'est pas un produit officiel de Pose ton son, et n'en reprend ni le code, ni les modèles 3D, ni les images.
+
+## Mentions
+
 - **Ksam Ostranyt** est un vrai sound system : le premier mur du mod est le sien.
 - **VISE** (letilav0) fait tourner le mod ; une partie de ses outils est copiée dans `modeles/vise/`, sous licence MIT.
 - **OpenRAGE** lit les fichiers du jeu.

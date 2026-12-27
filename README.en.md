@@ -6,6 +6,8 @@
 
 ![A free party in a clearing at night](docs/images/jeu_ouverture.jpg)
 
+> **Inspired by [Pose ton son](https://posetonson.com)**, a free party game you can play for free in your browser, also in English. This mod would not exist without it: if you like the idea, go play it first. The two projects are separate, and no code, 3D model or image was taken from it.
+
 > **Early days.** Free mode and the speaker walls run in game. Career mode is coded and tested outside the game, not played yet. Story mode is only a plan.
 
 ## What it does
@@ -43,4 +45,4 @@ Developed on Linux. The commands are meant to work on Windows too, but nobody ha
 
 No music, no GTA VI files, no way to get the game, nothing for online play. The 3D models are built on your machine from your own copy of the game: do not share the built files.
 
-Free fan project, not affiliated with Rockstar Games, Take-Two Interactive, the speaker brands or the game *Pose ton son* that inspired it. Code under [GPL-3.0](LICENSE); see [docs/licences.md](docs/licences.md).
+Free fan project, not affiliated with Rockstar Games, Take-Two Interactive, or the speaker brands. Code under [GPL-3.0](LICENSE); see [docs/licences.md](docs/licences.md).

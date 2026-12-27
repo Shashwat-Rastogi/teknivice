@@ -1,6 +1,6 @@
 # Le mode histoire
 
-> Rien de tout ça n'est encore codé. C'est le plan de départ, à discuter dans les *issues* « Idée ». Ce qui est déjà jouable est dans le [README](../README.md#où-on-en-est).
+> L'histoire n'est pas encore codée, mais son premier décor existe : **la teuf de Ksam Ostranyt, déjà jouable en mode libre, devient le tutoriel**. On garde tout, le mur, la régie façade, la déco mappée, le DJ. Le reste est le plan de départ, à discuter dans les *issues* « Idée ». Ce qui est déjà jouable est dans le [README](../README.md#où-on-en-est).
 
 **L'idée en une phrase :** tu vas à ta première teuf, chez Ksam Ostranyt, tu en ressors avec une envie, poser la tienne.
 
@@ -12,7 +12,7 @@ Le fil : tu commences sans rien, tu apprends en donnant un coup de main, puis tu
 
 Un message sur ton téléphone, un numéro à appeler, un point sur la carte au dernier moment. Tu roules de nuit, tu te gares, tu finis à pied, au son.
 
-La teuf de Ksam Ostranyt tourne déjà. Tu te balades, puis l'équipe a besoin d'un coup de main, et chaque coup de main t'apprend une chose du jeu :
+La teuf de Ksam Ostranyt tourne déjà : c'est celle que F5 monte aujourd'hui, avec sa régie façade et sa déco. Tu te balades, puis l'équipe a besoin d'un coup de main, et chaque coup de main t'apprend une chose du jeu :
 
 | On te demande | Tu apprends |
 | :--- | :--- |
@@ -76,6 +76,7 @@ L'ordre proposé : le chapitre 0 en entier d'abord, jouable du début à la fin,
 - On montre la fête, l'entraide et la débrouille. Pas de vente de drogue comme mécanique de jeu.
 - On ne donne pas de vrais lieux de teuf, ni de vrais numéros, ni de vrais noms de gens sans leur accord.
 - Un autre vrai sound system n'entre dans le jeu que s'il a dit oui.
+- Le générique remercie [Pose ton son](https://posetonson.com), qui a donné l'idée.
 - On doit pouvoir jouer sans lire : une galère se voit et s'entend avant de s'écrire.
 
 ## Questions ouvertes
