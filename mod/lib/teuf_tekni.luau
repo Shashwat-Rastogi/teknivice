@@ -27,8 +27,8 @@ local SOLID_DEPTH = 2.65
 local HEAD_TINTS = {
     portique = { "rouge", "bleu", "blanc" },
     griffe = { "violet", "ambre" },
-    mur_void = { "rouge", "blanc" }, mur_fonk = { "violet", "vert" },
-    mur_lambda = { "bleu", "blanc" }, mur_clear = { "rouge", "ambre" },
+    mur_neant = { "rouge", "blanc" }, mur_fonk = { "violet", "vert" },
+    mur_gamma = { "bleu", "blanc" }, mur_rouge = { "rouge", "ambre" },
 }
 local PORTIQUE_LASERS = { { -7.6, 1.5, 8.85 }, { 7.6, 1.5, 8.85 } }
 
@@ -163,7 +163,7 @@ function Tekni.build(center: Plan.Vec, heading: number, call: Rig.Call, ground: 
             claws += 1
         elseif place.name == "portique" then
             stage_lights(lights, rig, at, turned)
-        elseif place.name == "mur_void" or place.name == "mur_fonk" then
+        elseif place.name == "mur_neant" or place.name == "mur_fonk" then
             side_lasers += 1
             laser(lights, rig, "nappe", side_lasers, Site.world(at, turned, { 0, 0.8, Models.sizes[place.name][2] + 1.75 }), turned,
                 math.sign(place.side), { "vert", "bleu" })

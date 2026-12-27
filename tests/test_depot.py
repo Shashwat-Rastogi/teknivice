@@ -32,3 +32,9 @@ def test_rien_de_trop_gros(suivis):
 def test_aucun_dossier_personnel(suivis):
     textes = [f for f in suivis if f.suffix not in ('.png', '.jpg') and f != Path(__file__).resolve()]
     assert [(f.name, m.group()) for f in textes for m in [PERSO.search(f.read_text(encoding='utf-8'))] if m] == []
+
+
+def test_les_caissons_personnels_restent_sur_la_machine(suivis):
+    assert [str(f) for f in suivis if f.relative_to(RACINE).parts[0] == 'perso'] == []
+    ignore = subprocess.run(['git', 'check-ignore', '-q', 'perso/caissons_perso.py'], cwd=RACINE)
+    assert ignore.returncode == 0

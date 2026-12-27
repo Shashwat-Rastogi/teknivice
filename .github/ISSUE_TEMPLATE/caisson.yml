@@ -21,7 +21,7 @@ body:
     id: source
     attributes:
       label: D'où viennent ces cotes ?
-      description: Mètre ruban, fiche constructeur, plan gratuit... Mets le lien si tu l'as. Pas de plan payant ou privé.
+      description: Mètre ruban ou fiche constructeur, avec le lien. Pour un plan, même gratuit, donne sa licence ou l'accord de l'auteur. Jamais de plan payant ou privé.
     validations:
       required: true
   - type: textarea

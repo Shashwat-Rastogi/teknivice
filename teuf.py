@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pose ta teuf : une seule commande pour tout.
+"""Teknivice : une seule commande pour tout.
 
     python teuf.py              installe le mod en posant les questions une par une
     python teuf.py verifier     ce qui est réglé, ce qui manque

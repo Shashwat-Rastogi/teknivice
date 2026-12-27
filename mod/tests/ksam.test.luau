@@ -20,9 +20,9 @@ end)
 
 T.test("les deux jeux de têtes existent", function()
     T.equal(Ksam.key(), Models.names.mur_ksam)
-    Ksam.tops = "t24n"
+    Ksam.tops = "double12"
     T.truthy(Ksam.key() ~= Models.names.mur_ksam)
-    Ksam.tops = "tms4"
+    Ksam.tops = "turbine4"
 end)
 
 T.test("le mapping n'allume qu'un motif, et rien pendant le calage ou une coupure", function()

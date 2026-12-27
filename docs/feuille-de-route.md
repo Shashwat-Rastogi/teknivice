@@ -35,7 +35,7 @@ Une version est finie quand quelqu'un d'autre que son auteur l'a jouée du débu
 - [x] lumières, lasers et mapping calés sur la musique
 - [x] cinq moments, du calage au petit matin
 - [x] chacun met sa musique
-- [x] argent, notoriété, plaintes, police et soucis : codés et testés hors du jeu
+- [x] argent, réputation, plaintes, police et soucis : codés et testés hors du jeu
 
 ### 0.2, On peaufine
 
@@ -61,14 +61,15 @@ Une version est finie quand quelqu'un d'autre que son auteur l'a jouée du débu
 - [ ] le nom, le logo et la couleur de ton sound
 - [x] un petit mur de départ : deux vieux caissons, puis huit, puis vingt-quatre
 - [ ] les premiers [moyens de gagner de l'argent](histoire.md#gagner-sa-vie)
-- [ ] le magasin et l'occasion : du neuf cher, du vieux à réparer
+- [x] une caisse en dollars, le respect, une police sans jauge
+- [ ] du matos par les gens : récup, troc, caissons crevés à réparer
 - [ ] la [sono à régler](histoire.md#régler-la-sono), en version simple
 - [x] repérer un terrain avant d'y poser
 
 ### 0.5, Le camtar
 
 - [ ] acheter un fourgon d'occasion, puis plus grand
-- [ ] charger : la place et le poids comptent
+- [ ] charger soi-même, caisson par caisson
 - [ ] livrer jusqu'au terrain, décharger, repartir
 - [ ] pannes, embourbement, contrôles
 - [ ] le décorer, dormir dedans
@@ -115,7 +116,7 @@ Une version est finie quand quelqu'un d'autre que son auteur l'a jouée du débu
 | coder en C ou C++ | la [recherche pour le multi](multi.md) |
 | les langues | [une traduction](../CONTRIBUTING.md#traduire) : un seul fichier à remplir |
 
-Les tâches prêtes à prendre sont dans les [*issues* « help wanted »](https://github.com/mrfrenchbox/pose-ta-teuf/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22). Une idée te plaît ? Mets un 👍 dessus : ça nous aide à choisir.
+Les tâches prêtes à prendre sont dans les [*issues* « help wanted »](https://github.com/mrfrenchbox/teknivice/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22). Une idée te plaît ? Mets un 👍 dessus : ça nous aide à choisir.
 
 ## Ce qu'on ne fera pas
 

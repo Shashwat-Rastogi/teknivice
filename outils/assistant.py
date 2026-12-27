@@ -58,7 +58,7 @@ def regler(lire: Callable[[str], str]) -> None:
 
 
 def lancer(fabriquer: Callable[[], None], lire: Callable[[str], str] = input) -> int:
-    print('Pose ta teuf : installation. Ferme le jeu avant de continuer.')
+    print('Teknivice : installation. Ferme le jeu avant de continuer.')
     manquants = [m for m in ('numpy', 'PIL') if importlib.util.find_spec(m) is None]
     if manquants:
         raise SystemExit('il manque des bibliothèques Python : pip install -r requirements.txt')

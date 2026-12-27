@@ -1,10 +1,10 @@
-"""Tout ce qui brille : faisceaux de lyres, nappes laser, LED de l'anneau, stroboscopes, enseigne.
+"""Tout ce qui brille : faisceaux de lyres, nappes laser, LED de l'anneau, stroboscopes.
 
 Les faisceaux partent de l'origine et vont vers +y : le mod n'a plus qu'à les orienter.
 """
 import math
 
-from forme import Forme, texte
+from forme import Forme
 from structures import ANNEAU_R, ANNEAU_Y, ANNEAU_Z, PORTIQUE_H, PORTIQUE_Y0
 
 # rouge, vert, bleu entre 0 et 1
@@ -141,7 +141,3 @@ def strobes():
         f.boite('led', x - 0.42, x + 0.42, y, y + 0.03, PORTIQUE_H - 0.08, PORTIQUE_H + 0.10)
     return f
 
-
-def enseigne():
-    """L'enseigne, au-dessus du mur, sous l'anneau."""
-    return texte('led', 'POSE TA TEUF', 0.62, 0.25, 0.05)

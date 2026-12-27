@@ -19,20 +19,20 @@ Deroule.MOMENTS = {
     { nom = "Petit matin", debut = 7, attire = 0.8, energie = 0.6, fumee = true, retenue = 0, genres = { "melo", "acid", "tekno" }, heure = 6, jour = true, message = "Le jour se lève, les plus motivés restent" },
 } :: { Moment }
 
--- `delai` : secondes pour réagir. Si on ne fait rien : `fuite` (part du public), `morosite` (ambiance), `chaleur`, `frais`.
+-- `delai` : secondes pour réagir. Si on ne fait rien : `fuite` (part du public), `morosite` (ambiance), `tension` (voisins et police), `frais` (dollars).
 export type Souci = {
     genre: string, alerte: string, choix: string, regle: string, rate: string, delai: number,
-    coupe: boolean?, attire: number?, meteo: string?, fuite: number, morosite: number, chaleur: number, frais: number,
+    coupe: boolean?, attire: number?, meteo: string?, fuite: number, morosite: number, tension: number, frais: number,
 }
 Deroule.SOUCIS = {
     { genre = "groupe", alerte = "Le groupe a calé, plus de courant !", choix = "Relancer le groupe", regle = "Le groupe repart, le son aussi",
-        rate = "Trop long sans son, la moitié des gens est partie", delai = 45, coupe = true, fuite = 0.5, morosite = 30, chaleur = 0, frais = 0 },
+        rate = "Trop long sans son, la moitié des gens est partie", delai = 45, coupe = true, fuite = 0.5, morosite = 30, tension = 0, frais = 0 },
     { genre = "ampli", alerte = "Un ampli est en protection, il manque des basses", choix = "Changer l'ampli", regle = "Les basses sont revenues",
-        rate = "L'ampli a grillé, il faudra le remplacer", delai = 75, attire = 0.7, fuite = 0.15, morosite = 15, chaleur = 0, frais = 60 },
+        rate = "L'ampli a grillé, il faudra le remplacer", delai = 75, attire = 0.7, fuite = 0.15, morosite = 15, tension = 0, frais = 600 },
     { genre = "pluie", alerte = "Il pleut, le matos prend l'eau", choix = "Bâcher le matos", regle = "Tout est bâché, ça continue sous la pluie",
-        rate = "Le matos a pris l'eau", delai = 60, attire = 0.8, meteo = "rain", fuite = 0.2, morosite = 10, chaleur = 0, frais = 80 },
+        rate = "Le matos a pris l'eau", delai = 60, attire = 0.8, meteo = "rain", fuite = 0.2, morosite = 10, tension = 0, frais = 800 },
     { genre = "malaise", alerte = "Quelqu'un ne se sent pas bien près du mur", choix = "S'occuper de la personne", regle = "La personne va mieux, l'équipe reste avec elle",
-        rate = "Personne n'a réagi, les secours sont venus", delai = 40, fuite = 0.1, morosite = 25, chaleur = 20, frais = 0 },
+        rate = "Personne n'a réagi, les secours sont venus", delai = 40, fuite = 0.1, morosite = 25, tension = 20, frais = 0 },
 } :: { Souci }
 
 export type Suivi = { graine: number, prochain: number, genre: string?, reste: number }

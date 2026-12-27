@@ -1,5 +1,5 @@
 @echo off
-rem Installe Pose ta teuf : prepare Python a cote du projet, puis pose les questions.
+rem Installe Teknivice : prepare Python a cote du projet, puis pose les questions.
 chcp 65001 >nul
 cd /d "%~dp0"
 if not exist .venv py -3 -m venv .venv

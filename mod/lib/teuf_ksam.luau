@@ -1,5 +1,5 @@
 --!strict
--- Le mur de Ksam Ostranyt : 12 Punisher V4, deux têtes, l'ARCS Wide derrière la banderole, le pont, les lyres, les PAR,
+-- Le mur de Ksam Ostranyt : 12 kicks, deux têtes, une enceinte couchée derrière la banderole, le pont, les lyres, les PAR,
 -- deux lasers, la déco du haut avec son mapping, et la régie façade. Les formes viennent de modeles/ksam.py et deco.py.
 -- Même mode d'emploi que teuf_tekni.
 
@@ -29,10 +29,10 @@ local EXTRAS = { -- modèle, avant, droite, tour
     { "prop_am_camping_tent_l_01b", 28, 6, 15 }, { "prop_am_camping_tent_s_01a", 26, -6, 40 },
 }
 
-Ksam.tops = "tms4" -- « tms4 » (la photo) ou « t24n » (les têtes d'aujourd'hui)
+Ksam.tops = "turbine4" -- « turbine4 » (la photo) ou « double12 » (les têtes d'aujourd'hui)
 
 function Ksam.key(): string
-    return if Ksam.tops == "t24n" then Models.names.mur_ksam_t24n else Models.names.mur_ksam
+    return if Ksam.tops == "double12" then Models.names.mur_ksam_double12 else Models.names.mur_ksam
 end
 
 local function map_names(): { { string } }

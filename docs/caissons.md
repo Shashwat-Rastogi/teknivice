@@ -6,23 +6,44 @@ Dimensions en centimètres, largeur x hauteur x profondeur, **poignées et moteu
 
 | Caisson | Quoi | Dimensions | D'où viennent les cotes | Fonction |
 | :--- | :--- | :--- | :--- | :--- |
-| MHB-4818 | Basse, 46 cm | 126 x 61 x 76 | plans de Marc.O | `caissons.mhb4818` |
-| MT-130 | Tête | 58 x 68 x 72 | plans de Marc.O | `caissons.mt130` |
-| Incubus Sub | Basse Void | 152 x 70 x 124 | guide constructeur | `caissons.incubus_sub` |
-| Incubus Hyperfold | Haut-grave Void | 78 x 74 x 123 | guide constructeur | `caissons.hyperfold` |
-| Incubus Air Array | Tête Void | 94 x 123 x 83 | guide constructeur | `caissons.air_array` |
-| F221 | Basse Funktion-One, 2 x 53 cm | 173 x 58 x 87 | fiche constructeur | `caissons.f221` |
-| Resolution 5 | Tête Funktion-One | 48 x 98 x 51 | fiche constructeur | `caissons.res5` |
-| MF-15A | Haut-grave Lambda Labs, 38 cm | 66 x 38 x 87 | fiche constructeur | `caissons.mf15a` |
-| TX-3A | Tête Lambda Labs, 38 cm | 44 x 74 x 49 | fiche constructeur | `caissons.tx3a` |
-| HL121 | Basse Clear Sound, 53 cm | 141 x 68 x 135 | fiche constructeur | `caissons.hl121` |
-| Clear Sound Top | Tête pour le mur Clear Sound | 60 x 90 x 60 | **inventée**, silhouette seulement | `caissons.clear_top` |
-| Punisher V4 | Basse Soundagency | 75 x 50 x 62 | **mesurée sur photo**, profondeur estimée | `ksam.punisher` |
-| TMS4 | Tête Turbosound | 56 x 113 x 60 | **mesurée sur photo**, profondeur estimée | `ksam.tms4` |
-| T24N | Tête TW Audio, 2 x 30 cm | 44 x 71 x 44 | fiche constructeur | `ksam.t24n` |
-| ARCS Wide | Tête L-Acoustics, couchée | 76 x 36 x 45 | fiche d'un loueur | `ksam.arcs_wide` |
+| Kick 12 | Kick, 30 cm | 74 x 50 x 70 | inventé | `ksam.kick12` |
+| Basse 218 | Basse, 2 x 46 cm | 126 x 61 x 75 | inventée | `caissons.basse218` |
+| Tête 3 voies | Tête, 2 x 25 cm et un pavillon | 58 x 68 x 60 | inventée | `caissons.tete3` |
+| Rouge Tête | Tête, trois voies | 60 x 90 x 60 | inventée | `caissons.rouge_tete` |
+| Rouge Basse | Basse, 53 cm | 141 x 68 x 135 | d'après la fiche d'une Clear Sound HL121 | `caissons.rouge_basse` |
+| Néant Sub | Basse | 152 x 70 x 124 | d'après le guide d'une Void Incubus Sub | `caissons.neant_sub` |
+| Néant Pli | Haut-grave | 78 x 74 x 123 | d'après le guide d'une Void Hyperfold | `caissons.neant_pli` |
+| Néant Trompe | Tête | 94 x 123 x 83 | d'après le guide d'une Void Air Array | `caissons.neant_trompe` |
+| Fonk Basse | Basse, 2 x 53 cm | 173 x 58 x 87 | d'après la fiche d'une Funktion-One F221 | `caissons.fonk_basse` |
+| Fonk Tête | Tête | 48 x 98 x 51 | d'après la fiche d'une Funktion-One Resolution 5 | `caissons.fonk_tete` |
+| Gamma 15 | Haut-grave, 38 cm | 70 x 38 x 87 | d'après la fiche d'une Lambda Labs MF-15A | `caissons.gamma_basse` |
+| Gamma 3 | Tête, 38 cm | 44 x 74 x 49 | d'après la fiche d'une Lambda Labs TX-3A | `caissons.gamma_tete` |
+| Turbine 4 | Tête | 56 x 113 x 60 | **mesurée sur la photo** d'une Turbosound TMS4 | `ksam.turbine4` |
+| Double 12 | Tête, 2 x 30 cm | 44 x 71 x 44 | d'après la fiche d'une TW Audio T24N | `ksam.double12` |
+| Arche | Tête, couchée | 76 x 36 x 45 | d'après la fiche d'une L-Acoustics ARCS Wide | `ksam.arche` |
 
-Une cote en gras est à améliorer. Si tu as le caisson sous la main et un mètre, une *issue* « Caisson » suffit.
+**Les noms sont inventés**, comme les marques dans GTA. Aucun logo de fabricant n'est dessiné. La colonne « cotes » dit franchement de quoi chaque caisson s'inspire.
+
+## Les autorisations
+
+« Gratuit à télécharger » ne veut pas dire « libre » : ce dépôt est en GPL-3.0, donc tout ce qu'il contient peut être repris, même pour vendre. **Dans le doute, on demande à l'auteur, et on attend sa réponse.** Avoir acheté un plan donne le droit de construire le caisson, pas de le publier.
+
+Trois caissons ont été remplacés par des modèles inventés pour cette raison :
+
+- le Punisher V4, dont le plan est vendu par [Sound Agency](https://soundagency.fr/docs/punisher-v4-lupdate-dont-il-avait-besoin/) ;
+- les MHB-4818 et MT-130 de Marc.O, gratuits mais [interdits d'usage commercial sans son accord](http://hornplans.free.fr/conditions.html).
+
+Ils reviendront si leurs auteurs disent oui.
+
+### Tes propres caissons, sur ta machine
+
+Tu veux ton vrai mur dans ton jeu, sans le publier ? Crée `perso/caissons_perso.py` : git ignore ce dossier. Le fichier définit :
+
+```python
+CAISSONS = {'kick': (mon_kick, (0.70, 0.50, 0.70))}   # rôle : (fonction, (large, haut, profond))
+```
+
+Les rôles sont `kick` (le mur de Ksam), `basse` et `tete` (le grand mur). `TEKNIVICE_PUBLIC=1` ignore ce fichier, pour dessiner les images du dépôt.
 
 ## Les murs
 
@@ -30,12 +51,14 @@ Une cote en gras est à améliorer. Si tu as le caisson sous la main et un mètr
 
 | Mur | Composition | Où |
 | :--- | :--- | :--- |
-| Ksam Ostranyt | 12 Punisher V4, 2 TMS4 ou 2 T24N, 1 ARCS Wide derrière la banderole, pont, déco | `ksam.py` |
-| Marc.O | 50 MHB-4818 et 60 MT-130 | `murs.principal` |
-| Void | Incubus Sub, Hyperfold et Air Array | `murs.void` |
-| Funktion-One | F221 et Resolution 5 | `murs.fonk` |
-| Lambda Labs | MF-15A et TX-3A | `murs.lambda_labs` |
-| Clear Sound | HL121 et leurs têtes | `murs.clear` |
+| Ksam Ostranyt | 12 Kick 12, 2 Turbine 4 ou 2 Double 12, 1 Arche derrière la banderole, pont, déco | `ksam.py` |
+| Le grand mur | 50 Basse 218 et 60 Tête 3 voies | `murs.principal` |
+| Néant | Néant Sub, Pli et Trompe | `murs.neant` |
+| Fonk | Fonk Basse et Fonk Tête | `murs.fonk` |
+| Gamma | Gamma 15 et Gamma 3 | `murs.gamma` |
+| Rouge | Rouge Basse et Rouge Tête | `murs.rouge` |
+
+L'enseigne du grand mur est dans `modeles/enseignes.py` : cinq versions, `CHOIX` dit laquelle est posée.
 
 ## Ajouter un caisson
 
@@ -74,7 +97,7 @@ Les matières possibles : `noir`, `use`, `charbon`, `ardoise`, `alu`, `blanc`, `
 
 ## Ajouter un mur
 
-Dans `modeles/murs.py`, `rangees(caisson, nombre, étages, largeur, hauteur)` empile avec les petits décalages d'un vrai montage. `lambda_labs()` est un bon exemple. Il faut ensuite :
+Dans `modeles/murs.py`, `rangees(caisson, nombre, étages, largeur, hauteur)` empile avec les petits décalages d'un vrai montage. `gamma()` est un bon exemple. Il faut ensuite :
 
 1. l'ajouter à `catalogue()` dans `modeles/fabriquer.py` ;
 2. lui donner une place dans `mod/lib/teuf_site.luau` ;
@@ -84,5 +107,6 @@ Tu n'as pas le jeu ? Arrête-toi au dessin et dis-le dans ta proposition : quelq
 
 ## Ce qu'on accepte
 
-- Des dimensions et une allure générale. **Pas de plan de construction payant ou privé** recopié dans le dépôt.
+- Des dimensions extérieures et une allure générale. **Aucune cote tirée d'un plan payant ou privé**, même si tu l'as acheté.
+- Un caisson dessiné d'après un plan, seulement si sa licence permet de le republier en GPL-3.0, ou avec l'accord écrit de son auteur. Mets le lien ou l'accord dans ta proposition.
 - Des photos à toi, ou avec l'accord de la personne qui les a prises. Personne de reconnaissable dessus.

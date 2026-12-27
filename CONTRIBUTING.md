@@ -1,4 +1,4 @@
-# Participer à Pose ta teuf
+# Participer à Teknivice
 
 Bienvenue. Tu peux aider sans coder, sans le jeu, et sans être un pro du son. Français ou anglais, comme tu veux.
 
@@ -6,7 +6,7 @@ Bienvenue. Tu peux aider sans coder, sans le jeu, et sans être un pro du son. F
 
 | Tu as... | Tu peux... |
 | :--- | :--- |
-| un caisson, un plan, un mètre | ouvrir une *issue* « Caisson », ou [l'ajouter toi-même](docs/caissons.md#ajouter-un-caisson) (Python seul) |
+| un caisson et un mètre | ouvrir une *issue* « Caisson », ou [l'ajouter toi-même](docs/caissons.md#ajouter-un-caisson) (Python seul) |
 | des soirées au compteur | raconter une galère ou une bonne idée dans une *issue* « Idée » |
 | des morceaux à toi | en proposer sous licence libre, *issue* « Morceau libre » |
 | le jeu | essayer, puis dire ce qui cloche, *issue* « Bug » |
@@ -60,7 +60,7 @@ Une phrase nouvelle ou corrigée dans le code doit l'être aussi dans chaque lan
 
 - **De la musique sans licence libre écrite**, même un extrait, même « free download ».
 - **Des fichiers de GTA VI**, ou des modèles fabriqués avec `teuf.py modeles` : ils contiennent des morceaux du jeu.
-- **Des plans de caissons payants ou privés.** Les dimensions, oui.
+- **Des plans de caissons sans l'accord de leur auteur.** Même gratuits, même achetés : voir [les autorisations](docs/caissons.md#les-autorisations).
 - **Un vrai sound system sans son accord**, de vrais lieux de teuf, ou des photos où on reconnaît des gens.
 - Quoi que ce soit pour les serveurs en ligne de Rockstar.
 

@@ -2,6 +2,7 @@
 import random
 
 import caissons as c
+import chemins
 import structures
 from forme import Forme
 
@@ -74,11 +75,14 @@ def rack():
 
 
 def principal():
-    """50 MHB-4818 et 60 MT-130 : 12,3 m de large, 5,1 m de haut."""
-    f = rangees(c.mhb4818(), 10, 5, 1.22, 0.61, graine=4818)
-    f.ajoute(rangees(c.mt130(), 20, 3, 0.581, 0.683, 0.030, 130), dz=5 * 0.61, dy=-0.02)
-    bache(f, 12.1, 5 * 0.61, 5 * 0.61 + 3 * 0.683, -0.70)
-    sangles(f, 12.22, 0.80, (5 * 0.61 + 0.683 * 1.5, 5 * 0.61 + 0.683 * 2.62))
+    """50 basses et 60 têtes : 12,3 m de large, 5,1 m de haut."""
+    basse, (bl, bh, _) = chemins.caisson('basse', c.basse218, c.BASSE)
+    tete, (tl, th, _) = chemins.caisson('tete', c.tete3, c.TETE)
+    pied = 5 * bh
+    f = rangees(basse(), 10, 5, bl, bh, graine=4818)
+    f.ajoute(rangees(tete(), 20, 3, tl, th, 0.030, 130), dz=pied, dy=-0.02)
+    bache(f, 12.1, pied, pied + 3 * th, -0.59)
+    sangles(f, 12.22, 0.80, (pied + th * 1.5, pied + th * 2.62))
     for i in range(6):           # les câbles qui descendent au bord et filent vers les amplis
         s = -1 if i % 2 else 1
         x = s * (6.125 + 0.012 * i)
@@ -89,36 +93,36 @@ def principal():
     return socle(f, 12.26, 0.762)
 
 
-def void():
-    """4 piles Incubus : 12 subs, 8 Hyperfold, 4 Air Array."""
-    f = rangees(c.incubus_sub(), 4, 3, 1.479, 0.7035, 0.03, 1)
-    f.ajoute(rangees(c.hyperfold(), 8, 1, 0.738, 0.738, 0.0165, 2), dz=3 * 0.7035)
-    f.ajoute(rangees(c.air_array(), 4, 1, 0.945, 1.234, 0.564, 3), dz=3 * 0.7035 + 0.738)
+def neant():
+    """4 piles : 12 Néant Sub, 8 Néant Pli, 4 Néant Trompe."""
+    f = rangees(c.neant_sub(), 4, 3, 1.479, 0.7035, 0.03, 1)
+    f.ajoute(rangees(c.neant_pli(), 8, 1, 0.738, 0.738, 0.0165, 2), dz=3 * 0.7035)
+    f.ajoute(rangees(c.neant_trompe(), 4, 1, 0.945, 1.234, 0.564, 3), dz=3 * 0.7035 + 0.738)
     return socle(f, 6.0, 1.218), 6.0, 4.1
 
 
 def fonk():
-    """16 F221 et 24 Resolution 5."""
-    f = rangees(c.f221(), 4, 4, 1.686, 0.582, graine=5)
-    f.ajoute(rangees(c.res5(), 12, 2, 0.484, 0.975, 0.075, 6), dz=4 * 0.582)
+    """16 Fonk Basse et 24 Fonk Tête."""
+    f = rangees(c.fonk_basse(), 4, 4, 1.686, 0.582, graine=5)
+    f.ajoute(rangees(c.fonk_tete(), 12, 2, 0.484, 0.975, 0.075, 6), dz=4 * 0.582)
     bache(f, 6.6, 4 * 0.582, 4 * 0.582 + 1.95, -0.50)
     sangles(f, 6.70, 0.55, (4 * 0.582 + 0.97,))
     return socle(f, 6.75, 0.867), 6.75, 4.3
 
 
-def lambda_labs():
-    """54 MF-15A et 24 TX-3A."""
-    f = rangees(c.mf15a(), 9, 6, 0.657, 0.377, graine=7)
-    f.ajoute(rangees(c.tx3a(), 12, 2, 0.442, 0.741, 0.055, 8), dz=6 * 0.377)
+def gamma():
+    """54 Gamma 15 et 24 Gamma 3."""
+    f = rangees(c.gamma_basse(), 9, 6, 0.657, 0.377, graine=7)
+    f.ajoute(rangees(c.gamma_tete(), 12, 2, 0.442, 0.741, 0.055, 8), dz=6 * 0.377)
     bache(f, 5.8, 6 * 0.377, 6 * 0.377 + 1.48, -0.48)
     sangles(f, 5.90, 0.52, (6 * 0.377 + 0.735,))
     return socle(f, 5.95, 0.872), 5.95, 3.8
 
 
-def clear():
-    """20 HL121 et 20 têtes."""
-    f = rangees(c.hl121(), 5, 4, 1.370, 0.678, graine=9)
-    f.ajoute(rangees(c.clear_top(), 10, 2, 0.60, 0.90, 0.088, 10), dz=4 * 0.678)
+def rouge():
+    """20 Rouge Basse et 20 Rouge Tête."""
+    f = rangees(c.rouge_basse(), 5, 4, 1.370, 0.678, graine=9)
+    f.ajoute(rangees(c.rouge_tete(), 10, 2, 0.60, 0.90, 0.088, 10), dz=4 * 0.678)
     bache(f, 6.7, 4 * 0.678, 4 * 0.678 + 1.80, -0.59)
     sangles(f, 6.80, 0.64, (4 * 0.678 + 0.90,))
     return socle(f, 6.9, 1.35), 6.9, 4.55

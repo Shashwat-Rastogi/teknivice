@@ -1,5 +1,6 @@
 """Dessine une Forme dans un PNG, pour vérifier à l'œil avant d'aller dans le jeu."""
 import math
+import unicodedata
 
 import numpy as np
 from PIL import Image, ImageChops
@@ -67,6 +68,11 @@ def rendre(forme, chemin, angle=30, haut=12, large=900, hauteur=700, zoom=1.0, f
     Image.fromarray(np.clip(img, 0, 255).astype('uint8')).save(chemin)
 
 
+def sans_accents(mot):
+    """La police fournie avec Pillow n'a pas les accents."""
+    return unicodedata.normalize('NFD', mot).encode('ascii', 'ignore').decode()
+
+
 def planche(formes, chemin, colonnes=4, taille=420, **k):
     import os
     import tempfile
@@ -78,7 +84,7 @@ def planche(formes, chemin, colonnes=4, taille=420, **k):
             p = os.path.join(t, f'{i}.png')
             rendre(f, p, large=taille, hauteur=taille, **k)
             im = Image.open(p)
-            ImageDraw.Draw(im).text((8, 6), nom, fill=(0, 0, 0), font=ImageFont.load_default(18))
+            ImageDraw.Draw(im).text((8, 6), sans_accents(nom), fill=(0, 0, 0), font=ImageFont.load_default(18))
             tout_.paste(im, (i % colonnes * taille, i // colonnes * taille))
     tout_.save(chemin)
 
@@ -101,10 +107,10 @@ def murs_du_projet():
     ksam_complet = ksam.mur().ajoute(deco.mapping('contours')).ajoute(deco.mapping('logo'))
     return {'mur_ksam': (ksam_complet, vue | {'angle': 12, 'haut': 4}),
             'mur_mt': (murs.principal(), vue | {'angle': 16, 'haut': 4}),
-            'mur_void': (murs.void()[0], vue | {'angle': 16, 'haut': 4}),
+            'mur_neant': (murs.neant()[0], vue | {'angle': 16, 'haut': 4}),
             'mur_fonk': (murs.fonk()[0], vue | {'angle': 16, 'haut': 4}),
-            'mur_lambda': (murs.lambda_labs()[0], vue | {'angle': 16, 'haut': 4}),
-            'mur_clear': (murs.clear()[0], vue | {'angle': 16, 'haut': 4}),
+            'mur_gamma': (murs.gamma()[0], vue | {'angle': 16, 'haut': 4}),
+            'mur_rouge': (murs.rouge()[0], vue | {'angle': 16, 'haut': 4}),
             'regie': (regie.table(), vue | {'angle': 200, 'haut': 22, 'fond': (150, 160, 172)})}
 
 

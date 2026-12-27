@@ -31,8 +31,8 @@ La suite de cette page fait la même chose étape par étape.
 2. Récupère le projet et ses deux bibliothèques :
 
    ```sh
-   git clone https://github.com/mrfrenchbox/pose-ta-teuf.git
-   cd pose-ta-teuf
+   git clone https://github.com/mrfrenchbox/teknivice.git
+   cd teknivice
    pip install -r requirements.txt
    ```
 

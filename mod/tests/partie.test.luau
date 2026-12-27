@@ -11,7 +11,7 @@ local function tourner(etat, secondes, sur)
             vus[e.genre] = vus[e.genre] or i
             if sur then etat = sur(etat, e.genre) or etat end
         end
-        if vus.saisie then break end
+        if vus.coupee then break end
         if i % 40 == 0 then T.wait(20) end -- l'outil limite le travail par image
     end
     return etat, vus
@@ -21,30 +21,33 @@ local function force(etat, n)
     return (Partie.agir(etat, { par = "moi", genre = "force", valeur = n }))
 end
 
-T.test("une première teuf bien placée rapporte argent et notoriété", function()
+T.test("une première teuf bien placée rapporte argent et respect", function()
     local etat, vus = tourner(Partie.poser(Partie.nouvelle(), 0, 0, 160), 300)
-    T.equal(vus.saisie, nil)
+    T.equal(vus.coupee, nil)
     local suite, bilan = Partie.finir(etat, "remballe")
-    T.truthy(bilan.sommet >= 12 and bilan.sommet < 30, "public " .. bilan.sommet)
-    T.truthy(bilan.gain > 15 and bilan.noto >= 2, "gain " .. bilan.gain .. " noto " .. bilan.noto)
+    T.truthy(bilan.sommet >= 15 and bilan.sommet < 40, "public " .. bilan.sommet)
+    T.truthy(bilan.gain > 200 and bilan.respect == 9, "gain " .. bilan.gain .. " respect " .. bilan.respect)
     T.equal(suite.soiree, nil)
     T.equal(suite.carriere.teufs, 1)
 end)
 
-T.test("à fond au bord de la route, la police finit par saisir", function()
+T.test("à fond au bord de la route, la police finit par couper", function()
     local etat, vus = tourner(force(Partie.poser(Partie.nouvelle(), 0, 0, 40), 3), 900)
-    T.truthy(vus.alerte < vus.ultimatum and vus.ultimatum < vus.saisie)
-    T.equal(vus.saisie - vus.ultimatum, Partie.DELAI)
-    local _, bilan = Partie.finir(etat, "saisie")
-    T.truthy(bilan.amende > 0)
+    T.truthy(vus.voisin < vus.patrouille and vus.patrouille < vus.ordre and vus.ordre < vus.coupee)
+    T.equal(vus.coupee - vus.ordre, Partie.DELAI)
+    local suite, bilan = Partie.finir(etat, "coupee")
+    T.equal(bilan.amende, Partie.MURS[1].amende)
+    T.equal(suite.carriere.respect, 0) -- on ne descend pas sous zéro
+    local _, gros = Partie.finir({ carriere = etat.carriere, soiree = Partie.poser(Partie.lire({ version = 3, mur = 6 }), 0, 0, 40).soiree }, "coupee")
+    T.truthy(gros.amende > bilan.amende)
 end)
 
-T.test("baisser le son à temps évite la saisie", function()
+T.test("baisser le son à temps évite la coupure", function()
     local _, vus = tourner(force(Partie.poser(Partie.nouvelle(), 0, 0, 40), 3), 900, function(etat, genre)
-        return if genre == "ultimatum" then force(etat, 1) else nil
+        return if genre == "ordre" then force(etat, 1) else nil
     end)
-    T.truthy(vus.ultimatum and vus.calme)
-    T.equal(vus.saisie, nil)
+    T.truthy(vus.ordre and vus.calme)
+    T.equal(vus.coupee, nil)
 end)
 
 T.test("un spot déjà utilisé attire moins et énerve plus", function()
@@ -63,22 +66,40 @@ T.test("les fonctions ne modifient pas l'état reçu", function()
     T.equal(etat.carriere.teufs, 0)
 end)
 
-T.test("acheter demande de la notoriété, puis des galettes", function()
+T.test("acheter demande du respect, puis de l'argent", function()
     local etat = Partie.nouvelle()
     local achat = { par = "moi", genre = "acheter" }
     local _, refus = Partie.agir(etat, achat)
-    T.truthy(string.find(refus, "notoriété"))
-    etat = Partie.lire({ version = 2, noto = 10, galettes = 50 })
+    T.truthy(string.find(refus, "respect"))
+    etat = Partie.lire({ version = 3, respect = 10, caisse = 50 })
     _, refus = Partie.agir(etat, achat)
-    T.truthy(string.find(refus, "galettes"))
-    etat = Partie.agir(Partie.lire({ version = 2, noto = 10, galettes = 500 }), achat)
+    T.truthy(string.find(refus, "en caisse"))
+    etat = Partie.agir(Partie.lire({ version = 3, respect = 10, caisse = 5000 }), achat)
     T.equal(etat.carriere.mur, 2)
-    T.equal(etat.carriere.galettes, 380)
+    T.equal(etat.carriere.caisse, 3800)
 end)
 
 T.test("une partie de l'ancienne version garde son matos", function()
-    T.equal(Partie.lire({ version = 1, mur = 2 }).carriere.mur, 4) -- le mur MHB et MT
+    T.equal(Partie.lire({ version = 1, mur = 2 }).carriere.mur, 4) -- le premier grand mur
     T.equal(Partie.lire({ version = 1, mur = 1 }).carriere.mur, 3)
+    local c = Partie.lire({ version = 2, mur = 3, galettes = 250, noto = 12.5, chaleur = 40, teufs = 4 }).carriere
+    T.equal(c.mur, 3); T.equal(c.caisse, 2500); T.equal(c.respect, 12.5); T.equal(c.tension, 40); T.equal(c.teufs, 4)
+    T.equal(Partie.lire({ version = 2 }).carriere.caisse, Partie.nouvelle().carriere.caisse)
+end)
+
+T.test("le respect vient de la façon de faire, pas du monde", function()
+    local function fin(champs, comment)
+        local etat = Partie.poser(Partie.lire({ version = 3, respect = 50 }), 0, 0, 160)
+        etat.soiree.temps = 300
+        for k, v in champs do etat.soiree[k] = v end
+        local _, bilan = Partie.finir(etat, comment)
+        return bilan.respect
+    end
+    T.equal(fin({ sommet = 10 }, "remballe"), fin({ sommet = 900 }, "remballe"))
+    T.truthy(fin({ regles = 2 }, "remballe") > fin({}, "remballe"))
+    T.truthy(fin({ rates = 1 }, "remballe") < fin({}, "remballe"))
+    T.truthy(fin({ pire = 2 }, "remballe") < fin({ pire = 1 }, "remballe"))
+    T.truthy(fin({}, "coupee") < 0 and fin({}, "abandon") < fin({}, "coupee"))
 end)
 
 T.test("en jouant bien, on change de mur toutes les deux ou trois teufs au début", function()
@@ -100,22 +121,22 @@ end)
 T.test("une sauvegarde abîmée est réparée ou refusée", function()
     T.equal(Partie.lire(nil), nil)
     T.equal(Partie.lire({ version = 99 }), nil)
-    local c = Partie.lire({ version = 1, galettes = -5, noto = 0 / 0, mur = 40, spots = { 1, { x = 2, y = 3 } } }).carriere
-    T.equal(c.galettes, 0); T.equal(c.noto, 0); T.equal(c.mur, #Partie.MURS); T.equal(#c.spots, 1)
+    local c = Partie.lire({ version = 3, caisse = -5, respect = 0 / 0, mur = 40, spots = { 1, { x = 2, y = 3 } } }).carriere
+    T.equal(c.caisse, 0); T.equal(c.respect, 0); T.equal(c.mur, #Partie.MURS); T.equal(#c.spots, 1)
 end)
 
-T.test("trop court : pas de notoriété ; parti trop loin : pas de dons", function()
+T.test("trop court : pas de respect ; parti trop loin : pas de dons", function()
     local etat = tourner(Partie.poser(Partie.nouvelle(), 0, 0, 160), 60)
     local _, bilan = Partie.finir(etat, "remballe")
-    T.equal(bilan.noto, 0)
+    T.equal(bilan.respect, 0)
     etat = tourner(etat, 200)
     _, bilan = Partie.finir(etat, "abandon")
     T.equal(bilan.dons, 0)
 end)
 
 T.test("la police se calme entre deux teufs", function()
-    local etat = Partie.lire({ version = 1, chaleur = 70 })
-    T.equal(Partie.pas(etat, 60).carriere.chaleur, 60)
+    local etat = Partie.lire({ version = 3, tension = 70 })
+    T.equal(Partie.pas(etat, 60).carriere.tension, 60)
 end)
 
 T.test("les moments se suivent, du calage au petit matin", function()

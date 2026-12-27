@@ -6,7 +6,9 @@ import pytest
 
 import apercu
 import deco
+import enseignes
 import fabriquer
+import structures
 import textures
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -59,3 +61,11 @@ def test_la_doc_cite_tous_les_caissons():
     doc = (RACINE / 'docs' / 'caissons.md').read_text(encoding='utf-8')
     cites = set(re.findall(r'^\| ([^|]+?) \|', doc, re.M))
     assert set(CAISSONS) <= cites
+
+
+@pytest.mark.parametrize('nom', enseignes.ENSEIGNES)
+def test_une_enseigne_tient_entre_le_mur_et_l_anneau(nom):
+    lo, hi = enseignes.ENSEIGNES[nom]().boites()
+    assert lo[2] > -0.05, 'elle est posée sur le mur'
+    assert 5.14 + hi[2] < structures.ANNEAU_Z - structures.ANNEAU_R + 0.40, 'elle ne monte pas dans l\'anneau'
+    assert abs(lo[0] + hi[0]) < 0.15 and hi[0] < 6, 'elle est centrée et moins large que le mur'

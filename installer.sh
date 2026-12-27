@@ -1,5 +1,5 @@
 #!/bin/sh
-# Installe Pose ta teuf : prépare Python à côté du projet, puis pose les questions.
+# Installe Teknivice : prépare Python à côté du projet, puis pose les questions.
 set -e
 cd "$(dirname "$0")"
 [ -d .venv ] || python3 -m venv .venv

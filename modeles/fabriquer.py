@@ -18,6 +18,7 @@ import zdr
 from rhash import mm3_64
 
 import deco
+import enseignes
 import ksam
 import lumieres
 import murs
@@ -25,7 +26,7 @@ import regie
 import structures
 import textures
 
-VERSION = 'e'            # à changer pour que le jeu en route prenne une nouvelle version (il garde un modèle déjà lu)
+VERSION = 'f'            # à changer pour que le jeu en route prenne une nouvelle version (il garde un modèle déjà lu)
 PREFIXE = 'teuf_'
 PUISSANCE, TEINTE = 0x5EEBED48, 0x7AB0FD74          # réglages de la matière lumineuse
 EMISSIVE_TEX, BUMP_TEX, TINT_TEX = 0x8E0D63EE, 0x1E77BF4C, 0x2C8D7182
@@ -136,7 +137,7 @@ def catalogue():
            ('griffe', 'mat', structures.griffe(), None, None, 400)]
     accroches = {'portique': structures.LYRES_PORTIQUE, 'griffe': [structures.GRIFFE_BOUT, structures.GRIFFE_MILIEU]}
     tailles = {'mur_mt': (12.26, 5.1)}
-    for nom, m in (('mur_void', murs.void()), ('mur_fonk', murs.fonk()), ('mur_lambda', murs.lambda_labs()), ('mur_clear', murs.clear())):
+    for nom, m in (('mur_neant', murs.neant()), ('mur_fonk', murs.fonk()), ('mur_gamma', murs.gamma()), ('mur_rouge', murs.rouge())):
         tailles[nom] = m[1:]
         f, places = murs.avec_pont(m)
         accroches[nom] = places
@@ -153,7 +154,7 @@ def catalogue():
     for c in lumieres.TEINTES_LED:
         out.append((f'anneau_{c}', 'plein', anneau, 400.0, t[c], 500))
         out.append((f'rayons_{c}', 'plein', rayons, 400.0, t[c], 500))
-    for nom, genre in (('mur_ksam', 'tms4'), ('mur_ksam_t24n', 't24n')):
+    for nom, genre in (('mur_ksam', 'turbine4'), ('mur_ksam_double12', 'double12')):
         out.append((nom, 'mat', ksam.mur(genre), None, None, 400))
         accroches[nom], tailles[nom] = ksam.LYRES, ksam.TAILLE
     for motif in deco.PAR_PAIRES:
@@ -168,7 +169,7 @@ def catalogue():
     accroches['projecteur'], accroches['lasers_ksam'], accroches['pars_ksam'] = [regie.OBJECTIF], ksam.LASERS, [p for p, _ in ksam.PARS[:4]]
     out.append(('strobes_ksam', 'plein', ksam.strobes(), 3000.0, t['blanc'], 400))
     out.append(('strobes', 'plein', lumieres.strobes(), 3000.0, t['blanc'], 500))
-    out.append(('enseigne', 'plein', lumieres.enseigne(), 300.0, (0.1, 1.0, 0.85), 500))
+    out.append(('enseigne', 'plein', enseignes.enseigne(), 300.0, (0.1, 1.0, 0.85), 500))
     return out, accroches, tailles
 
 

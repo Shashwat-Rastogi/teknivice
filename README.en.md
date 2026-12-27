@@ -1,24 +1,24 @@
-# Pose ta teuf
+# Teknivice
 
-**Stack your wall, dial in the sound, bring the crowd.** An open source, single-player GTA VI mod about free parties and sound systems. "Pose ta teuf" is French for "set up your own free party".
+**Stack your wall, dial in the sound, bring the crowd.** An open source, single-player free party mod for GTA VI. Teknivice = teknival + Vice City.
 
 [Version française](README.md) (the main documentation is in French; issues and pull requests in English are welcome)
 
 ![A free party in a clearing at night](docs/images/jeu_ouverture.jpg)
 
-> **Inspired by [Pose ton son](https://posetonson.com)**, a free party game you can play for free in your browser, also in English. This mod would not exist without it: if you like the idea, go play it first. The two projects are separate, and no code, 3D model or image was taken from it. Some starting numbers of the career mode follow its public documentation.
+> **Inspired by [Pose ton son](https://posetonson.com)**, a free party game you can play for free in your browser, also in English. This mod would not exist without it: if you like the idea, go play it first. The two projects are separate, and no code, 3D model or image was taken from it.
 
 > **Early days.** Free mode and the speaker walls run in game. The first story chapter and career mode are coded and tested outside the game, not played yet.
 
 ## What it does
 
-- 15 speaker models at real or photo-measured size, stacked into 6 walls.
+- 15 speaker models, inspired by real gear or made up, stacked into 6 walls.
 - A night that unfolds: soundcheck, opening, build-up, peak, sunrise. Lights, smoke, volume, crowd and clock follow.
 - A DJ who mixes on the kick, and a front-of-house booth facing the wall.
 - Moving heads, lasers, strobes and projection mapping synced to the kicks.
 - Your own music, or the game's radio if you add none.
 - A first story chapter: the infoline calls, you find the party, lend a hand four times and leave with two old speakers.
-- Career mode: money, reputation, noise complaints, police, walls to buy.
+- Career mode: a crew kitty in dollars, respect earned by doing things right, neighbours, police, and a wall that grows.
 
 ## Where it is going
 
@@ -31,8 +31,8 @@ See the [roadmap](docs/feuille-de-route.md), the [story](docs/histoire.md), the 
 You need GTA VI, [VISE](https://github.com/letilav0/VISE) already installed, and Python 3.11 or newer.
 
 ```sh
-git clone https://github.com/mrfrenchbox/pose-ta-teuf.git
-cd pose-ta-teuf
+git clone https://github.com/mrfrenchbox/teknivice.git
+cd teknivice
 pip install -r requirements.txt
 python teuf.py            # asks where the game and VISE are, builds the walls, installs
 ```

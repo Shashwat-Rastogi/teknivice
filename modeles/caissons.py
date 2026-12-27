@@ -1,14 +1,14 @@
-"""Les caissons, aux cotes des plans et des fiches constructeurs.
+"""Les caissons. Les noms sont inventés, comme les marques de GTA ; docs/caissons.md dit de quoi chacun s'inspire.
 
 Chaque fonction rend une Forme : posée sur z=0, centrée en x, façade à y=0 (elle regarde +y),
-profondeur vers -y. Sources des cotes : plans Marc.O (MHB-4818, MT-130), guide Void Incubus,
-fiches Funktion-One F221 et Resolution 5, Lambda Labs MF-15A / TX-3A, Clear Sound HL121.
+profondeur vers -y. Les cotes viennent de fiches constructeurs publiques, ou sont inventées. Aucun plan de construction ici.
 """
 import math
 
-from forme import Forme, texte
+from forme import Forme
 
 PLI = 0.018  # contreplaqué de 18 mm
+BASSE, TETE = (1.22, 0.61, 0.75), (0.58, 0.68, 0.60)          # large, haut, profond
 
 
 def coque(w, h, d, mat='noir', tranche='bois', dedans='charbon', fond=None):
@@ -36,39 +36,23 @@ def poignee(f, x, y, z, vers):
     return f.tube('alu', (x + 6 * e, y - 0.06, z), (x + 6 * e, y + 0.06, z), 0.009, 4)
 
 
-def mhb4818(mat='noir', tranche='bois'):
-    """Basse MHB-4818 de Marc.O : 122 x 61 x 76,2 cm, un 46 cm derrière la fente centrale."""
-    w, h, d, t = 1.22, 0.61, 0.762, PLI
-    f = coque(w, h, d, mat, tranche)
-    c, fz0, fz1 = 0.127, t, h - t             # panneau central de 25,4 cm
-    fente_l, fente_h = 0.040, 0.470 / 2
-    zc = h / 2
-    f.fente(mat, -c, c, fz0, fz1, -0.001, (-fente_l, fente_l, zc - fente_h, zc + fente_h))
-    # la fente : ses joues, et le 46 cm qu'on devine au fond
-    f.boite('noir', -fente_l, fente_l, -0.10, -0.001, zc - fente_h, zc + fente_h, sauf='arbh')
-    for mur in (-1, 1):
-        f.face('noir', [(mur * fente_l, -0.001, zc - fente_h), (mur * fente_l, -0.10, zc - fente_h),
-                        (mur * fente_l, -0.10, zc + fente_h), (mur * fente_l, -0.001, zc + fente_h)], (-mur, 0, 0))
-    f.grille_plane('ardoise', -fente_l, fente_l, zc - fente_h, zc + fente_h, -0.10)
-    f.face('hp', [(x, -0.098, zc + z) for x, z in ((-fente_l, -fente_h), (fente_l, -fente_h), (fente_l, fente_h), (-fente_l, fente_h))], (0, 1, 0))
-    y_fond, x_fond = -(d - 0.106), 0.948 / 2
+def haut_parleur(f, centre, rayon):
+    """Une membrane avec son cache-noyau clair : on la voit même au fond d'un caisson noir."""
+    x, y, z = centre
+    f.membrane(centre, rayon, (0, 1, 0), bord='ardoise')
+    return f.disque('gris', (x, y - 0.030, z), rayon * 0.30, (0, 1, 0), 12)
+
+
+def basse218(mat='noir', tranche='bois'):
+    """Basse 218, inventée : 122 x 61 x 75 cm (un quart de plaque de contreplaqué), deux 46 cm au fond d'une bouche évasée."""
+    w, h, d = BASSE
+    f = coque(w, h, d, mat, tranche, 'charbon', fond=0.24)
+    a, z0, z1 = w / 2 - PLI, PLI, h - PLI
     for s in (-1, 1):
-        # panneau incliné, du bord du panneau central jusqu'au bafle arrière
-        f.face(mat, [(s * c, 0, fz0), (s * x_fond, y_fond, fz0), (s * x_fond, y_fond, fz1), (s * c, 0, fz1)], (s, 0.6, 0))
-        # déflecteurs de coin, au fond du pavillon
-        xi, yi = w / 2 - t, -(d - t)
-        f.face('charbon', [(s * xi, y_fond + 0.02, fz0), (s * (xi - 0.10), yi + 0.003, fz0),
-                           (s * (xi - 0.10), yi + 0.003, fz1), (s * xi, y_fond + 0.02, fz1)], (-s, 1, 0))
-        # renfort horizontal à mi-hauteur, en travers de la bouche
-        r0, r1 = zc - t / 2, zc + t / 2
-        q = [(s * (c + 0.012), -0.02), (s * xi, -0.02), (s * xi, y_fond), (s * (x_fond - 0.02), y_fond)]
-        f.face(tranche, [(q[0][0], q[0][1], r0), (q[1][0], q[1][1], r0), (q[1][0], q[1][1], r1), (q[0][0], q[0][1], r1)], (0, 1, 0))
-        f.face(mat, [(x, y, r1) for x, y in q], (0, 0, 1))
-        f.face(mat, [(x, y, r0) for x, y in q], (0, 0, -1))
-        poignee(f, s * w / 2, -0.38, zc, s)
-        for z in (0.05, h - 0.05):       # les vis du panneau central
-            for x in (0.055, 0.110):
-                f.disque('alu', (s * x, 0.0, z), 0.007, (0, 1, 0), 6)
+        f.face(mat, [(s * a, -0.01, z0), (s * (a - 0.07), -0.23, z0), (s * (a - 0.07), -0.23, z1), (s * a, -0.01, z1)], (-s, 0.4, 0))
+        haut_parleur(f, (s * 0.29, -0.20, h / 2), 0.215)
+        poignee(f, s * w / 2, -0.36, h / 2, s)
+    f.boite(mat, -0.03, 0.03, -0.23, -0.012, z0, z1, sauf='rbha').grille_plane(tranche, -0.03, 0.03, z0, z1, -0.012)
     return f
 
 
@@ -106,35 +90,26 @@ def pavillon(f, mat, x0, x1, z0, z1, y, gx, gz, prof, gorge='noir'):
     return f
 
 
-def mt130(mat='noir', tranche='bois', horn='ardoise'):
-    """Tête MT-130 de Marc.O : trapèze de 58,1 cm, médium à fente centrale et pavillon d'aigu RCF HF64."""
-    dev, h, d, t = 0.581, 0.683, 0.717, PLI
-    f = coffre_trapeze(dev, 0.34, h, d, mat, tranche)
-    a = dev / 2 - t
-    bas0, bas1 = t, t + 0.330
-    haut0, haut1 = bas1 + t, h - t
-    f.grille_plane(tranche, -a, a, bas1, haut0, 0)
-    # en bas : pavillon de médium, deux panneaux à 28,8 degrés vers la fente
-    fente, prof = 0.038, 0.40
+def tete3(mat='noir', tranche='bois', horn='ardoise'):
+    """Tête 3 voies, inventée : 58 x 68 x 60 cm, un pavillon large en haut, deux 25 cm côte à côte en bas."""
+    dev, h, d = TETE
+    f = coffre_trapeze(dev, 0.36, h, d, mat, tranche)
+    a, coupe = dev / 2 - PLI, 0.300
+    f.grille_plane(tranche, -a, a, coupe, coupe + PLI, 0)
     for s in (-1, 1):
-        f.face(mat, [(s * a, 0, bas0), (s * fente, -prof, bas0), (s * fente, -prof, bas1), (s * a, 0, bas1)], (-s, 0.6, 0))
-    for z, v in ((bas0, 1), (bas1, -1)):
-        f.face('charbon', [(-a, 0, z), (a, 0, z), (fente, -prof, z), (-fente, -prof, z)], (0, 0, v))
-    f.grille_plane('noir', -fente, fente, bas0, bas1, -prof)
-    f.grille_plane('grille', -fente, fente, bas0, bas1, -prof + 0.002)
-    # en haut : l'aigu, un pavillon carré d'environ 27 cm sur son bafle
-    zc, r = (haut0 + haut1) / 2, 0.135
-    f.fente(mat, -a, a, haut0, haut1, 0, (-r, r, zc - r, zc + r))
-    pavillon(f, horn, -r, r, zc - r, zc + r, 0, 0.045, 0.045, 0.17)
-    for s in (-1, 1):
-        poignee(f, s * (dev / 2 - 0.058), -0.36, h * 0.52, s)
+        x0, x1 = sorted((0, s * a))
+        f.trou_rond(mat, x0, x1, PLI, coupe, 0, s * a / 2, (PLI + coupe) / 2, 0.118)
+        haut_parleur(f, (s * a / 2, 0.0, (PLI + coupe) / 2), 0.118)
+        poignee(f, s * (dev / 2 - 0.045), -0.28, h * 0.5, s)
+    pavillon(f, horn, -a, a, coupe + PLI, h - PLI, 0, 0.07, 0.16, 0.26)
+    f.cone('noir', (0, -0.24, (coupe + h) / 2), 0.045, 0.010, (0, 1, 0), 0.13, 12)          # l'ogive
     return f
 
 
-# -- Void Incubus ---------------------------------------------------------
+# -- Néant ----------------------------------------------------------------
 
-def incubus_sub(rouge='rouge', noir='noir'):
-    """Incubus Sub : 1479 x 703,5 x 1218 mm, deux bouches de pavillon et une colonne noire au centre."""
+def neant_sub(rouge='rouge', noir='noir'):
+    """Néant Sub : 1479 x 703,5 x 1218 mm, deux bouches de pavillon et une colonne noire au centre."""
     w, h, d, t = 1.479, 0.7035, 1.218, 0.022
     f = coque(w, h, d, noir, noir, rouge, fond=0.95)
     c = 0.205
@@ -160,12 +135,11 @@ def incubus_sub(rouge='rouge', noir='noir'):
             prev = cur
         f.boite(noir, min(s * c, s * (w / 2 - 0.06)), max(s * c, s * (w / 2 - 0.06)), -0.20, -0.17, h / 2 - 0.012, h / 2 + 0.012, sauf='gd')
         poignee(f, s * w / 2, -0.60, h / 2, s)
-    f.ajoute(texte('blanc', 'VOID', 0.075, 0.020), dz=h - 0.14)
     return f
 
 
-def hyperfold(rouge='rouge', noir='noir'):
-    """Incubus Hyperfold : 738 x 738 x 1218 mm, façade grillagée."""
+def neant_pli(rouge='rouge', noir='noir'):
+    """Néant Pli : 738 x 738 x 1218 mm, façade grillagée."""
     w, h, d = 0.738, 0.738, 1.218
     f = Forme().boite(noir, -w / 2, w / 2, -d, 0, 0, h, sauf='a')
     f.fente(noir, -w / 2, w / 2, 0, h, 0, (-0.33, 0.33, 0.04, h - 0.04))
@@ -189,8 +163,8 @@ def _anneau_doux(rx, rz, n, carre):
     return pts
 
 
-def air_array(rouge='rouge', noir='noir'):
-    """Incubus Air Array : 945 x 1234 x 816,5 mm, coque organique et quatre moteurs ronds derrière."""
+def neant_trompe(rouge='rouge', noir='noir'):
+    """Néant Trompe : 945 x 1234 x 816,5 mm, coque organique et quatre moteurs ronds derrière."""
     w, h, d, n = 0.945, 1.234, 0.8165, 28
     f = Forme()
     zc = h / 2
@@ -235,10 +209,10 @@ def air_array(rouge='rouge', noir='noir'):
     return f
 
 
-# -- Funktion-One ---------------------------------------------------------
+# -- Fonk -----------------------------------------------------------------
 
-def f221(mat='violet', noir='noir'):
-    """F221 : 1686 x 582 x 867 mm, deux 53 cm, quatre baies, trois trous ronds de chaque côté de la gorge."""
+def fonk_basse(mat='violet', noir='noir'):
+    """Fonk Basse : 1686 x 582 x 867 mm, deux 53 cm, quatre baies, trois trous ronds de chaque côté de la gorge."""
     w, h, d, t = 1.686, 0.582, 0.867, 0.021
     f = coque(w, h, d, mat, mat, 'charbon', fond=0.62)
     f.boite(mat, -0.03, 0.03, -0.62, 0, t, h - t, sauf='rbh')
@@ -255,8 +229,8 @@ def f221(mat='violet', noir='noir'):
     return f
 
 
-def res5(mat='violet', noir='noir'):
-    """Resolution 5 : 484 x 975 x 510 mm, grand pavillon de médium, quatre petits aigus, grave en bas."""
+def fonk_tete(mat='violet', noir='noir'):
+    """Fonk Tête : 484 x 975 x 510 mm, grand pavillon de médium, quatre petits aigus, grave en bas."""
     dev, h, d, t = 0.484, 0.975, 0.510, PLI
     f = coffre_trapeze(dev, 0.333, h, d, mat, mat)
     a = dev / 2 - t
@@ -274,22 +248,21 @@ def res5(mat='violet', noir='noir'):
     return f
 
 
-# -- Lambda Labs ----------------------------------------------------------
+# -- Gamma ----------------------------------------------------------------
 
-def mf15a(mat='noir'):
-    """MF-15A : 657 x 377 x 872 mm, un 38 cm en pavillon."""
+def gamma_basse(mat='noir'):
+    """Gamma 15 : 657 x 377 x 872 mm, un 38 cm en pavillon."""
     w, h, d, t = 0.657, 0.377, 0.872, 0.015
     f = coque(w, h, d, mat, 'charbon', 'charbon', fond=0.52)
     pavillon(f, 'charbon', -w / 2 + t, w / 2 - t, t, h - t, -0.004, 0.20, h - 0.10, 0.50)
     f.boite(mat, -0.011, 0.011, -0.40, -0.006, t, h - t, sauf='rbh')
-    logo = texte('blanc', 'λ', 0.20)
     for s in (-1, 1):
-        f.ajoute(logo, dx=s * (w / 2 + 0.002), dy=-d / 2, dz=0.09, tourne=-s * math.pi / 2)
+        poignee(f, s * w / 2, -d / 2, h / 2, s)
     return f
 
 
-def tx3a(mat='noir'):
-    """TX-3A : 442 x 741 x 490 mm, un 38 cm coaxial au-dessus, façade grillagée."""
+def gamma_tete(mat='noir'):
+    """Gamma 3 : 442 x 741 x 490 mm, un 38 cm coaxial au-dessus, façade grillagée."""
     dev, h, d, t = 0.442, 0.741, 0.490, 0.015
     f = coffre_trapeze(dev, 0.30, h, d, mat, mat)
     a = dev / 2 - t
@@ -298,14 +271,13 @@ def tx3a(mat='noir'):
     f.membrane((0, 0, 0.52), 0.182, (0, 1, 0))
     pavillon(f, 'ardoise', -0.075, 0.075, 0.445, 0.595, 0.0, 0.03, 0.03, 0.09)
     f.boite('charbon', -0.17, 0.17, -0.10, 0.003, 0.07, 0.10, sauf='r')
-    f.ajoute(texte('blanc', 'λ', 0.09, 0.001), dz=0.155)
     return f
 
 
-# -- Clear Sound ----------------------------------------------------------
+# -- Rouge ----------------------------------------------------------------
 
-def hl121(rouge='rouge_fonce', noir='noir'):
-    """HL121 : 1370 x 678 x 1350 mm, un 53 cm dans la colonne noire à droite, pavillon rouge replié à gauche."""
+def rouge_basse(rouge='rouge_fonce', noir='noir'):
+    """Rouge Basse : 1370 x 678 x 1350 mm, un 53 cm dans la colonne noire à droite, pavillon rouge replié à gauche."""
     w, h, d, t = 1.370, 0.678, 1.350, 0.021
     f = coque(w, h, d, noir, noir, rouge, fond=0.90)
     i, z0, z1 = w / 2 - t, t, h - t
@@ -314,7 +286,7 @@ def hl121(rouge='rouge_fonce', noir='noir'):
     for k in range(6):
         z = 0.09 + k * (h - 0.18) / 5
         f.boite('ardoise', -0.26, -0.02, -0.02, -0.012, z - 0.022, z + 0.022, sauf='r')
-    # la joue lisse, avec le logo
+    # la joue lisse
     prev = (-i, 0.0)
     for k in range(1, 5):
         a = k / 4
@@ -338,8 +310,8 @@ def hl121(rouge='rouge_fonce', noir='noir'):
     return f
 
 
-def clear_top(rouge='rouge_fonce', noir='noir'):
-    """Tête trois voies pour le mur Clear Sound : 60 x 90 x 60 cm (silhouette de tête de teuf bulgare, cotes libres)."""
+def rouge_tete(rouge='rouge_fonce', noir='noir'):
+    """Rouge Tête : 60 x 90 x 60 cm, trois voies, inventée."""
     dev, h, d, t = 0.60, 0.90, 0.60, PLI
     f = coffre_trapeze(dev, 0.38, h, d, noir, noir)
     a = dev / 2 - t
@@ -352,6 +324,6 @@ def clear_top(rouge='rouge_fonce', noir='noir'):
 
 
 CATALOGUE = {
-    'MHB-4818': mhb4818, 'MT-130': mt130, 'Incubus Sub': incubus_sub, 'Incubus Hyperfold': hyperfold,
-    'Incubus Air Array': air_array, 'F221': f221, 'Resolution 5': res5, 'MF-15A': mf15a, 'TX-3A': tx3a,
-    'HL121': hl121, 'Clear Sound Top': clear_top}
+    'Basse 218': basse218, 'Tête 3 voies': tete3, 'Néant Sub': neant_sub, 'Néant Pli': neant_pli, 'Néant Trompe': neant_trompe,
+    'Fonk Basse': fonk_basse, 'Fonk Tête': fonk_tete, 'Gamma 15': gamma_basse, 'Gamma 3': gamma_tete,
+    'Rouge Basse': rouge_basse, 'Rouge Tête': rouge_tete}

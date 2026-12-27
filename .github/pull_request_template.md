@@ -9,4 +9,4 @@
 
 ## À savoir
 
-- [ ] aucune musique, aucun fichier du jeu, aucun plan privé dans cette proposition
+- [ ] aucune musique, aucun fichier du jeu, aucun plan sans l'accord de son auteur dans cette proposition

@@ -50,7 +50,7 @@ Un réservoir, pas une promesse. Rien ici n'est prévu à une date, et rien n'es
 ## Le sound et l'argent
 
 - 🟢 nom, logo, couleur, banderole, stickers
-- 🟢 un magasin d'occasion avec du bon et du mauvais
+- 🟢 des caissons à récupérer ou à échanger, du bon et du mauvais
 - 🟡 un atelier : dessiner, couper et peindre ses caissons
 - 🟡 un camion à aménager : couleur, lit, rangements, mur intégré
 - 🟡 un hangar ou un terrain à soi, à faire évoluer

@@ -43,13 +43,13 @@ Le numéro reste dans ton téléphone : appeler l'infoline est aussi une façon 
 
 Deux caissons, un ampli fatigué, un groupe emprunté. Tu donnes un nom à ton sound, tu cherches un terrain, tu poses. Peu de monde, mais ce sont les tiens. Entre deux teufs, tu bosses pour en payer une plus grosse.
 
-**Débloque :** la notoriété, les petits boulots, le magasin et l'occasion, les premiers réglages de sono.
+**Débloque :** le respect, les petits boulots, la récup et le troc, les premiers réglages de sono.
 
 ### 2. Le camtar
 
 Ton matos ne rentre plus dans une voiture. Tu achètes un vieux camion.
 
-- Il a une place limitée : ce que tu charges, c'est ce que tu poses.
+- Tu charges toi-même, caisson par caisson : ce qui est dans le camion, c'est ce que tu poses.
 - Il faut l'amener au terrain, le décharger, puis repartir avec avant que ça tourne mal.
 - Il tombe en panne, il s'embourbe, il se remarque. On peut l'améliorer et le peindre.
 
@@ -84,7 +84,11 @@ Tu invites tout le monde : plusieurs murs autour d'une même piste, plusieurs nu
 
 ## Gagner sa vie
 
-La monnaie, ce sont les **galettes**. On en gagne lentement en posant, plus sûrement en travaillant.
+L'argent va dans **la caisse du sound**, en dollars, à part de celui du personnage. On en gagne lentement en posant, plus sûrement en travaillant.
+
+**Le respect** ne s'achète pas et ne dépend pas du monde qui vient. Il monte quand on range le terrain, qu'on règle les galères et qu'on ménage les voisins. Il baisse quand on laisse tout en plan ou que la police doit couper.
+
+**Le matos vient des gens**, pas d'un catalogue : un caisson crevé à réparer, un échange, les vieux tops d'un autre sound, un coup de main rendu. Plus on te respecte, plus on t'en propose.
 
 | Moyen | Ce qu'on fait | Vers quel chapitre |
 | :--- | :--- | :--- |
@@ -162,7 +166,7 @@ Une bonne galère a **plusieurs sorties**, au moins une drôle, et se voit avant
 - **Ton équipe** : chacun a un métier, un style, une limite. Bien traités, ils restent.
 - **Les autres sounds** : on prête, on emprunte, on joue ensemble. Une embrouille se répare.
 - **Les voisins** : aller les voir la veille avec des bouchons d'oreille change une nuit.
-- **La police** : elle prévient, elle négocie, elle saisit. On discute, on baisse, on remballe. On ne se bat pas.
+- **La police** : pas de jauge à l'écran. Un voisin vient râler, une patrouille passe, puis on t'ordonne de couper. On discute, on baisse, on remballe. On ne se bat pas.
 - **Le public** : des habitués qu'on finit par reconnaître.
 
 ## Les règles qu'on se donne
@@ -180,7 +184,7 @@ Une bonne galère a **plusieurs sorties**, au moins une drôle, et se voit avant
 
 | Besoin | Ce qui existe déjà |
 | :--- | :--- |
-| argent, notoriété, police, bilan, sauvegarde | `mod/lib/teuf_partie.luau` |
+| caisse, respect, police, bilan, sauvegarde | `mod/lib/teuf_partie.luau` |
 | moments de la soirée et soucis | `mod/lib/teuf_deroule.luau` |
 | arriver à pied à une teuf déjà montée | `mod/lib/teuf_trip.luau` |
 | missions et étapes | `mod/lib/teuf_histoire.luau`, sur la brique `mission_flow` de VISE |
@@ -197,6 +201,6 @@ Un chapitre à la fois, jouable du début à la fin, avant de toucher au suivant
 - Le joueur commence avec deux vieux caissons, puis huit, puis vingt-quatre, et le mur de Ksam reste à Ksam. Bonne progression, ou il manque une marche ?
 - Le camtar roule vraiment jusqu'au terrain à chaque teuf, ou seulement la première fois ?
 - On joue Jason ou Lucia, ou quelqu'un du sound ?
-- Les galettes restent à part, ou on peut les changer contre les dollars du jeu ?
+- La caisse du sound reste à part, ou on peut y mettre l'argent du personnage ?
 - Une nuit dure combien de temps en vrai : dix minutes, une demi-heure, au choix ?
 - Peut-on perdre pour de bon ?

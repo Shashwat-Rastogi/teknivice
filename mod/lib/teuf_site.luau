@@ -9,7 +9,7 @@ local Site = {}
 export type Place = { name: string, ahead: number, side: number, turn: number, solid: string?, width: number }
 
 local RADIUS = 24 -- la piste : tous les murs regardent son centre
-local SIDES = { { "mur_void", 60 }, { "mur_fonk", -60 }, { "mur_lambda", 116 }, { "mur_clear", -116 } }
+local SIDES = { { "mur_neant", 60 }, { "mur_fonk", -60 }, { "mur_gamma", 116 }, { "mur_rouge", -116 } }
 local CLAWS = { 35, -35, 88, -88, 143, -143 }
 
 function Site.around(degrees: number): (number, number, number)
@@ -17,7 +17,7 @@ function Site.around(degrees: number): (number, number, number)
     return RADIUS * (1 - math.cos(a)), RADIUS * math.sin(a), a
 end
 
--- `niveau` : 2 = le mur principal, 3 = avec Void et Funktion-One, 4 (ou rien) = tout.
+-- `niveau` : 2 = le mur principal, 3 = avec deux autres murs, 4 (ou rien) = tout.
 function Site.places(niveau: number?): { Place }
     local complet = niveau == nil or niveau >= 4
     local out: { Place } = {

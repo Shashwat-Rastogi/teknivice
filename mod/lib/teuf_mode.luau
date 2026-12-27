@@ -20,10 +20,11 @@ local PAS = 1 -- secondes entre deux calculs
 local SAUVER = 60 -- secondes entre deux sauvegardes hors teuf
 local RECUL = { 0.55, 0.12, 0 } -- son bas, normal, à fond : part de la portée du mur
 local BILAN = 14 -- secondes d'affichage
-local TITRES = { remballe = "Teuf finie", saisie = "Saisie !", abandon = "T'es parti sans ranger" }
+local TITRES = { remballe = "Teuf finie", coupee = "La police a coupé la teuf", abandon = "T'es parti sans ranger" }
 local MESSAGES = {
-    alerte = "Des voisins ont appelé, une patrouille tourne",
-    ultimatum = "La police est là : baisse le son ou remballe, vite",
+    voisin = "Un voisin est venu râler : ça s'entend jusque chez lui",
+    patrouille = "Une patrouille passe au ralenti, tous phares allumés",
+    ordre = "La police est là : baisse le son ou remballe, vite",
     calme = "Ça se calme, la police s'éloigne",
 }
 
@@ -40,7 +41,8 @@ function Mode.new(say: (title: string, body: string) -> (), regler_heure: ((heur
         menu_posee = false, menu_radio = false,
         mur_libre = if vise.storage.get("mur_libre") == "tekni" then "tekni" else "ksam",
     }, Mode)
-    Ksam.tops = if vise.storage.get("tetes") == "t24n" then "t24n" else "tms4"
+    local tetes = vise.storage.get("tetes") -- « t24n » : l'ancien nom des Double 12
+    Ksam.tops = if tetes == "double12" or tetes == "t24n" then "double12" else "turbine4"
     self.joue = self.joue and self.etat ~= nil
     return self
 end
@@ -169,11 +171,11 @@ function Mode:poser(x: number, y: number, route: number?)
     self.etat = Partie.poser(self.etat, x, y, route, math.random(1, 2147483646))
     self.bilan, self.attente = nil, 0
     if self.etat.soiree.grille then
-        self.say("Pose ta teuf", "Spot déjà grillé : moins de monde, et les voisins sont à cran")
+        self.say("Teknivice", "Encore ici ? Il y aura moins de monde, et les voisins t'attendent")
     end
 end
 
--- `fin` : « remballe », « saisie », « abandon », ou « annule ». Une soirée annulée, ou remballée avant que
+-- `fin` : « remballe », « coupee », « abandon », ou « annule ». Une soirée annulée, ou remballée avant que
 -- le son parte, ne compte pas : on revient à l'état d'avant.
 function Mode:finir(fin: string)
     self:secher()
@@ -188,8 +190,8 @@ function Mode:finir(fin: string)
     if bilan then
         self.etat, self.bilan, self.bilan_reste = etat, bilan, BILAN
         self:sauver()
-        vise.log(string.format("teuf: bilan %s, %.1f h, %d personnes, %+d galettes, +%.1f notoriété",
-            bilan.fin, bilan.heures, bilan.sommet, bilan.gain, bilan.noto))
+        vise.log(string.format("teuf: bilan %s, %.1f h, %d personnes, %+d dollars, %+d respect",
+            bilan.fin, bilan.heures, bilan.sommet, bilan.gain, bilan.respect))
     end
 end
 
@@ -223,7 +225,7 @@ local function lignes(self: any, posee: boolean, radio: boolean): { { string } }
         table.insert(out, { T("Poser le mur Ksam ici"), "poser_ksam" })
         table.insert(out, { T("Poser le teknival ici"), "poser_tekni" })
         table.insert(out, { T("Aller sur le grand terrain"), "voyage" })
-        table.insert(out, { if Ksam.tops == "t24n" then T("Mettre les TMS4") else T("Mettre les T24N"), "tetes" })
+        table.insert(out, { if Ksam.tops == "double12" then T("Mettre les Turbine 4") else T("Mettre les Double 12"), "tetes" })
         table.insert(out, { if self.etat then T("Reprendre ma partie") else T("Commencer une partie"), "partie" })
     end
     table.insert(out, { T("Réglages"), "reglages" })
@@ -276,7 +278,7 @@ end
 function Mode:agir(genre: string, valeur: number?): boolean
     local etat, refus = Partie.agir(self.etat, { par = MOI, genre = genre, valeur = valeur })
     if refus then
-        self.say("Pose ta teuf", refus)
+        self.say("Teknivice", refus)
         return false
     end
     self.etat = etat
@@ -288,12 +290,12 @@ function Mode:choisir(choix: string): string?
     local force = tonumber(string.match(choix, "^force(%d)$"))
     if force then
         if self:agir("force", force) then
-            self.say("Pose ta teuf", Partie.FORCES[force].nom)
+            self.say("Teknivice", Partie.FORCES[force].nom)
         end
     elseif choix == "regler" then
         local souci = self:souci()
         if self:agir("regler") and souci then
-            self.say("Pose ta teuf", souci.regle)
+            self.say("Teknivice", souci.regle)
         end
     elseif choix == "reglages" then
         self:menu_reglages(1)
@@ -307,9 +309,9 @@ function Mode:choisir(choix: string): string?
         vise.storage.set("mur_libre", self.mur_libre)
         return "poser"
     elseif choix == "tetes" then
-        Ksam.tops = if Ksam.tops == "t24n" then "tms4" else "t24n"
+        Ksam.tops = if Ksam.tops == "double12" then "turbine4" else "double12"
         vise.storage.set("tetes", Ksam.tops)
-        self.say("Mur Ksam", if Ksam.tops == "t24n" then "Têtes T24N" else "Têtes TMS4")
+        self.say("Mur Ksam", if Ksam.tops == "double12" then "Têtes Double 12" else "Têtes Turbine 4")
     elseif choix == "acheter" then
         if self:agir("acheter") then
             self:sauver()
@@ -317,11 +319,11 @@ function Mode:choisir(choix: string): string?
         end
     elseif choix == "partie" then
         self:commencer()
-        self.say("Pose ta teuf", "Ta partie : trouve un champ, loin des voisins")
+        self.say("Teknivice", "Ta partie : trouve un champ, loin des voisins")
     elseif choix == "libre" then
         self.joue = false
         self:sauver()
-        self.say("Pose ta teuf", "Mode libre : tout le matos, pas de police")
+        self.say("Teknivice", "Mode libre : tout le matos, pas de police")
     else
         return choix
     end
@@ -357,15 +359,15 @@ function Mode:raconter(e: Partie.Evenement)
         self:annoncer(self:moment())
         return
     end
-    if e.genre == "souci" or e.genre == "alerte" or e.genre == "ultimatum" then
+    if e.genre == "souci" or e.genre == "patrouille" or e.genre == "ordre" then
         Jeu.alerter()
     end
     local souci = Deroule.souci(e.quoi)
     if not souci then
-        self.say("Pose ta teuf", MESSAGES[e.genre])
+        self.say("Teknivice", MESSAGES[e.genre])
         return
     end
-    self.say("Pose ta teuf", if e.genre == "rate" then souci.rate else souci.alerte)
+    self.say("Teknivice", if e.genre == "rate" then souci.rate else souci.alerte)
     if e.genre == "souci" and souci.meteo then
         self.pluie = true
         WorldHelpers.transition_weather(souci.meteo, 6, true)
@@ -390,13 +392,13 @@ function Mode:avancer(sonne: boolean): string?
     local suite, evenements = Partie.pas(etat, PAS)
     self.etat = suite
     self.depuis += PAS
-    if not suite.soiree and self.depuis >= SAUVER and suite.carriere.chaleur ~= etat.carriere.chaleur then
+    if not suite.soiree and self.depuis >= SAUVER and suite.carriere.tension ~= etat.carriere.tension then
         self.depuis = 0
         self:sauver()
     end
     for _, e in evenements do
-        if e.genre == "saisie" then
-            return "saisie"
+        if e.genre == "coupee" then
+            return "coupee"
         end
         self:raconter(e)
     end
@@ -404,7 +406,7 @@ function Mode:avancer(sonne: boolean): string?
 end
 
 -- À chaque image. `sonne` : le mur est monté.
--- Rend « poser », « voyage », « remballer » ou « saisie » quand le script principal doit agir.
+-- Rend « poser », « voyage », « remballer » ou « coupee » quand le script principal doit agir.
 function Mode:tick(dt: number, sonne: boolean): string?
     self.bilan_reste = math.max(0, self.bilan_reste - dt)
     local evenement, ligne = ListMenu.update()
@@ -448,7 +450,7 @@ function Mode:draw(posee: boolean)
         local textes = {
             string.format("%s, %.1f h", T(self:moment().nom), s.temps / Partie.HEURE),
             string.format(T("Public : %d"), s.public), string.format(T("Ambiance : %d %%"), s.ambiance),
-            string.format(T("Voisins et police : %d %%"), c.chaleur), string.format(T("Dons : %d galettes"), s.dons),
+            Partie.climat(c.tension), string.format(T("Dons : %d $"), s.dons),
             T(Partie.FORCES[s.force].nom),
         }
         if s.ultimatum then
@@ -465,16 +467,16 @@ function Mode:draw(posee: boolean)
     elseif b and self.bilan_reste > 0 then
         panneau({
             T(TITRES[b.fin] or "Teuf finie"), string.format(T("%d personnes au plus fort, %.1f h"), b.sommet, b.heures),
-            string.format(T("Dons : %d, essence : -%d"), b.dons, b.essence), string.format(T("Casse : -%d, amende : -%d"), b.frais, b.amende),
-            string.format(T("Total : %+d galettes"), b.gain), string.format(T("Notoriété : +%.1f"), b.noto),
-        }, b.fin == "saisie")
+            string.format(T("Dons : %d $, essence : -%d $"), b.dons, b.essence), string.format(T("Casse : -%d $, amende : -%d $"), b.frais, b.amende),
+            string.format(T("Total : %+d $"), b.gain), string.format(T("Respect : %+d"), b.respect),
+        }, b.fin == "coupee")
     elseif ListMenu.is_open() then
         local mur, refus = Partie.prochain_mur(c)
         panneau({
-            T("Ma partie"), string.format(T("%d galettes, notoriété %.1f"), c.galettes, c.noto),
-            string.format(T("Police : %d %%"), c.chaleur), string.format(T("%d teufs, record %d personnes"), c.teufs, c.record),
+            T("Ma partie"), string.format(T("Caisse : %d $"), c.caisse), string.format(T("Respect : %d"), c.respect),
+            Partie.climat(c.tension), string.format(T("%d teufs, record %d personnes"), c.teufs, c.record),
             string.format(T("Matos : %s"), T(Partie.MURS[c.mur].nom)),
-            refus or (if mur then string.format(T("À vendre : %s, %d galettes"), T(mur.nom), mur.prix) else ""),
+            refus or (if mur then string.format(T("À vendre : %s, %d $"), T(mur.nom), mur.prix) else ""),
         }, false)
     end
 end

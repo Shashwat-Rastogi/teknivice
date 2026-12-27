@@ -1,5 +1,5 @@
 --!strict
--- Pose ta teuf, dans GTA VI : le mur de Ksam Ostranyt, ou un teknival.
+-- Teknivice, dans GTA VI : le mur de Ksam Ostranyt, ou un teknival.
 -- F5 = monter les murs, les structures et les lumières devant soi, le son part et les gens viennent danser. Fin (END) = tout remballer.
 -- Début (HOME) = écran noir, la teuf se monte sur un grand terrain, de nuit, et on arrive à pied.
 -- Suppr (DELETE) = le menu : l'histoire, une partie (argent, public, police), le matos, le son, les réglages.
@@ -171,7 +171,7 @@ local function settle(t: Teuf, job: Job, ok: boolean)
         t.walls_left -= 1
         t.walls += if ok then 1 else 0
         if t.walls_left == 0 and t.walls == 0 then
-            say("Pose ta teuf", "Le mur n'a pas pu être posé")
+            say("Teknivice", "Le mur n'a pas pu être posé")
         end
     end
 end
@@ -304,7 +304,7 @@ local function plan_people(t: Teuf)
     local equipe, foule = Gens.prevoir({ center = t.center, heading = t.heading, player = t.player, postes = t.crew, piste = FLOOR[t.mode],
         combien = math.round(PEOPLE[t.mode] * mode.reglages:valeur("monde")) })
     if #foule == 0 then
-        say("Pose ta teuf", "Personne n'est venu : aucun modèle chargé")
+        say("Teknivice", "Personne n'est venu : aucun modèle chargé")
     end
     t.foule = #foule
     table.move(equipe, 1, #equipe, #t.jobs + 1, t.jobs)
@@ -361,7 +361,7 @@ local function loading_tick(t: Teuf)
         teuf = nil
         mode:finir("annule")
         release_models(t)
-        say("Pose ta teuf", "Les enceintes n'ont pas chargé, réessaie")
+        say("Teknivice", "Les enceintes n'ont pas chargé, réessaie")
         return
     end
     log("mur en " .. name)
@@ -381,7 +381,7 @@ end
 -- Le joueur et sa position, s'il peut poser le son maintenant.
 local function ready_player(): (string?, Plan.Vec?)
     if teuf then
-        say("Pose ta teuf", "Le mur est déjà posé. Pour remballer : {remballer}")
+        say("Teknivice", "Le mur est déjà posé. Pour remballer : {remballer}")
         return nil, nil
     end
     local ped, at = Jeu.joueur()
@@ -389,7 +389,7 @@ local function ready_player(): (string?, Plan.Vec?)
         return nil, nil
     end
     if Jeu.en_voiture(ped) then
-        say("Pose ta teuf", "Descends de la voiture d'abord")
+        say("Teknivice", "Descends de la voiture d'abord")
         return nil, nil
     end
     return ped, at
@@ -415,7 +415,7 @@ local function new_sound(size: Taille): any
     return Son.new({
         audio = vise.audio, heure = vise.time.clock, tracks = Sons.tracks, beats = Sons.beats, reach = SOUND[size],
         recents = mode:recents(), random = math.random, dire = function(titre)
-            say("Pose ta teuf", titre)
+            say("Teknivice", titre)
         end,
     })
 end
@@ -430,11 +430,11 @@ local function survey(at: Plan.Vec, facing: number, chosen: boolean): (Taille, P
     local x, y = Plan.offset(at.x, at.y, facing, if size ~= "small" then big.AHEAD else WALL.ahead, 0)
     local z = Sol.under_wall(x, y, facing, feet, if size ~= "small" then big.WIDTH else WALL.width)
     if not z or math.abs(z - feet) > Sol.SLOPE * 2 then
-        say("Pose ta teuf", "Trop en pente ici, trouve un coin plus plat")
+        say("Teknivice", "Trop en pente ici, trouve un coin plus plat")
         return size, nil
     end
     if (size ~= "small" or mode:active()) and not chosen and Sol.on_road(call, { x = x, y = y, z = z }, facing) then
-        say("Pose ta teuf", "T'es sur la route. Va te poser dans un champ")
+        say("Teknivice", "T'es sur la route. Va te poser dans un champ")
         return size, nil
     end
     return size, { x = x, y = y, z = z }
@@ -461,7 +461,7 @@ local function launch(at: Plan.Vec, facing: number, chosen: boolean)
     }
     request_models(teuf :: Teuf)
     mode:poser(center.x, center.y, if waiting then Sol.road_distance(call, center) else nil)
-    say("Pose ta teuf", if size ~= "small" then "On monte le son, recule un peu" else "On monte le mur")
+    say("Teknivice", if size ~= "small" then "On monte le son, recule un peu" else "On monte le mur")
 end
 
 local function start()
@@ -521,7 +521,7 @@ local function go(): boolean
     if not ped or not at or trip then
         return false
     end
-    say("Pose ta teuf", "En route")
+    say("Teknivice", "En route")
     trip = Trip.new(call, ped, at, clock)
     return true
 end
@@ -547,18 +547,18 @@ local function trip_tick(): boolean
         launch({ x = trip.best.x, y = trip.best.y, z = trip.best.z + 1 }, trip.heading, true)
     elseif state == "arrived" then
         trip = nil
-        say("Pose ta teuf", "Suis le son")
+        say("Teknivice", "Suis le son")
         return false
     elseif state == "failed" then
         trip = nil
-        say("Pose ta teuf", "Pas de terrain plat là-bas, retour au départ")
+        say("Teknivice", "Pas de terrain plat là-bas, retour au départ")
         return true
     end
     if trip.state == "building" then
         if not teuf then -- modèles pas chargés, ou remballé en route
             trip:cancel()
             trip = nil
-            say("Pose ta teuf", "La teuf n'a pas pu se monter, retour au départ")
+            say("Teknivice", "La teuf n'a pas pu se monter, retour au départ")
         elseif teuf.people_told then
             trip:built(clock)
         end
@@ -569,7 +569,7 @@ end
 local function pack_up()
     if teuf then
         stop(true, "remballe")
-        say("Pose ta teuf", "Tout est remballé")
+        say("Teknivice", "Tout est remballé")
     end
 end
 
@@ -588,8 +588,8 @@ local function menu_tick(dt: number)
         teuf.son:suivante()
     elseif choice == "remballer" then
         pack_up()
-    elseif choice == "saisie" then
-        stop(true, "saisie")
+    elseif choice == "coupee" then
+        stop(true, "coupee")
     elseif choice and string.match(choice, "^histoire_") then
         histoire:choisir(choice)
     end
@@ -616,7 +616,7 @@ local function hint_tick()
     if not pad_hint and Touches.manette() and Jeu.joueur() then
         pad_hint = true
         vise.storage.set("astuce_manette", true)
-        say("Pose ta teuf", "Le menu à la manette : {menu}")
+        say("Teknivice", "Le menu à la manette : {menu}")
     end
 end
 
@@ -695,7 +695,7 @@ vise.on_tick(function(dt: number)
         end
         if not trip and too_far(t) then
             stop(false, "abandon")
-            say("Pose ta teuf", "Trop loin du mur, tout est rangé")
+            say("Teknivice", "Trop loin du mur, tout est rangé")
         end
     end
 end)

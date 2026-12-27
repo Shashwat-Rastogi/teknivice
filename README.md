@@ -1,6 +1,6 @@
-# Pose ta teuf
+# Teknivice
 
-**Pose ton mur, cale le son, fais venir les gens.** Un mod solo et open source pour GTA VI, autour des free parties et des sound systems. Le but : un vrai mode histoire, où tu pars de rien et tu montes ton sound.
+**Monte ton mur, règle le son, fais venir les gens.** Un mod solo et open source pour GTA VI, autour des free parties et des sound systems. Teknivice, c'est teknival + Vice City. Le but : un vrai mode histoire, où tu pars de rien et tu montes ton sound.
 
 [English version](README.en.md) · [Installer](docs/installer.md) · [Mettre sa musique](docs/musique.md) · [Les caissons](docs/caissons.md) · [Le mode histoire](docs/histoire.md) · [Feuille de route](docs/feuille-de-route.md) · [Boîte à idées](docs/idees.md) · [Participer](CONTRIBUTING.md)
 
@@ -12,14 +12,14 @@
 
 ## Ce que fait le mod
 
-- **Des vrais murs de son** : 15 modèles de caissons aux dimensions réelles ou relevées sur photo, empilés en 6 murs.
+- **Des vrais murs de son** : 15 modèles de caissons, inspirés du vrai matos ou inventés, empilés en 6 murs.
 - **Une teuf qui se déroule** : calage, ouverture, ça monte, plein feu, petit matin. Lumières, fumée, volume, public et heure du jeu suivent.
 - **Un DJ** qui choisit selon le moment, enchaîne au kick et ne repasse pas les mêmes morceaux.
 - **Une régie façade** face au mur : le DJ, la personne aux lumières, le vidéoprojecteur.
 - **Lumières et mapping calés sur les kicks** : lyres, lasers, PAR, stroboscopes, et la vidéo sur la déco en haut du mur.
 - **Ta musique**, ou la radio du jeu si tu n'en mets pas.
 - **Un premier chapitre d'histoire** : l'infoline appelle, tu trouves la teuf de Ksam Ostranyt, tu donnes quatre coups de main et tu repars avec deux vieux caissons.
-- **Un mode partie** : de l'argent, de la notoriété, des plaintes, la police, et des murs à acheter.
+- **Un mode partie** : la caisse du sound en dollars, le respect qu'on gagne en faisant les choses bien, des voisins, la police, et un mur qui grandit.
 
 ![Les 15 caissons du projet](docs/images/caissons.png)
 
@@ -28,8 +28,8 @@
 Il te faut GTA VI, [VISE](https://github.com/letilav0/VISE) déjà installé, et Python 3.11 ou plus récent.
 
 ```sh
-git clone https://github.com/mrfrenchbox/pose-ta-teuf.git
-cd pose-ta-teuf
+git clone https://github.com/mrfrenchbox/teknivice.git
+cd teknivice
 pip install -r requirements.txt
 python teuf.py            # demande où sont le jeu et VISE, fabrique les murs, installe
 ```
@@ -81,7 +81,7 @@ La première teuf est codée, le reste non. L'ordre des versions est dans la [fe
 
 ## Participer
 
-Pas besoin de savoir coder. Un plan de caisson, des photos d'un mur, un morceau sous licence libre, une idée de galère de teuf, un retour après une soirée : tout sert. Voir [CONTRIBUTING.md](CONTRIBUTING.md).
+Pas besoin de savoir coder. Les dimensions d'un caisson, des photos d'un mur, un morceau sous licence libre, une idée de galère de teuf, un retour après une soirée : tout sert. Voir [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Avec Python seul, sans le jeu, `python teuf.py apercu` dessine déjà tous les caissons et les murs.
 
@@ -95,9 +95,9 @@ Avec Python seul, sans le jeu, `python teuf.py apercu` dessine déjà tous les c
 
 L'idée vient de là. [**Pose ton son**](https://posetonson.com) est un jeu gratuit, dans le navigateur, sur ordi comme sur téléphone : tu choisis ton coin sur la vraie carte, tu achètes ton matos, tu charges le camion, tu montes et tu branches ton mur, puis le public arrive. Plus de 180 appareils de sono, des camions, la météo, les voisins, et une vraie documentation sur la free party.
 
-C'est un énorme travail, fait par quelqu'un qui connaît le sujet, et c'est en y jouant qu'est venue l'envie de vivre la même chose dans GTA VI. Le nom « Pose ta teuf » et les « galettes » du mode partie sont des clins d'œil. **Si ce mod te plaît, commence par jouer à [Pose ton son](https://posetonson.com/jeu) et parles-en autour de toi.**
+C'est un énorme travail, fait par quelqu'un qui connaît le sujet, et c'est en y jouant qu'est venue l'envie de vivre la même chose dans GTA VI. **Si ce mod te plaît, commence par jouer à [Pose ton son](https://posetonson.com/jeu) et parles-en autour de toi.**
 
-Les deux projets sont séparés : celui-ci n'est pas un produit officiel de Pose ton son, et n'en reprend ni le code, ni les modèles 3D, ni les images. Plusieurs chiffres de départ du mode partie (public de base, effet de la notoriété, seuil de saisie) suivent sa [documentation publique](https://posetonson.com/documentation/) ; ils changeront avec nos essais.
+Les deux projets sont séparés : celui-ci n'est pas un produit officiel de Pose ton son, et n'en reprend ni le code, ni les modèles 3D, ni les images. La toute première version reprenait sa monnaie et quelques chiffres de sa documentation : ce n'est plus le cas, le mode partie a ses propres règles.
 
 ## Mentions
 

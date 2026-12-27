@@ -1,26 +1,25 @@
-"""Le mur de Ksam Ostranyt, d'après une photo du vrai (décembre 2026) : 12 Punisher V4 (plan Soundagency), 2 têtes,
-une ARCS Wide derrière la banderole, sur trois palettes, sous un pont. La déco du haut est dans deco.py, la régie dans regie.py.
+"""Le mur de Ksam Ostranyt, d'après une photo du vrai (décembre 2026) : 12 kicks, 2 têtes, une enceinte couchée derrière
+la banderole, sur trois palettes, sous un pont. La déco du haut est dans deco.py, la régie dans regie.py.
 
-Cotes. Sûres : palette EPAL (1200 x 800 x 144 mm), T24N (706 x 440 x 440, fiche TW Audio), ARCS Wide (760 x 360 x 450, loueur).
-Mesurées sur la photo, à l'échelle des palettes, donc à quelques centimètres près : Punisher V4 et TMS4, profondeurs estimées.
+Les kicks publiés sont inventés : le plan des vrais est privé. Sur sa machine, chacun peut mettre les siens (voir chemins.py).
+Cotes : palette EPAL (1200 x 800 x 144 mm), Double 12 et Arche d'après des fiches publiques, Turbine 4 d'après la photo.
 Vu par le public, la gauche est du côté +x.
 """
 import math
 
+import chemins
 import deco
 import murs
 import structures
-from caissons import PLI, coffre_trapeze, coque, pavillon, poignee
+from caissons import PLI, coffre_trapeze, coque, haut_parleur, pavillon, poignee
 from forme import LETTRES, Forme
 
-PUNISHER = (0.705, 0.500, 0.620)     # large, haut, profond : à remplacer par les cotes du plan
-TMS4 = (0.515, 1.130, 0.600)
-T24N = (0.440, 0.706, 0.440)
-ARCS = (0.760, 0.360, 0.450)         # couchée
+KICK_INVENTE = (0.700, 0.500, 0.700)     # large, haut, profond
+TURBINE4 = (0.515, 1.130, 0.600)
+DOUBLE12 = (0.440, 0.706, 0.440)
+ARCHE = (0.760, 0.360, 0.450)         # couchée
 PALETTE = (1.200, 0.800, 0.144)
 COLONNES, ETAGES, JEU = 4, 3, 0.006
-MUR_L = COLONNES * (PUNISHER[0] + JEU)
-SOMMET = PALETTE[2] + ETAGES * PUNISHER[1]      # le dessus des basses
 PONT_Z, PONT_Y, PONT_L = 2.93, -0.38, 3.60
 LYRES = [(x, PONT_Y, PONT_Z - 0.58) for x in (2.75, 1.68, -1.68, -2.75)]
 LASERS = [(-0.62, 0.02, PONT_Z - 0.30), (0.62, 0.02, PONT_Z - 0.30)]      # sous le pont, entre la banderole et les têtes
@@ -29,48 +28,29 @@ PARS = [((x, 1.15, 0.16), (0, -1, 0.75)) for x in (-1.95, -0.65, 0.65, 1.95)] + 
        [((x, PONT_Y + 0.16, PONT_Z - 0.36), (0, 1, -0.55)) for x in (-3.15, -2.22, 2.22, 3.15)]
 
 
-def punisher(cote=1, mat='noir', tranche='use'):
-    """Punisher V4 : une bande pleine d'un côté (`cote` = 1 : à gauche pour le public), une bouche de pavillon,
-    une cloison verticale et deux renforts en croissant."""
-    w, h, d = PUNISHER
-    f = coque(w, h, d, mat, tranche, 'noir', fond=0.52)
+def kick12(cote=1, mat='noir', tranche='use'):
+    """Kick 12, inventé : 70 x 50 x 70 cm, un 30 cm au fond d'une bouche en entonnoir, une croix de renfort. `cote` ne change rien ici."""
+    w, h, d = KICK_INVENTE
+    f = coque(w, h, d, mat, tranche, 'noir', fond=0.36)
     a, z0, z1 = w / 2 - PLI, PLI, h - PLI
-    bande = a - 0.115                                   # bord de la bande pleine
-    f.grille_plane(mat, bande, a, z0, z1, -0.002)
-    f.boite(tranche, bande - PLI, bande, -0.30, -0.001, z0, z1, sauf='rbh')
-    # les deux joues du pavillon : raides devant, serrées au fond
-    for depart, bouts in ((bande - PLI, ((0.03, -0.18), (0.10, -0.36), (0.20, -0.50))), (-a, ((-0.02, -0.14), (-0.07, -0.32), (-0.17, -0.50)))):
-        x, y = depart, -0.02
-        for dx, y2 in bouts:
-            x2 = depart - dx
-            f.face('charbon', [(x, y, z0), (x2, y2, z0), (x2, y2, z1), (x, y, z1)], (-1 if depart > 0 else 1, 0.4, 0))
-            x, y = x2, y2
-    milieu = (bande - PLI - a) / 2 + 0.03
-    # la planche qu'on devine au fond, derrière la cloison
-    f.boite('use', milieu - 0.13, milieu - 0.085, -0.49, -0.40, z0, z1, sauf='rbh')
-    f.boite(mat, milieu - PLI / 2, milieu + PLI / 2, -0.40, -0.03, z0, z1, sauf='rabh')
-    f.grille_plane(tranche, milieu - PLI / 2, milieu + PLI / 2, z0, z1, -0.03)
-    n = 8
-    for z in (h / 3, 2 * h / 3):                        # les croissants : ils reculent vers les bords
-        pts = []
-        for i in range(n + 1):
-            t = 2 * i / n - 1
-            pts.append((milieu + t * 0.235, -0.035 - 0.13 * t * t))
-        for (xa, ya), (xb, yb) in zip(pts, pts[1:]):
-            b, c = z - PLI / 2, z + PLI / 2
-            f.face(tranche, [(xa, ya, b), (xb, yb, b), (xb, yb, c), (xa, ya, c)], (0, 1, 0))
-            for zz, v in ((b, -1), (c, 1)):
-                f.face(mat, [(xa, ya, zz), (xb, yb, zz), (xb, -0.34, zz), (xa, -0.34, zz)], (0, 0, v))
+    pavillon(f, 'ardoise', -a, a, z0, z1, -0.012, 0.33, 0.33, 0.28)
+    haut_parleur(f, (0, -0.255, h / 2), 0.150)
+    e = 0.009
+    f.boite(mat, -a, a, -0.16, -0.020, h / 2 - e, h / 2 + e, sauf='rgda').grille_plane(tranche, -a, a, h / 2 - e, h / 2 + e, -0.020)
+    f.boite(mat, -e, e, -0.16, -0.018, z0, z1, sauf='rbha').grille_plane(tranche, -e, e, z0, z1, -0.018)
     for s in (-1, 1):
         poignee(f, s * w / 2, -0.33, h / 2, s)
-    if cote < 0:
-        f.transforme(lambda p: (-p[0], p[1], p[2]))
     return f
 
 
-def tms4(mat='noir', tranche='use'):
-    """Turbosound TMS4 : l'aigu en fente en haut, le médium et son ogive ronde, le grave en bas, coupé en quatre."""
-    w, h, d = TMS4
+kick, KICK = chemins.caisson('kick', kick12, KICK_INVENTE)
+MUR_L = COLONNES * (KICK[0] + JEU)
+SOMMET = PALETTE[2] + ETAGES * KICK[1]      # le dessus des basses
+
+
+def turbine4(mat='noir', tranche='use'):
+    """Turbine 4 : l'aigu en fente en haut, le médium et son ogive ronde, le grave en bas, coupé en quatre."""
+    w, h, d = TURBINE4
     f = coque(w, h, d, mat, tranche, 'charbon', fond=0.45)
     a = w / 2 - PLI
     grave, medium, aigu = 0.615, (0.680, 0.920), (0.995, 1.105)
@@ -91,9 +71,9 @@ def tms4(mat='noir', tranche='use'):
     return f
 
 
-def t24n(mat='noir'):
-    """T24N : 2 x 12 pouces et un aigu, derrière une grille pleine hauteur."""
-    w, h, d = T24N
+def double12(mat='noir'):
+    """Double 12 : 2 x 12 pouces et un aigu, derrière une grille pleine hauteur."""
+    w, h, d = DOUBLE12
     f = coffre_trapeze(w, 0.30, h, d, mat, mat)
     a = w / 2 - PLI
     f.fente(mat, -a, a, PLI, h - PLI, 0, (-a + 0.012, a - 0.012, 0.035, h - 0.035))
@@ -105,9 +85,9 @@ def t24n(mat='noir'):
     return f
 
 
-def arcs_wide(mat='charbon'):
-    """L-Acoustics ARCS Wide couchée : façade grillagée."""
-    w, h, d = ARCS
+def arche(mat='charbon'):
+    """Arche, couchée : façade grillagée."""
+    w, h, d = ARCHE
     f = Forme().boite(mat, -w / 2, w / 2, -d, 0, 0, h, sauf='a')
     f.fente(mat, -w / 2, w / 2, 0, h, 0, (-w / 2 + 0.03, w / 2 - 0.03, 0.025, h - 0.025))
     return f.grille_plane('grille', -w / 2 + 0.03, w / 2 - 0.03, 0.025, h - 0.025, 0.002)
@@ -234,7 +214,7 @@ def pont():
 
 def tetes(genre):
     f = Forme()
-    tete, (w, h, _) = (tms4(), TMS4) if genre == 'tms4' else (t24n(), T24N)
+    tete, (w, h, _) = (turbine4(), TURBINE4) if genre == 'turbine4' else (double12(), DOUBLE12)
     x = MUR_L / 2 - 0.13 - w / 2
     for s in (-1, 1):
         f.ajoute(tete, s * x, -0.03, SOMMET)
@@ -258,20 +238,20 @@ def rubalise():
     return f
 
 
-def mur(genre='tms4'):
-    """Tout le mur. `genre` : « tms4 » (la photo) ou « t24n » (les têtes d'aujourd'hui)."""
+def mur(genre='turbine4'):
+    """Tout le mur. `genre` : « turbine4 » (la photo) ou « double12 » (les têtes d'aujourd'hui)."""
     f = Forme()
     for i in (-1, 0, 1):
         f.ajoute(palette(), i * (PALETTE[0] + 0.02), 0.08, 0)
-    gauche, droite = punisher(1), punisher(-1)
+    gauche, droite = kick(1), kick(-1)
     for e in range(ETAGES):
         for i in range(COLONNES):                       # de +x (gauche du public) vers -x : bande dehors, puis au centre
-            x = ((COLONNES - 1) / 2 - i) * (PUNISHER[0] + JEU)
-            f.ajoute(gauche if i % 2 == 0 else droite, x, (e * 7 + i * 5) % 4 * -0.004, PALETTE[2] + e * PUNISHER[1],
+            x = ((COLONNES - 1) / 2 - i) * (KICK[0] + JEU)
+            f.ajoute(gauche if i % 2 == 0 else droite, x, (e * 7 + i * 5) % 4 * -0.004, PALETTE[2] + e * KICK[1],
                      matieres={'noir': 'use'} if (e * 3 + i) % 5 == 1 else None)
     f.ajoute(tetes(genre))
-    bas = PONT_Z - 0.15 - ARCS[1]
-    f.ajoute(arcs_wide(), 0, PONT_Y + 0.25, bas)
+    bas = PONT_Z - 0.15 - ARCHE[1]
+    f.ajoute(arche(), 0, PONT_Y + 0.25, bas)
     for s in (-1, 1):                                   # les deux élingues bleues autour du pont
         _bande(f, (s * 0.30, PONT_Y + 0.262, bas), (s * 0.34, PONT_Y + 0.17, PONT_Z + 0.16), 0.060)
         _bande(f, (s * 0.34, PONT_Y + 0.17, PONT_Z + 0.165), (s * 0.34, PONT_Y - 0.20, PONT_Z + 0.165), 0.060)
@@ -287,7 +267,7 @@ def mur(genre='tms4'):
     return f.ajoute(murs.rack(), 2.45, -0.60)
 
 
-TAILLE = (MUR_L, SOMMET + TMS4[1])
+TAILLE = (MUR_L, SOMMET + TURBINE4[1])
 
 
 def strobes():
@@ -297,4 +277,4 @@ def strobes():
     return f
 
 
-CATALOGUE = {'Punisher V4': punisher, 'TMS4': tms4, 'T24N': t24n, 'ARCS Wide': arcs_wide}
+CATALOGUE = {'Kick 12': kick12, 'Turbine 4': turbine4, 'Double 12': double12, 'Arche': arche}

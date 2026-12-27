@@ -26,7 +26,7 @@ musique/              ta musique, jamais en ligne
 
 | Module | Rôle | Touche au jeu ? |
 | :--- | :--- | :--- |
-| `teuf_partie` | règles : argent, notoriété, public, police, bilan | non |
+| `teuf_partie` | règles : caisse, respect, public, police, bilan | non |
 | `teuf_deroule` | les moments de la soirée et les soucis | non |
 | `teuf_histoire` | le chapitre 0 : les étapes, une par une | oui |
 | `teuf_regisseur` | tenir la régie lumière : quand envoyer, l'intensité | non |
