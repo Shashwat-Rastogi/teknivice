@@ -1,4 +1,4 @@
-"""Chaque phrase montrée au joueur a sa traduction, avec les mêmes %d et %s, et aucune traduction ne traîne pour rien."""
+"""Chaque phrase montrée au joueur a sa traduction, avec les mêmes %d, %s et {menu}, et aucune traduction ne traîne pour rien."""
 import re
 from pathlib import Path
 
@@ -25,7 +25,7 @@ def _phrases() -> set[str]:
         out |= set(re.findall(r'\bT\(' + CHAINE, code))
         # tous les textes des lignes qui parlent au joueur, même derrière un « if »
         for ligne in code.splitlines():
-            if re.search(r'\b(say|montrer|action|ecrire|fail|laisser|guard_player_death|dire)\(|^local (MANQUE|CADEAU|TITRES)|\breturn "', ligne):
+            if re.search(r'\b(say|montrer|action|ecrire|fail|laisser|guard_player_death|dire)\(|^local (MANQUE|CADEAU|TITRES)|\breturn (if .* else )?"', ligne):
                 out |= set(re.findall(CHAINE, ligne))
         for bloc in re.findall(r'local MESSAGES = \{(.*?)\n\}', code, re.S):
             out |= set(re.findall(CHAINE, bloc))
@@ -49,6 +49,6 @@ def test_tout_est_traduit(langue):
 
 @pytest.mark.parametrize('langue', LANGUES, ids=lambda f: f.stem)
 def test_memes_nombres_au_meme_endroit(langue):
-    motif = re.compile(r'%[+\d.]*[dsf%]')
+    motif = re.compile(r'%[+\d.]*[dsf%]|\{\w+\}')
     faux = {fr: autre for fr, autre in _traductions(langue).items() if motif.findall(fr) != motif.findall(autre)}
     assert faux == {}

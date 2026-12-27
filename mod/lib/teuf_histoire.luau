@@ -13,6 +13,7 @@ local Show = require("teuf_show")
 local Site = require("teuf_site")
 local T = require("teuf_textes").t
 local Telephone = require("teuf_telephone")
+local Touches = require("teuf_touches")
 local Trip = require("teuf_trip")
 
 local Histoire = {}
@@ -66,7 +67,7 @@ function Histoire.new(o: Outils): any
     local self = setmetatable({
         o = o, objectif = Objectif.new(Jeu.call), actions = {} :: { any }, dechets = {} :: { Dechet }, sur_place = false,
         chapitre = if type(lu) == "table" and type(lu.chapitre) == "number" then lu.chapitre else 0,
-        regie = Regisseur.nouveau(), flow = nil :: any, telephone = nil :: any,
+        regie = Regisseur.nouveau(), compte = nil :: number?, flow = nil :: any, telephone = nil :: any,
     }, Histoire)
     self.telephone = Telephone.new(Jeu.say, function() self:rappel() end)
     self.flow = MissionFlow.new("teuf_ksam", {
@@ -208,10 +209,20 @@ function Histoire:envoyer()
     local verdict
     self.regie, verdict = Regisseur.envoyer(self.regie, pos)
     if verdict == "bien" then
+        Touches.vibrer(Jeu.call, 500, 255)
         Jeu.say(NOM, if self.regie.bons >= Regisseur.BUT then "Propre ! T'as l'œil" else "Oui ! Encore, à la prochaine phrase")
     elseif verdict == "tot" then
         Jeu.say(NOM, "Trop tôt. Attends que la lumière tombe, et compte avec")
     end
+end
+
+-- Chaque temps du compte à rebours se sent dans la manette, de plus en plus fort.
+function Histoire:compter(pos: number)
+    local compte = Regisseur.decompte(pos)
+    if compte and compte ~= self.compte then
+        Touches.vibrer(Jeu.call, 90, 200 - compte * 30)
+    end
+    self.compte = compte
 end
 
 -- Où en est la musique, en temps.
@@ -232,6 +243,7 @@ function Histoire:etapes_nuit(): Suite
             on_enter = function(ctx)
                 local at = o.teuf().reperes.groupe
                 self:scene().coupe = true
+                Jeu.alerter()
                 Jeu.say(NOM, groupe.alerte)
                 objectif:montrer("Relance le groupe, derrière le mur", at)
                 self:action("groupe", at, groupe.choix, function()
@@ -251,8 +263,9 @@ function Histoire:etapes_nuit(): Suite
         voisins = {
             on_enter = function()
                 local at = o.teuf().reperes.dj
+                Jeu.alerter()
                 Jeu.say(NOM, "Des voisins ont appelé, une patrouille tourne")
-                objectif:montrer("Baisse le son à la régie, ou dans le menu (Suppr)", at)
+                objectif:montrer("Baisse le son à la régie, ou dans le menu : {menu}", at)
                 self:action("son", at, "Baisser le son", function() self:baisser() end)
             end,
         },
@@ -282,7 +295,9 @@ function Histoire:etapes_nuit(): Suite
                 end, function() self:envoyer() end)
             end,
             on_tick = function(ctx)
-                self:scene().moment.energie = Regisseur.energie(self.regie, self:temps())
+                local pos = self:temps()
+                self:scene().moment.energie = Regisseur.energie(self.regie, pos)
+                self:compter(pos)
                 if self.regie.bons >= Regisseur.BUT then
                     ctx:transition("matin")
                 elseif secondes(ctx) > ATTENTE.regie then

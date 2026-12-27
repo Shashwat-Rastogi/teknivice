@@ -3,6 +3,7 @@
 
 local Plan = require("teuf_plan")
 local T = require("teuf_textes").t
+local Touches = require("teuf_touches")
 
 local Jeu = {}
 
@@ -24,9 +25,14 @@ function Jeu.call(name: string, sig: string, ...: any): ...any
     return table.unpack(r, 2, r.n)
 end
 
--- Un message à l'écran, dans la langue choisie.
+-- Une alerte dans la manette : quelque chose demande une réaction.
+function Jeu.alerter()
+    Touches.vibrer(Jeu.call, 350, 180)
+end
+
+-- Un message à l'écran, dans la langue choisie, avec les touches de ce que le joueur a en main.
 function Jeu.say(title: string, body: string)
-    title, body = T(title), T(body)
+    title, body = T(title), Touches.remplir(T(body))
     Jeu.log(title .. " - " .. body)
     if vise.gameui and vise.gameui.available() then
         pcall(vise.gameui.notice, "toast", title, body, nil, 5)

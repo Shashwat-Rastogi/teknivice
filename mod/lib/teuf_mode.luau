@@ -3,11 +3,13 @@
 -- Sans partie commencée (mode libre), il ne reste que le déroulé : les moments de la soirée, sans argent ni soucis.
 
 local Deroule = require("teuf_deroule")
+local Jeu = require("teuf_jeu")
 local Ksam = require("teuf_ksam")
 local ListMenu = require("list_menu_helpers")
 local Partie = require("teuf_partie")
 local Reglages = require("teuf_reglages")
 local T = require("teuf_textes").t
+local Touches = require("teuf_touches")
 local WorldHelpers = require("world_helpers")
 
 local Mode = {}
@@ -355,6 +357,9 @@ function Mode:raconter(e: Partie.Evenement)
         self:annoncer(self:moment())
         return
     end
+    if e.genre == "souci" or e.genre == "alerte" or e.genre == "ultimatum" then
+        Jeu.alerter()
+    end
     local souci = Deroule.souci(e.quoi)
     if not souci then
         self.say("Pose ta teuf", MESSAGES[e.genre])
@@ -451,7 +456,10 @@ function Mode:draw(posee: boolean)
         end
         local souci = self:souci()
         if souci then
-            table.insert(textes, string.format(T("Suppr : %s (%d s)"), T(souci.choix), math.ceil(s.suivi.reste)))
+            table.insert(textes, string.format(T("%s : %d s"), T(souci.choix), math.ceil(s.suivi.reste)))
+        end
+        if souci or s.ultimatum then
+            table.insert(textes, Touches.remplir(T("Menu : {menu}")))
         end
         panneau(textes, s.ultimatum ~= nil or souci ~= nil)
     elseif b and self.bilan_reste > 0 then

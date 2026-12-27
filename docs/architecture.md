@@ -31,6 +31,7 @@ musique/              ta musique, jamais en ligne
 | `teuf_histoire` | le chapitre 0 : les étapes, une par une | oui |
 | `teuf_regisseur` | tenir la régie lumière : quand envoyer, l'intensité | non |
 | `teuf_objectif`, `teuf_telephone` | l'objectif affiché et le point sur la carte ; l'infoline | oui |
+| `teuf_touches` | clavier ou manette : le raccourci du menu, la touche écrite dans les messages, les vibrations | par VISE |
 | `teuf_reglages` | les réglages du menu, gardés entre deux parties | par VISE |
 | `teuf_textes`, `teuf_langue_en` | la langue choisie, et une traduction par fichier | non |
 | `teuf_jeu`, `teuf_gens` | les appels au jeu dont tout le monde se sert ; les danseurs et l'équipe | oui |
@@ -61,4 +62,5 @@ Le jeu garde en mémoire un modèle déjà lu. Après un changement de forme, ch
 - Le jeu ne lit pas le mp3, et refuse un son de plus de 32 Mo.
 - Un modèle a 65 000 sommets au plus.
 - `vise-mod-test` limite le travail par image : dans un test long, glisser des `T.wait`.
-- Touches évitées, car d'autres mods s'en servent : F3, F6 à F9, F11, F12, Inser, Page haut.
+- Touches évitées, car d'autres mods s'en servent : F3, F6 à F9, F11, F12, Inser, Page haut. À la manette : View + Menu, LB + haut ou bas, RB + droite.
+- Dans un message, écrire `{menu}` ou `{remballer}`, jamais « Suppr » : le mod met la touche du clavier ou de la manette.

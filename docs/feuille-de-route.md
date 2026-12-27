@@ -43,6 +43,7 @@ Une version est finie quand quelqu'un d'autre que son auteur l'a jouée du débu
 - [ ] écouter la radio du jeu sortir du mur
 - [ ] un premier essai sous Windows
 - [x] des réglages simples dans le menu : flashs, force des lumières, volume, nombre de personnes
+- [x] tout jouer à la manette, avec des vibrations utiles
 - [x] une installation qui pose les questions, lancée d'un double-clic
 - [x] une traduction par fichier, et l'anglais pour commencer
 

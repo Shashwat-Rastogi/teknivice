@@ -41,16 +41,20 @@ function Regisseur.energie(etat: Etat, pos: number): number
     return if pos % PHRASE >= PHRASE - CREUX then BAS else CALME
 end
 
+-- Le compte à rebours avant la phrase : 4, 3, 2, 1, ou nil le reste du temps.
+function Regisseur.decompte(pos: number): number?
+    local reste = PHRASE - pos % PHRASE
+    return if reste <= CREUX then math.ceil(reste) else nil
+end
+
 -- Ce que dit le bouton : attendre, le compte à rebours, ou envoyer.
 function Regisseur.consigne(etat: Etat, pos: number): string
-    local dans = pos % PHRASE
     local _, verdict = Regisseur.envoyer(etat, pos)
     if verdict == "bien" then
         return "Envoie !"
-    elseif dans >= PHRASE - CREUX then
-        return tostring(math.ceil(PHRASE - dans))
     end
-    return "Attends la fin de la phrase"
+    local compte = Regisseur.decompte(pos)
+    return if compte then tostring(compte) else "Attends la fin de la phrase"
 end
 
 return Regisseur

@@ -40,12 +40,14 @@ Relance le jeu, va sur un terrain plat, appuie sur **F5**. Le pas à pas est dan
 
 ## Les touches
 
-| Touche | Effet |
+| Clavier | Effet |
 | :--- | :--- |
 | **F5** | monte la teuf devant toi (refuse sur la route ou en pente ; le jour, la nuit tombe) |
 | **Fin** | remballe tout, les gens repartent à pied |
 | **Suppr** | le menu : l'histoire, une partie, le choix du mur, le son, les réglages |
 | **Début** | écran noir, la teuf se monte sur un grand terrain et tu arrives à pied |
+
+**À la manette : LB + croix droite** (L1 + croix droite) ouvre le même menu, et tout s'y trouve : poser, voyager, remballer, régler. Le reste passe par les boutons du jeu. Les messages affichent la bonne touche selon ce que tu as en main. La manette vibre quand il faut réagir, et donne le compte à rebours à la régie lumière ; ça se coupe dans les réglages.
 
 À plus de 400 m, tout se range tout seul.
 
@@ -58,7 +60,8 @@ Relance le jeu, va sur un terrain plat, appuie sur **F5**. Le pas à pas est dan
 | Mode libre : mur de Ksam Ostranyt, teknival, DJ, régie, lumières, mapping, fumée | joué en jeu |
 | Histoire, premier chapitre : la teuf de Ksam Ostranyt | codé et testé hors du jeu, à jouer |
 | Mode partie : argent, public, police, soucis, achats | codé et testé hors du jeu, à jouer |
-| Réglages : flashs, lumières, volume, monde, français ou anglais | codés et testés hors du jeu |
+| Réglages : flashs, lumières, volume, monde, vibrations, français ou anglais | codés et testés hors du jeu |
+| Manette | codée et testée hors du jeu, à essayer en jeu |
 | Radio du jeu quand on n'a pas mis de musique | codée et testée hors du jeu, à écouter en jeu |
 | Suite de l'histoire : camtar, transport, bar, équipe | [écrite sur le papier](docs/histoire.md), à coder |
 | Windows | commandes prévues pour, **pas encore essayées** : développé sous Linux |

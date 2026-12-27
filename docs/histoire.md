@@ -172,6 +172,7 @@ Une bonne galère a **plusieurs sorties**, au moins une drôle, et se voit avant
 - On ne donne pas de vrais lieux de teuf, ni de vrais numéros, ni de vrais noms de gens sans leur accord.
 - Un autre vrai sound system n'entre dans le jeu que s'il a dit oui.
 - Le générique remercie [Pose ton son](https://posetonson.com), qui a donné l'idée.
+- Tout se joue à la manette comme au clavier : pas d'action réservée à une touche du clavier.
 - On doit pouvoir jouer sans lire : une galère se voit et s'entend avant de s'écrire.
 - L'histoire se joue en solo du début à la fin, même quand le multi existera.
 

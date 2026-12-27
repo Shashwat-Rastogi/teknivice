@@ -43,6 +43,8 @@ The mod itself speaks English: **Delete**, « Réglages », then « Langue ».
 
 Restart the game, find flat ground, press **F5**. **End** packs up, **Delete** opens the menu, **Home** takes you to a party.
 
+**On a controller, LB + D-pad right** (L1 + D-pad right) opens the same menu, and everything is in there. The controller rumbles when something needs you, and counts you in at the lighting desk.
+
 Developed on Linux. The commands are meant to work on Windows too, but nobody has tried yet.
 
 > **Flashing lights warning.** To turn them off: **Delete**, "Settings", "Flashing lights: off". Nothing blinks any more, and the choice is saved.

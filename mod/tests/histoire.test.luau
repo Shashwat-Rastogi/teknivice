@@ -4,6 +4,7 @@ local Mode = require("teuf_mode")
 local PhoneComms = require("phone_comms")
 local PromptHub = require("prompt_hub")
 local Show = require("teuf_show")
+local Touches = require("teuf_touches")
 local Trip = require("teuf_trip")
 
 -- Un faux jeu : le joueur est où on le met, et appuie sur le bouton affiché quand on le demande.
@@ -140,6 +141,7 @@ T.test("trois bons envois à la régie lumière, et le jour se lève", function(
         if b and b.texte == "Envoie !" then appuyer() else avancer(0.1) end
     end
     T.truthy(creux)
+    T.assert_not_called("PAD::SET_CONTROL_SHAKE") -- au clavier, rien ne vibre
     T.equal(histoire.flow:current_state(), "matin")
     T.equal(mode:moment().jour, true)
 end)
@@ -211,4 +213,21 @@ T.test("le menu propose l'histoire en premier, et laisse la partie en pause pend
     T.equal(table.find(mode:rangs(), "poser"), nil)
     histoire:choisir("histoire_stop")
     T.equal(mode:active(), true)
+end)
+
+T.test("à la manette, on sent le compte à rebours et l'envoi", function()
+    monde()
+    T.pad_axis("LY", 1); T.wait(50); Touches.tick(1e6); T.pad_axis("LY", 0)
+    histoire:commencer("route"); teuf = nouvelle_teuf(); histoire.sur_place = true
+    histoire.flow:transition("regie")
+    placer(MUR.x - 1.3, MUR.y + 15)
+    local avant = T.call_count("PAD::SET_CONTROL_SHAKE")
+    for _ = 1, 200 do
+        local b = bouton()
+        if histoire.regie.bons == 1 then break end
+        if b and b.texte == "Envoie !" and ms > 5000 then appuyer() else avancer(0.1) end
+    end
+    T.equal(histoire.regie.bons, 1)
+    T.equal(T.call_count("PAD::SET_CONTROL_SHAKE") - avant, 5) -- quatre temps, puis l'envoi
+    histoire:choisir("histoire_stop")
 end)

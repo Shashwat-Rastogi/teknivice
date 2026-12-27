@@ -39,3 +39,12 @@ T.test("le bouton compte à rebours puis dit d'envoyer", function()
     T.equal(Regisseur.consigne(etat, 29.5), "3")
     T.equal(Regisseur.consigne(etat, 32), "Envoie !")
 end)
+
+T.test("le compte à rebours ne donne que quatre temps", function()
+    local vus = {}
+    for pos = 32, 64, 0.1 do
+        local n = Regisseur.decompte(pos)
+        if n and vus[#vus] ~= n then table.insert(vus, n) end
+    end
+    T.equal(table.concat(vus, " "), "4 3 2 1")
+end)

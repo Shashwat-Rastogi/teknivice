@@ -3,6 +3,7 @@
 -- F5 = monter les murs, les structures et les lumières devant soi, le son part et les gens viennent danser. Fin (END) = tout remballer.
 -- Début (HOME) = écran noir, la teuf se monte sur un grand terrain, de nuit, et on arrive à pied.
 -- Suppr (DELETE) = le menu : l'histoire, une partie (argent, public, police), le matos, le son, les réglages.
+-- À la manette : LB + croix droite ouvre ce même menu, où tout se trouve.
 -- Sans les modèles du mod (dossier mods/stream), F5 pose un petit mur avec les enceintes du jeu.
 -- Sans musique à soi (dossier musique), le mur passe la radio du jeu.
 
@@ -19,10 +20,9 @@ local Sol = require("teuf_sol")
 local Son = require("teuf_son")
 local Sons = require("teuf_sons")
 local T = require("teuf_textes").t
+local Touches = require("teuf_touches")
 local Tekni = require("teuf_tekni")
 local Trip = require("teuf_trip")
-
-local KEY_START, KEY_STOP, KEY_TRIP, KEY_MENU = "F5", "END", "HOME", "DELETE"
 
 -- ---- réglages ----
 local BIG = { ksam = Ksam, tekni = Tekni } :: { [string]: any } -- les installations faites de nos modèles 3D
@@ -381,7 +381,7 @@ end
 -- Le joueur et sa position, s'il peut poser le son maintenant.
 local function ready_player(): (string?, Plan.Vec?)
     if teuf then
-        say("Pose ta teuf", "Le mur est déjà posé. Fin pour remballer")
+        say("Pose ta teuf", "Le mur est déjà posé. Pour remballer : {remballer}")
         return nil, nil
     end
     local ped, at = Jeu.joueur()
@@ -574,7 +574,7 @@ local function pack_up()
 end
 
 local function menu_tick(dt: number)
-    if vise.input.just_pressed(KEY_MENU) and not trip then
+    if Touches.demande("menu") and not trip then
         mode:menu(teuf ~= nil, teuf ~= nil and teuf.son.suivante ~= nil)
     end
     local choice = mode:tick(dt, teuf ~= nil and teuf.walls > 0 and teuf.walls_left == 0)
@@ -597,15 +597,26 @@ end
 
 -- F5 et Début. Pendant l'histoire, c'est elle qui mène.
 local function keys_tick()
-    local poser, voyage = vise.input.just_pressed(KEY_START), vise.input.just_pressed(KEY_TRIP)
+    local poser, voyage = Touches.demande("poser"), Touches.demande("voyage")
     if (poser or voyage) and histoire:active() then
-        say("Histoire", "Suis l'histoire, ou laisse-la tomber dans le menu (Suppr)")
+        say("Histoire", "Suis l'histoire, ou laisse-la tomber dans le menu : {menu}")
     elseif poser then
         start()
     elseif voyage then
         go()
-    elseif vise.input.just_pressed(KEY_STOP) then
+    elseif Touches.demande("remballer") then
         pack_up()
+    end
+end
+
+-- La première fois qu'on joue à la manette, dit comment ouvrir le menu. Une seule fois pour toutes.
+local pad_hint = vise.storage.get("astuce_manette") == true
+local function hint_tick()
+    Touches.tick(clock)
+    if not pad_hint and Touches.manette() and Jeu.joueur() then
+        pad_hint = true
+        vise.storage.set("astuce_manette", true)
+        say("Pose ta teuf", "Le menu à la manette : {menu}")
     end
 end
 
@@ -643,6 +654,7 @@ vise.on_tick(function(dt: number)
     if trip and trip_tick() then
         return
     end
+    hint_tick()
     keys_tick()
     menu_tick(dt)
     histoire:tick(dt, clock)
@@ -698,4 +710,4 @@ vise.on_unload(function(reason)
     end
 end)
 
-log("prêt : " .. KEY_START .. " pose le mur, " .. "Fin remballe, " .. "Début emmène au teknival, Suppr ouvre le menu")
+log("prêt : F5 pose le mur, Fin remballe, Début emmène au teknival, Suppr ou LB + croix droite ouvre le menu")

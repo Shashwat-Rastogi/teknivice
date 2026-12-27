@@ -63,13 +63,14 @@ La suite de cette page fait la même chose étape par étape.
 
 ## Dans le jeu
 
-**Suppr** ouvre le menu. Commence par « Histoire : ta première teuf », ou pose directement un mur. Dans « Réglages » : les flashs, la force des lumières, le volume, le nombre de personnes et la langue.
+**Suppr**, ou **LB + croix droite** à la manette, ouvre le menu. Commence par « Histoire : ta première teuf », ou pose directement un mur. Dans « Réglages » : les flashs, la force des lumières, le volume, le nombre de personnes, les vibrations et la langue.
 
 ## Si ça coince
 
 | Ce que tu vois | Ce qu'il faut regarder |
 | :--- | :--- |
 | F5 ne fait rien | le journal `vise.log` doit dire `teuf: prêt` |
+| Le menu ne s'ouvre pas à la manette | tiens LB, puis appuie sur la croix à droite. Un autre mod peut avoir pris ce raccourci : il se change en haut de `mod/lib/teuf_touches.luau` |
 | « Trop en pente » ou « la route » | cherche plus plat, ou plus loin de la route ; **Début** t'emmène sur un terrain qui marche |
 | Un petit mur au lieu du grand | les modèles ne sont pas chargés : relance le jeu |
 | Les lumières sont en avance ou en retard | `SOUND.lead`, en haut de `mod/teuf.luau`, en millisecondes |
