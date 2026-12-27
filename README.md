@@ -8,7 +8,7 @@
 
 > **Inspiré par [Pose ton son](https://posetonson.com)**, le jeu de free party gratuit dans le navigateur. Sans lui, ce mod n'existerait pas : [va y jouer](#merci-à-pose-ton-son).
 
-> **C'est un début.** Le mode libre et les murs tournent en jeu. Le mode partie est codé et testé hors du jeu, pas encore joué. Le mode histoire n'est qu'un plan pour l'instant. L'état exact est [plus bas](#où-on-en-est).
+> **C'est un début.** Le mode libre et les murs tournent en jeu. Le premier chapitre de l'histoire et le mode partie sont codés et testés hors du jeu, pas encore joués. L'état exact est [plus bas](#où-on-en-est).
 
 ## Ce que fait le mod
 
@@ -18,6 +18,7 @@
 - **Une régie façade** face au mur : le DJ, la personne aux lumières, le vidéoprojecteur.
 - **Lumières et mapping calés sur les kicks** : lyres, lasers, PAR, stroboscopes, et la vidéo sur la déco en haut du mur.
 - **Ta musique**, ou la radio du jeu si tu n'en mets pas.
+- **Un premier chapitre d'histoire** : l'infoline appelle, tu trouves la teuf de Ksam Ostranyt, tu donnes quatre coups de main et tu repars avec deux vieux caissons.
 - **Un mode partie** : de l'argent, de la notoriété, des plaintes, la police, et des murs à acheter.
 
 ![Les 15 caissons du projet](docs/images/caissons.png)
@@ -30,13 +31,10 @@ Il te faut GTA VI, [VISE](https://github.com/letilav0/VISE) déjà installé, et
 git clone https://github.com/mrfrenchbox/pose-ta-teuf.git
 cd pose-ta-teuf
 pip install -r requirements.txt
-cp reglages.exemple.json reglages.json   # puis écris dedans où sont le jeu et VISE
-python teuf.py verifier                  # dit ce qui manque
-python teuf.py donneurs                  # une seule fois : lit ce qu'il faut dans ton jeu
-python teuf.py modeles                   # fabrique les murs, la déco, les lumières
-python teuf.py musique                   # facultatif : prépare ta musique
-python teuf.py installer
+python teuf.py            # demande où sont le jeu et VISE, fabrique les murs, installe
 ```
+
+Sans ligne de commande : télécharge le projet (bouton vert « Code », puis « Download ZIP »), décompresse-le et double-clique sur `installer.bat` sous Windows, ou lance `installer.sh` sous Linux.
 
 Relance le jeu, va sur un terrain plat, appuie sur **F5**. Le pas à pas est dans [docs/installer.md](docs/installer.md).
 
@@ -46,21 +44,23 @@ Relance le jeu, va sur un terrain plat, appuie sur **F5**. Le pas à pas est dan
 | :--- | :--- |
 | **F5** | monte la teuf devant toi (refuse sur la route ou en pente ; le jour, la nuit tombe) |
 | **Fin** | remballe tout, les gens repartent à pied |
-| **Suppr** | le menu : choisir le mur, commencer une partie, régler le son, changer de station |
+| **Suppr** | le menu : l'histoire, une partie, le choix du mur, le son, les réglages |
 | **Début** | écran noir, la teuf se monte sur un grand terrain et tu arrives à pied |
 
 À plus de 400 m, tout se range tout seul.
 
-> **Attention, lumières clignotantes.** Le mod a des stroboscopes et des flashs rapides. Pour couper les stroboscopes : `STROBES = false` en haut de `mod/teuf.luau`.
+> **Attention, lumières clignotantes.** Le mod a des stroboscopes et des flashs rapides. Pour les couper : **Suppr**, « Réglages », « Flashs : non ». Plus rien ne clignote, ni les lyres, ni le mapping. Le réglage est gardé.
 
 ## Où on en est
 
 | Quoi | État |
 | :--- | :--- |
 | Mode libre : mur de Ksam Ostranyt, teknival, DJ, régie, lumières, mapping, fumée | joué en jeu |
+| Histoire, premier chapitre : la teuf de Ksam Ostranyt | codé et testé hors du jeu, à jouer |
 | Mode partie : argent, public, police, soucis, achats | codé et testé hors du jeu, à jouer |
+| Réglages : flashs, lumières, volume, monde, français ou anglais | codés et testés hors du jeu |
 | Radio du jeu quand on n'a pas mis de musique | codée et testée hors du jeu, à écouter en jeu |
-| Mode histoire : tutoriel, camtar, transport, bar, équipe | [écrit sur le papier](docs/histoire.md), à coder ; son décor, la teuf de Ksam Ostranyt, tourne déjà |
+| Suite de l'histoire : camtar, transport, bar, équipe | [écrite sur le papier](docs/histoire.md), à coder |
 | Windows | commandes prévues pour, **pas encore essayées** : développé sous Linux |
 
 ## Où on va
@@ -74,7 +74,7 @@ Tu reçois un message, tu trouves ta première teuf, chez Ksam Ostranyt, et tu e
 - **Monter une équipe** et te faire une place parmi les autres sounds.
 - **Plus tard, peut-être, à plusieurs** : le mod est solo et local aujourd'hui, [le chemin est long mais il est écrit](docs/multi.md).
 
-Rien de tout ça n'est encore codé, sauf le décor de la première teuf. L'ordre des versions est dans la [feuille de route](docs/feuille-de-route.md), et tes idées sont attendues dans la [boîte à idées](docs/idees.md).
+La première teuf est codée, le reste non. L'ordre des versions est dans la [feuille de route](docs/feuille-de-route.md), et tes idées sont attendues dans la [boîte à idées](docs/idees.md).
 
 ## Participer
 

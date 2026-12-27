@@ -29,6 +29,7 @@ function Rig.new(call: Call, rgb: { [string]: { number } }, led_tints: { string 
         pars = {} :: { Item? }, fills = {} :: { Plan.Vec }, -- la face des PAR par couleur, et leur lumière sur le mur
         toujours = {} :: { Item }, lampe = nil :: Plan.Vec?, -- allumé tant qu'il y a du courant
         washes = {} :: { Plan.Vec },
+        force = 1, -- le réglage du joueur : force de la lumière jetée sur les gens et le mur
     }, Rig)
 end
 
@@ -94,7 +95,7 @@ function Rig:steady(m: Show.Moment)
         self:show(item, i == tint)
     end
     for _, at in self.fills do
-        self:light(at, self.rgb[self.led_tints[tint]], FILL_RANGE, FILL_POWER * (0.7 + 0.3 * m.kick))
+        self:light(at, self.rgb[self.led_tints[tint]], FILL_RANGE, FILL_POWER * self.force * (0.7 + 0.3 * m.kick))
     end
     for _, item in self.toujours do
         self:show(item, true)
@@ -104,10 +105,11 @@ function Rig:steady(m: Show.Moment)
     end
 end
 
--- `energy` : 0 à 1, l'intensité du moment de la soirée. Calage : les lyres à moitié. Plein feu : tout.
-function Rig:tick(song: Show.Song, ms: number, strobes: boolean, energy: number?)
+-- `flashs` : false, rien ne clignote. `energy` : 0 à 1, l'intensité du moment de la soirée. Calage : les lyres à moitié. Plein feu : tout.
+function Rig:tick(song: Show.Song, ms: number, flashs: boolean, energy: number?)
     local e = energy or 1
     local m = Show.moment(song, ms)
+    m = if flashs then m else Show.sans_flash(m)
     self:steady(m)
     for i, f in self.heads do
         Show.head(m, f.head, math.max(1, #f.tints), f.aim)
@@ -133,9 +135,9 @@ function Rig:tick(song: Show.Song, ms: number, strobes: boolean, energy: number?
         self:show(self.ring[i], ring and i == tint)
         self:show(self.rays[i], rays and i == tint)
     end
-    self:show(self.strobe, strobes and e >= 0.9 and Show.strobe(m))
+    self:show(self.strobe, e >= 0.9 and Show.strobe(m))
     local c = self.rgb[self.led_tints[tint]]
-    local power = WASH_POWER * (if m.calm then 0.25 else 0.15 + 0.85 * m.kick) * math.clamp(e, 0.3, 1)
+    local power = WASH_POWER * self.force * (if m.calm then 0.25 else 0.15 + 0.85 * m.kick) * math.clamp(e, 0.3, 1)
     for _, at in self.washes do
         self:light(at, c, WASH_RANGE, power)
     end

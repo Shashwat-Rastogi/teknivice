@@ -23,8 +23,9 @@ local SOLID_DEPTH = 2.65
 local REGIE = 15 -- mètres entre le mur et la régie
 local DECO = { 0, -0.2, 3.75 } -- le milieu de la déco, que vise le vidéoprojecteur
 local SLOPE = 2
+Ksam.GROUPE = "prefab_am_generator_02a" -- le groupe électrogène, que l'histoire demande de relancer
 local EXTRAS = { -- modèle, avant, droite, tour
-    { "prefab_am_generator_02a", -9, 7, 90 }, { "prop_am_barrel_brazier_01a", 11, 9, 0 },
+    { Ksam.GROUPE, -9, 7, 90 }, { "prop_am_barrel_brazier_01a", 11, 9, 0 },
     { "prop_am_camping_tent_l_01b", 28, 6, 15 }, { "prop_am_camping_tent_s_01a", 26, -6, 40 },
 }
 

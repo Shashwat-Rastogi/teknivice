@@ -8,7 +8,7 @@
 
 > **Inspired by [Pose ton son](https://posetonson.com)**, a free party game you can play for free in your browser, also in English. This mod would not exist without it: if you like the idea, go play it first. The two projects are separate, and no code, 3D model or image was taken from it. Some starting numbers of the career mode follow its public documentation.
 
-> **Early days.** Free mode and the speaker walls run in game. Career mode is coded and tested outside the game, not played yet. Story mode is only a plan.
+> **Early days.** Free mode and the speaker walls run in game. The first story chapter and career mode are coded and tested outside the game, not played yet.
 
 ## What it does
 
@@ -17,11 +17,12 @@
 - A DJ who mixes on the kick, and a front-of-house booth facing the wall.
 - Moving heads, lasers, strobes and projection mapping synced to the kicks.
 - Your own music, or the game's radio if you add none.
+- A first story chapter: the infoline calls, you find the party, lend a hand four times and leave with two old speakers.
 - Career mode: money, reputation, noise complaints, police, walls to buy.
 
 ## Where it is going
 
-A real story mode. You get a text, find your first party, and leave wanting to throw your own. Then you earn money, tune your rig by ear, buy a van, run a bar, build a crew and set up in ten different kinds of places. None of this is coded yet, apart from the setting of that first party. Playing with friends is a hope for later: the mod is single-player and local today.
+A real story mode. You get a text, find your first party, and leave wanting to throw your own. Then you earn money, tune your rig by ear, buy a van, run a bar, build a crew and set up in ten different kinds of places. Only that first party is coded so far. Playing with friends is a hope for later: the mod is single-player and local today.
 
 See the [roadmap](docs/feuille-de-route.md), the [story](docs/histoire.md), the [idea box](docs/idees.md) and the [multiplayer notes](docs/multi.md) (in French). Ideas in English are welcome: open an issue.
 
@@ -33,19 +34,18 @@ You need GTA VI, [VISE](https://github.com/letilav0/VISE) already installed, and
 git clone https://github.com/mrfrenchbox/pose-ta-teuf.git
 cd pose-ta-teuf
 pip install -r requirements.txt
-cp reglages.exemple.json reglages.json   # then write where the game and VISE are
-python teuf.py verifier                  # shows what is missing
-python teuf.py donneurs                  # once: reads what it needs from your own game
-python teuf.py modeles                   # builds the walls, decor and lights
-python teuf.py musique                   # optional: prepares your music
-python teuf.py installer
+python teuf.py            # asks where the game and VISE are, builds the walls, installs
 ```
+
+No command line? Download the project as a ZIP, unpack it, then double-click `installer.bat` on Windows or run `installer.sh` on Linux. The installer asks its questions in French for now.
+
+The mod itself speaks English: **Delete**, « Réglages », then « Langue ».
 
 Restart the game, find flat ground, press **F5**. **End** packs up, **Delete** opens the menu, **Home** takes you to a party.
 
 Developed on Linux. The commands are meant to work on Windows too, but nobody has tried yet.
 
-> **Flashing lights warning.** Set `STROBES = false` at the top of `mod/teuf.luau` to turn strobes off.
+> **Flashing lights warning.** To turn them off: **Delete**, "Settings", "Flashing lights: off". Nothing blinks any more, and the choice is saved.
 
 ## What is not in here
 

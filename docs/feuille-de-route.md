@@ -14,9 +14,9 @@ C'est un projet ouvert : l'ordre peut bouger, les idées aussi. Il n'y a **pas d
 | Version | Nom | Ce qu'on pourra faire | État |
 | :--- | :--- | :--- | :--- |
 | **0.1** | La teuf tient debout | poser un mur, un DJ, une régie, des lumières, voir la soirée se dérouler | **jouable** |
-| **0.2** | On peaufine | jouer une partie complète, avec une radio du jeu qui marche et un essai sous Windows | en cours |
-| **0.3** | Chez Ksam | vivre sa première teuf : le tutoriel, du message reçu au lever du jour | à coder |
-| **0.4** | Ton premier mur | fonder ton sound, faire des petits boulots, acheter tes caissons, régler ta sono | à coder |
+| **0.2** | On peaufine | jouer une partie complète, avec une radio du jeu qui marche et un essai sous Windows | codé, à essayer en jeu |
+| **0.3** | Chez Ksam | vivre sa première teuf : le tutoriel, du message reçu au lever du jour | codé, à essayer en jeu |
+| **0.4** | Ton premier mur | fonder ton sound, faire des petits boulots, acheter tes caissons, régler ta sono | commencé |
 | **0.5** | Le camtar | acheter un camion, charger, livrer, tomber en panne | à coder |
 | **0.6** | Le bar et l'équipe | tenir un bar, recruter, confier des postes | à coder |
 | **0.7** | Toutes les teufs | poser ailleurs et autrement : hangar, plage, camion-sono, soirée légale... | à coder |
@@ -42,25 +42,27 @@ Une version est finie quand quelqu'un d'autre que son auteur l'a jouée du débu
 - [ ] jouer une partie entière et régler les chiffres
 - [ ] écouter la radio du jeu sortir du mur
 - [ ] un premier essai sous Windows
-- [ ] des réglages simples dans le menu : stroboscopes, force des lumières, volume, nombre de personnes
-- [ ] une installation plus facile, sans ligne de commande si possible
-- [ ] les textes dans des fichiers à part, pour pouvoir traduire
+- [x] des réglages simples dans le menu : flashs, force des lumières, volume, nombre de personnes
+- [x] une installation qui pose les questions, lancée d'un double-clic
+- [x] une traduction par fichier, et l'anglais pour commencer
 
 ### 0.3, Chez Ksam
 
-- [ ] le message, l'infoline, le point sur la carte
-- [ ] arriver à pied, au son, dans la teuf qui tourne déjà
-- [ ] quatre coups de main qui apprennent le jeu
-- [ ] le lever du jour, le rangement, et deux vieux caissons pour commencer
+- [x] l'appel de l'infoline, le point sur la carte
+- [x] arriver à pied, au son, dans la teuf qui tourne déjà
+- [x] quatre coups de main qui apprennent le jeu
+- [x] le lever du jour, le rangement, et deux vieux caissons pour commencer
+- [ ] le jouer pour de vrai, du début à la fin, et corriger ce qui cloche
+- [ ] d'autres phrases, des gestes, des visages : pour l'instant l'équipe parle par messages
 
 ### 0.4, Ton premier mur
 
 - [ ] le nom, le logo et la couleur de ton sound
-- [ ] un petit mur de départ
+- [x] un petit mur de départ : deux vieux caissons, puis huit, puis vingt-quatre
 - [ ] les premiers [moyens de gagner de l'argent](histoire.md#gagner-sa-vie)
 - [ ] le magasin et l'occasion : du neuf cher, du vieux à réparer
 - [ ] la [sono à régler](histoire.md#régler-la-sono), en version simple
-- [ ] repérer un terrain avant d'y poser
+- [x] repérer un terrain avant d'y poser
 
 ### 0.5, Le camtar
 
@@ -110,7 +112,7 @@ Une version est finie quand quelqu'un d'autre que son auteur l'a jouée du débu
 | coder en Python | les caissons, la déco, l'installation |
 | coder en Luau | les missions, le bar, le camion |
 | coder en C ou C++ | la [recherche pour le multi](multi.md) |
-| les langues | une traduction, dès que les textes sont à part |
+| les langues | [une traduction](../CONTRIBUTING.md#traduire) : un seul fichier à remplir |
 
 Les tâches prêtes à prendre sont dans les [*issues* « help wanted »](https://github.com/mrfrenchbox/pose-ta-teuf/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22). Une idée te plaît ? Mets un 👍 dessus : ça nous aide à choisir.
 

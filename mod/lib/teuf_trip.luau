@@ -10,7 +10,7 @@ Trip.__index = Trip
 export type Vec = { x: number, y: number, z: number }
 type Call = (name: string, sig: string, ...any) -> ...any
 
-local PLACE = { x = -4257, y = 5549.9 } -- l'aérodrome des outils de test de VISE
+Trip.PLACE = { x = -4257, y = 5549.9 } -- l'aérodrome des outils de test de VISE
 local HOVER = 40 -- hauteur d'attente du joueur, figé, pendant que le décor charge
 local TOP = 500 -- on cherche le sol depuis le haut : un toit se voit comme une bosse
 local LOAD_MIN, LOAD_MAX = 4, 25 -- secondes
@@ -31,15 +31,15 @@ function Trip.new(call: Call, ped: string, from: Vec, now: number): any
     }, Trip)
     for i = -REACH, REACH do
         for j = -REACH, REACH do
-            table.insert(self.spots, { x = PLACE.x + i * STEP, y = PLACE.y + j * STEP })
+            table.insert(self.spots, { x = Trip.PLACE.x + i * STEP, y = Trip.PLACE.y + j * STEP })
         end
     end
     local function far(s: any): number
-        return (s.x - PLACE.x) ^ 2 + (s.y - PLACE.y) ^ 2
+        return (s.x - Trip.PLACE.x) ^ 2 + (s.y - Trip.PLACE.y) ^ 2
     end
     table.sort(self.spots, function(a, b) return far(a) > far(b) end) -- le plus proche est pris en premier, à la fin
     self:hold(true)
-    self:move(PLACE.x, PLACE.y, HOVER)
+    self:move(Trip.PLACE.x, Trip.PLACE.y, HOVER)
     return self
 end
 
@@ -130,7 +130,7 @@ function Trip:tick(now: number): string
     if self.state == "loading" then
         if waited < LOAD_MIN then
             return "wait"
-        elseif self:floor(PLACE.x, PLACE.y) then
+        elseif self:floor(Trip.PLACE.x, Trip.PLACE.y) then
             self.state = "searching"
         elseif waited > LOAD_MAX then
             self:cancel()

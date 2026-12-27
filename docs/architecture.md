@@ -1,7 +1,8 @@
 # Comment c'est rangé
 
 ```
-teuf.py               la commande unique : verifier, musique, donneurs, modeles, installer, retirer, tester, apercu
+installer.bat .sh     l'installation en un double-clic
+teuf.py               la commande unique ; seule, elle pose les questions. Sinon : verifier, musique, donneurs, modeles, installer, retirer, tester, apercu
 mod/
   teuf.luau           le script chargé par VISE : touches, montage, nettoyage
   lib/teuf_*.luau     un module par sujet (tableau plus bas)
@@ -16,7 +17,7 @@ modeles/              les modèles 3D, écrits en Python
   fabriquer.py        assemble tout au format du jeu
   apercu.py           dessine sans le jeu
   vise/               outils copiés de VISE (MIT)
-outils/               musique, kicks, installation, lecture du jeu, réglages
+outils/               musique, kicks, installation, assistant, lecture du jeu, réglages
 tests/                tests Python, lancés aussi sur GitHub
 musique/              ta musique, jamais en ligne
 ```
@@ -27,6 +28,12 @@ musique/              ta musique, jamais en ligne
 | :--- | :--- | :--- |
 | `teuf_partie` | règles : argent, notoriété, public, police, bilan | non |
 | `teuf_deroule` | les moments de la soirée et les soucis | non |
+| `teuf_histoire` | le chapitre 0 : les étapes, une par une | oui |
+| `teuf_regisseur` | tenir la régie lumière : quand envoyer, l'intensité | non |
+| `teuf_objectif`, `teuf_telephone` | l'objectif affiché et le point sur la carte ; l'infoline | oui |
+| `teuf_reglages` | les réglages du menu, gardés entre deux parties | par VISE |
+| `teuf_textes`, `teuf_langue_en` | la langue choisie, et une traduction par fichier | non |
+| `teuf_jeu`, `teuf_gens` | les appels au jeu dont tout le monde se sert ; les danseurs et l'équipe | oui |
 | `teuf_plan`, `teuf_site` | où va chaque objet | non |
 | `teuf_show` | la conduite lumière, à partir des kicks | non |
 | `teuf_ksam`, `teuf_tekni`, `teuf_regie` | les installations : quels objets, quelles lumières | non |
@@ -38,6 +45,8 @@ musique/              ta musique, jamais en ligne
 | `teuf_modeles` | liste écrite par `teuf.py modeles`, à ne pas modifier à la main | non |
 
 Les modules marqués « non » n'appellent aucune fonction du jeu : ils se testent partout, et une même suite d'actions donne toujours le même résultat.
+
+Pendant l'histoire, `mode.scene` remplace la partie : c'est elle qui donne le moment, coupe le courant et éloigne le son. La partie en cours reste en pause, sans rien perdre.
 
 ## D'un caisson à l'écran
 

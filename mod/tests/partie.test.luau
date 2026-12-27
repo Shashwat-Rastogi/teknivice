@@ -25,8 +25,8 @@ T.test("une première teuf bien placée rapporte argent et notoriété", functio
     local etat, vus = tourner(Partie.poser(Partie.nouvelle(), 0, 0, 160), 300)
     T.equal(vus.saisie, nil)
     local suite, bilan = Partie.finir(etat, "remballe")
-    T.truthy(bilan.sommet > 25 and bilan.sommet < 60, "public " .. bilan.sommet)
-    T.truthy(bilan.gain > 0 and bilan.noto > 2, "gain " .. bilan.gain .. " noto " .. bilan.noto)
+    T.truthy(bilan.sommet >= 12 and bilan.sommet < 30, "public " .. bilan.sommet)
+    T.truthy(bilan.gain > 15 and bilan.noto >= 2, "gain " .. bilan.gain .. " noto " .. bilan.noto)
     T.equal(suite.soiree, nil)
     T.equal(suite.carriere.teufs, 1)
 end)
@@ -68,12 +68,33 @@ T.test("acheter demande de la notoriété, puis des galettes", function()
     local achat = { par = "moi", genre = "acheter" }
     local _, refus = Partie.agir(etat, achat)
     T.truthy(string.find(refus, "notoriété"))
-    etat = Partie.lire({ version = 1, noto = 10, galettes = 50 })
+    etat = Partie.lire({ version = 2, noto = 10, galettes = 50 })
     _, refus = Partie.agir(etat, achat)
     T.truthy(string.find(refus, "galettes"))
-    etat = Partie.agir(Partie.lire({ version = 1, noto = 10, galettes = 500 }), achat)
+    etat = Partie.agir(Partie.lire({ version = 2, noto = 10, galettes = 500 }), achat)
     T.equal(etat.carriere.mur, 2)
-    T.equal(etat.carriere.galettes, 100)
+    T.equal(etat.carriere.galettes, 380)
+end)
+
+T.test("une partie de l'ancienne version garde son matos", function()
+    T.equal(Partie.lire({ version = 1, mur = 2 }).carriere.mur, 4) -- le mur MHB et MT
+    T.equal(Partie.lire({ version = 1, mur = 1 }).carriere.mur, 3)
+end)
+
+T.test("en jouant bien, on change de mur toutes les deux ou trois teufs au début", function()
+    local etat, achats = Partie.nouvelle(), {}
+    for n = 1, 12 do
+        etat = tourner(Partie.poser(etat, n * 1000, 0, 160), 360)
+        etat = Partie.finir(etat, "remballe")
+        etat = tourner(etat, 120)
+        local suite, refus = Partie.agir(etat, { par = "moi", genre = "acheter" })
+        if not refus then
+            etat = suite
+            table.insert(achats, n)
+        end
+    end
+    T.truthy(#achats >= 3, "achats " .. table.concat(achats, " "))
+    T.truthy(achats[1] >= 1 and achats[1] <= 3 and achats[3] <= 9, "achats " .. table.concat(achats, " "))
 end)
 
 T.test("une sauvegarde abîmée est réparée ou refusée", function()
@@ -136,4 +157,13 @@ T.test("une coupure arrête le public et les plaintes", function()
     etat.soiree.suivi = { graine = 1, prochain = 0, genre = "groupe", reste = 45 }
     T.equal(Partie.plaintes(etat.soiree), 0)
     T.truthy(Partie.pas(etat, 1).soiree.public < 30)
+end)
+
+T.test("repérer dit ce que valent les alentours, et si le spot a déjà servi", function()
+    local etat = Partie.poser(Partie.nouvelle(), 0, 0, 80)
+    local pres, grille = Partie.reperer(etat.carriere, 100, 0, 40)
+    T.truthy(string.find(pres, "tout près") and grille)
+    local bon, neuf = Partie.reperer(etat.carriere, 5000, 0, 160)
+    T.truthy(string.find(bon, "Bon coin")); T.equal(neuf, nil)
+    T.truthy(string.find((Partie.reperer(etat.carriere, 5000, 0, nil)), "Loin de tout"))
 end)

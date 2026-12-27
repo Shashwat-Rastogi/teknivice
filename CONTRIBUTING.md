@@ -39,6 +39,16 @@ On choisit d'abord ce qui rend la prochaine version jouable. Pas besoin d'attend
 
 GitHub relance les tests Python tout seul. Les tests des scripts Luau demandent un outil de VISE : ils se lancent à la main.
 
+## Traduire
+
+Les phrases sont écrites en français dans le code, et chaque langue a son fichier : `mod/lib/teuf_langue_en.luau` pour l'anglais.
+
+1. Copie ce fichier en `teuf_langue_xx.luau` et traduis la partie droite de chaque ligne. Garde les `%d`, `%s` et `%.1f`, dans le même ordre.
+2. Ajoute ta langue dans `teuf_textes.luau` (la liste `LANGUES`) et dans `teuf_reglages.luau` (le choix `langue`).
+3. `python -m pytest` te dit s'il manque une phrase.
+
+Une phrase nouvelle ou corrigée dans le code doit l'être aussi dans chaque langue : le même test le rappelle.
+
 ## Le style
 
 - Le code, les commentaires et les textes du jeu sont en français simple. Si tu n'écris pas en français, écris en anglais, on traduira.

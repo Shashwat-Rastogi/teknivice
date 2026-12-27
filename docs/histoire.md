@@ -4,7 +4,9 @@
 
 > **Ce qui est décidé** : le tutoriel chez Ksam Ostranyt, gagner de l'argent, poser de plein de façons, régler sa sono, le camtar et le transport, le bar. **La teuf de Ksam déjà jouable devient le décor du tutoriel**, on la garde telle quelle.
 >
-> **Tout le reste est proposé**, rien n'est encore codé. Dis ce que tu en penses dans une *issue* « Idée ».
+> **Ce qui est codé** : le chapitre 0, à essayer en jeu. Dans le menu : « Histoire : ta première teuf ».
+>
+> **Tout le reste est proposé**. Dis ce que tu en penses dans une *issue* « Idée ».
 
 [Une soirée type](#une-soirée-type) · [Les chapitres](#les-chapitres) · [Gagner sa vie](#gagner-sa-vie) · [Dix façons de poser](#dix-façons-de-poser) · [Régler la sono](#régler-la-sono) · [Les galères](#les-galères) · [Les gens](#les-gens) · [Nos règles](#les-règles-quon-se-donne) · [Questions ouvertes](#questions-ouvertes)
 
@@ -22,7 +24,7 @@ Chaque étape peut se faire à la main ou se confier à quelqu'un de l'équipe. 
 
 ### 0. L'infoline (le tutoriel)
 
-Un message sur ton téléphone, un numéro à appeler, un point sur la carte au dernier moment. Tu roules de nuit, tu te gares, tu finis à pied, au son.
+Ton téléphone sonne, c'est l'infoline : un point sur la carte au dernier moment. Tu roules de nuit, tu te gares, tu finis à pied, au son.
 
 La teuf de Ksam Ostranyt tourne déjà : c'est celle que F5 monte aujourd'hui, avec sa régie façade et sa déco. Tu te balades, puis l'équipe a besoin d'un coup de main, et chaque coup de main t'apprend une chose du jeu :
 
@@ -30,10 +32,12 @@ La teuf de Ksam Ostranyt tourne déjà : c'est celle que F5 monte aujourd'hui, a
 | :--- | :--- |
 | de relancer le groupe qui a calé | les soucis et leur délai |
 | de baisser un peu le son, les voisins ont appelé | le volume, les plaintes, la police |
-| de tenir la régie lumière pendant un morceau | les moments de la soirée |
+| de tenir la régie lumière pendant un morceau | les phrases de 32 temps : la lumière tombe, on compte, on envoie |
 | d'aider à remballer et à ramasser au lever du jour | la fin d'une teuf, le terrain laissé propre |
 
-**Fin du chapitre :** on te laisse deux vieux caissons et un numéro. À toi.
+**Fin du chapitre :** on te laisse deux vieux caissons et un numéro. À toi : ta partie commence avec eux.
+
+Le numéro reste dans ton téléphone : appeler l'infoline est aussi une façon de lancer l'histoire.
 
 ### 1. Ton premier mur
 
@@ -178,8 +182,9 @@ Une bonne galère a **plusieurs sorties**, au moins une drôle, et se voit avant
 | argent, notoriété, police, bilan, sauvegarde | `mod/lib/teuf_partie.luau` |
 | moments de la soirée et soucis | `mod/lib/teuf_deroule.luau` |
 | arriver à pied à une teuf déjà montée | `mod/lib/teuf_trip.luau` |
-| missions et étapes | brique `mission_flow` de VISE |
-| messages, appels, application de téléphone | briques `phone_comms`, `phone_app`, `social_feed` |
+| missions et étapes | `mod/lib/teuf_histoire.luau`, sur la brique `mission_flow` de VISE |
+| messages et appels | `mod/lib/teuf_telephone.luau`, sur `phone_comms` ; pour une application, `phone_app` |
+| objectif, point sur la carte, lumière qui guide | `mod/lib/teuf_objectif.luau` |
 | personnages | brique `npc_director` |
 | camion | brique `vehicle_helpers` ; le chargement reste à inventer |
 | actions à portée de main | brique `prompt_hub` |
@@ -188,7 +193,7 @@ Un chapitre à la fois, jouable du début à la fin, avant de toucher au suivant
 
 ## Questions ouvertes
 
-- Le mode partie actuel commence avec le mur Ksam. Dans l'histoire, ce mur reste celui de Ksam : par quel petit mur commence le joueur ?
+- Le joueur commence avec deux vieux caissons, puis huit, puis vingt-quatre, et le mur de Ksam reste à Ksam. Bonne progression, ou il manque une marche ?
 - Le camtar roule vraiment jusqu'au terrain à chaque teuf, ou seulement la première fois ?
 - On joue Jason ou Lucia, ou quelqu'un du sound ?
 - Les galettes restent à part, ou on peut les changer contre les dollars du jeu ?

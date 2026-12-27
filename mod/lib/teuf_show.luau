@@ -11,6 +11,7 @@ export type Head = { group: string, n: number, count: number, side: number }
 export type Aim = { on: boolean, pan: number, tilt: number, roll: number, tint: number }
 export type Moment = {
     index: number, phase: number, pos: number, scene: string, calm: boolean, drop: boolean, kick: number, phrase: number,
+    doux: boolean?, -- sans flash
 }
 
 local CALM_LEVEL, CALM_SPAN = 3, 4 -- basses sous 3/9 sur 4 temps : c'est une montée ou une pause
@@ -87,6 +88,15 @@ function Show.moment(song: Song, ms: number): Moment
     }
 end
 
+-- Le même moment sans rien qui clignote : les scènes qui sautent deviennent une vague, et la lumière ne bat plus.
+local DOUCES = { calme = true, vague = true, ciel = true }
+function Show.sans_flash(m: Moment): Moment
+    local out = table.clone(m)
+    out.scene = if DOUCES[m.scene] then m.scene else "vague"
+    out.drop, out.kick, out.doux = false, 0.5, true
+    return out
+end
+
 local function spread(h: Head): number -- de -1 à 1 selon la place dans le groupe
     return if h.count > 1 then 2 * (h.n - 1) / (h.count - 1) - 1 else 0
 end
@@ -150,12 +160,15 @@ end
 -- Les stroboscopes : au drop, et sur les 4 derniers temps de chaque série de 32.
 function Show.strobe(m: Moment): boolean
     local last = (m.index - 1) % SCENE_BEATS >= SCENE_BEATS - 4
-    return not m.calm and (m.drop or last) and math.floor(m.phase * 4) % 2 == 0
+    return not m.doux and not m.calm and (m.drop or last) and math.floor(m.phase * 4) % 2 == 0
 end
 
 -- Le mapping : les motifs vont par deux et se répondent d'un temps à l'autre. Une paire par bloc de 8 temps, une couleur
--- par bloc de 16. Il bat sur le kick, et respire dans les pauses.
+-- par bloc de 16. Il bat sur le kick, et respire dans les pauses. Sans flash : un motif par bloc, toujours allumé.
 function Show.mapping(m: Moment, motifs: number, tints: number): (number, number, boolean)
+    if m.doux then
+        return (m.index - 1) // 8 % math.max(1, motifs) + 1, (m.index - 1) // 16 % tints + 1, true
+    end
     local pair = (m.index - 1) // 8 % math.max(1, motifs // 2)
     local motif = math.min(motifs, pair * 2 + (m.index - 1) % 2 + 1)
     local on = if m.calm then math.floor(m.pos) % 4 < 2 elseif m.drop then math.floor(m.phase * 3) % 2 == 0 else m.phase < 0.85
@@ -169,6 +182,9 @@ end
 
 -- L'anneau : une couleur par mesure, il bat sur le kick ; les rayons, un temps sur deux.
 function Show.ring(m: Moment, tints: number): (number, boolean, boolean)
+    if m.doux then
+        return (m.index - 1) // 8 % tints + 1, true, false
+    end
     return (m.index - 1) // 4 % tints + 1, m.calm or m.phase < 0.65, not m.calm and m.index % 2 == 0 and m.phase < 0.5
 end
 

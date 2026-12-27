@@ -6,6 +6,8 @@ local Deroule = require("teuf_deroule")
 local Ksam = require("teuf_ksam")
 local ListMenu = require("list_menu_helpers")
 local Partie = require("teuf_partie")
+local Reglages = require("teuf_reglages")
+local T = require("teuf_textes").t
 local WorldHelpers = require("world_helpers")
 
 local Mode = {}
@@ -23,12 +25,17 @@ local MESSAGES = {
     calme = "Ça se calme, la police s'éloigne",
 }
 
+-- Pendant l'histoire, c'est elle qui décide de tout, pas la partie : le moment, une coupure de courant, l'éloignement du son.
+export type Scene = { moment: Deroule.Moment, coupe: boolean, recul: number }
+
 -- `regler_heure` change l'heure du jeu.
 function Mode.new(say: (title: string, body: string) -> (), regler_heure: ((heure: number) -> ())?): any
     local self = setmetatable({
         say = say, etat = Partie.lire(vise.storage.get("partie")), joue = vise.storage.get("joue") == true,
         attente = 0, depuis = 0, choix = {}, avant = nil, bilan = nil, bilan_reste = 0,
         regler_heure = regler_heure, temps = 0, rang = 0, pluie = false,
+        reglages = Reglages.new(), scene = nil :: Scene?, histoire = nil :: any,
+        menu_posee = false, menu_radio = false,
         mur_libre = if vise.storage.get("mur_libre") == "tekni" then "tekni" else "ksam",
     }, Mode)
     Ksam.tops = if vise.storage.get("tetes") == "t24n" then "t24n" else "tms4"
@@ -37,7 +44,12 @@ function Mode.new(say: (title: string, body: string) -> (), regler_heure: ((heur
 end
 
 function Mode:active(): boolean
-    return self.joue
+    return self.joue and not self.scene
+end
+
+-- La soirée de la partie en cours, s'il y en a une.
+function Mode:soiree(): Partie.Soiree?
+    return if self:active() then self.etat.soiree else nil
 end
 
 function Mode:sauver()
@@ -72,27 +84,40 @@ function Mode:retenir(son: any)
     end
 end
 
--- Quelle installation poser : en partie, celle qu'on possède.
-function Mode:installation(): "ksam" | "tekni"
-    if self.joue then
-        return if self.etat.carriere.mur == 1 then "ksam" else "tekni"
+-- Quelle installation poser : dans l'histoire celle de Ksam, en partie celle qu'on possède.
+function Mode:installation(): "small" | "ksam" | "tekni"
+    if self.scene then
+        return "ksam"
+    elseif self.joue then
+        return if Partie.MURS[self.etat.carriere.mur].tekni then "tekni" else "small"
     end
     return self.mur_libre
 end
 
+-- Combien de caissons au plus pour un petit mur, ou nil s'il n'y a pas de limite.
+function Mode:caissons(): number?
+    return if self:active() then Partie.MURS[self.etat.carriere.mur].caissons else nil
+end
+
 -- Le moment de la soirée. En partie il suit le temps de la partie, sinon le temps depuis que le mur est monté.
 function Mode:moment(): Deroule.Moment
-    local s = self.joue and self.etat.soiree
+    if self.scene then
+        return self.scene.moment
+    end
+    local s = self:soiree()
     return (Deroule.moment((if s then s.temps else self.temps) / Partie.HEURE))
 end
 
 function Mode:souci(): Deroule.Souci?
-    local s = self.joue and self.etat.soiree
+    local s = self:soiree()
     return if s then Deroule.souci(s.suivi.genre) else nil
 end
 
 -- Plus de courant : ni son ni lumière.
 function Mode:coupure(): boolean
+    if self.scene then
+        return self.scene.coupe
+    end
     local souci = self:souci()
     return souci ~= nil and souci.coupe == true
 end
@@ -112,29 +137,30 @@ function Mode:secher()
     end
 end
 
--- Le mur qu'on possède, ou nil en mode libre.
+-- La taille du teknival qu'on possède, ou nil pour l'avoir en entier.
 function Mode:niveau(): number?
-    return if self.joue then self.etat.carriere.mur else nil
+    return if self:active() then Partie.MURS[self.etat.carriere.mur].tekni else nil
 end
 
 function Mode:public(): number
-    local s = self.joue and self.etat.soiree
+    local s = self:soiree()
     return if s then math.floor(s.public) else 0
 end
 
--- De combien de mètres éloigner le son, selon le réglage de volume.
+-- De combien de mètres éloigner le son : la force choisie pour la teuf, plus le réglage de volume du joueur.
 function Mode:recul(portee: number): number
-    local s = self.joue and self.etat.soiree
+    local s = self:soiree()
     if self:coupure() then
         return portee * 1.1 -- hors de portée : silence
     end
-    return math.max(if s then RECUL[s.force] else 0, self:moment().retenue) * portee
+    local force = if self.scene then self.scene.recul elseif s then RECUL[s.force] else 0
+    return (math.max(force, self:moment().retenue) + self.reglages:valeur("volume")) * portee
 end
 
 function Mode:poser(x: number, y: number, route: number?)
     ListMenu.close() -- ses lignes ne valent plus rien
     self.temps, self.rang = 0, 0
-    if not self.joue then
+    if not self:active() then
         return
     end
     self.avant = self.etat
@@ -149,7 +175,7 @@ end
 -- le son parte, ne compte pas : on revient à l'état d'avant.
 function Mode:finir(fin: string)
     self:secher()
-    local s = self.joue and self.etat.soiree
+    local s = self:soiree()
     if not s then
         return
     elseif fin == "annule" or s.temps == 0 then
@@ -171,33 +197,48 @@ local function lignes(self: any, posee: boolean, radio: boolean): { { string } }
     if posee then
         local souci = self:souci()
         if souci then
-            table.insert(out, { souci.choix, "regler" })
+            table.insert(out, { T(souci.choix), "regler" })
         end
-        if self.joue then
-            table.insert(out, { "Baisser le son", "force1" })
-            table.insert(out, { "Son normal", "force2" })
-            table.insert(out, { "Son à fond", "force3" })
+        if self:active() then
+            table.insert(out, { T("Baisser le son"), "force1" })
+            table.insert(out, { T("Son normal"), "force2" })
+            table.insert(out, { T("Son à fond"), "force3" })
         end
         if radio then
-            table.insert(out, { "Changer de station", "station" })
+            table.insert(out, { T("Changer de station"), "station" })
         end
-        table.insert(out, { "Remballer", "remballer" })
+        table.insert(out, { T("Remballer"), "remballer" })
+        table.insert(out, { T("Réglages"), "reglages" })
         return out
     end
     if self.joue then
-        table.insert(out, { "Poser le son ici", "poser" })
+        table.insert(out, { T("Poser le son ici"), "poser" })
+        table.insert(out, { T("Repérer ce terrain"), "reperer" })
+        table.insert(out, { T("Aller sur le grand terrain"), "voyage" })
+        table.insert(out, { T("Acheter le mur suivant"), "acheter" })
+        table.insert(out, { T("Passer en mode libre"), "libre" })
     else
-        table.insert(out, { "Poser le mur Ksam ici", "poser_ksam" })
-        table.insert(out, { "Poser le teknival ici", "poser_tekni" })
+        table.insert(out, { T("Poser le mur Ksam ici"), "poser_ksam" })
+        table.insert(out, { T("Poser le teknival ici"), "poser_tekni" })
+        table.insert(out, { T("Aller sur le grand terrain"), "voyage" })
+        table.insert(out, { if Ksam.tops == "t24n" then T("Mettre les TMS4") else T("Mettre les T24N"), "tetes" })
+        table.insert(out, { if self.etat then T("Reprendre ma partie") else T("Commencer une partie"), "partie" })
     end
-    table.insert(out, { "Aller sur le grand terrain", "voyage" })
-    if self.joue then
-        table.insert(out, { "Acheter le mur suivant", "acheter" })
-        table.insert(out, { if Ksam.tops == "t24n" then "Mettre les TMS4" else "Mettre les T24N", "tetes" })
-        table.insert(out, { "Passer en mode libre", "libre" })
-    else
-        table.insert(out, { if Ksam.tops == "t24n" then "Mettre les TMS4" else "Mettre les T24N", "tetes" })
-        table.insert(out, { if self.etat then "Reprendre ma partie" else "Commencer une partie", "partie" })
+    table.insert(out, { T("Réglages"), "reglages" })
+    return out
+end
+
+-- Toutes les lignes, avec celles de l'histoire : en premier tant qu'elle n'est pas finie, à la fin ensuite.
+local function menu_principal(self: any): { { string } }
+    local h = self.histoire
+    if h and h:active() then
+        return h:lignes()
+    end
+    local out = lignes(self, self.menu_posee, self.menu_radio)
+    if h and not self.menu_posee then
+        for _, l in h:lignes() do
+            table.insert(out, if h:finie() then #out else 1, l)
+        end
     end
     return out
 end
@@ -208,13 +249,23 @@ function Mode:menu(posee: boolean, radio: boolean?)
         ListMenu.close()
         return
     end
-    self.choix = lignes(self, posee, radio == true)
-    self.menu_posee = posee
+    self.menu_posee, self.menu_radio = posee, radio == true
+    self:ouvrir(menu_principal(self), 1)
+end
+
+function Mode:menu_reglages(ligne: number)
+    local choix = self.reglages:lignes()
+    table.insert(choix, { T("Retour"), "retour" })
+    self:ouvrir(choix, ligne)
+end
+
+function Mode:ouvrir(choix: { { string } }, ligne: number)
+    self.choix = choix
     local textes = {}
-    for _, l in self.choix do
+    for _, l in choix do
         table.insert(textes, l[1])
     end
-    local ouvert, raison = ListMenu.open(textes)
+    local ouvert, raison = ListMenu.open(textes, { highlight = ligne })
     if not ouvert then
         vise.log("teuf: menu impossible : " .. tostring(raison))
     end
@@ -235,13 +286,20 @@ function Mode:choisir(choix: string): string?
     local force = tonumber(string.match(choix, "^force(%d)$"))
     if force then
         if self:agir("force", force) then
-            self.say("Pose ta teuf", "Son : " .. Partie.FORCES[force].nom)
+            self.say("Pose ta teuf", Partie.FORCES[force].nom)
         end
     elseif choix == "regler" then
         local souci = self:souci()
         if self:agir("regler") and souci then
             self.say("Pose ta teuf", souci.regle)
         end
+    elseif choix == "reglages" then
+        self:menu_reglages(1)
+    elseif choix == "retour" then
+        self:ouvrir(menu_principal(self), 1)
+    elseif string.match(choix, "^regle_") then
+        self.reglages:changer(string.sub(choix, 7))
+        self:menu_reglages(table.find(self:rangs(), choix) or 1)
     elseif choix == "poser_ksam" or choix == "poser_tekni" then
         self.mur_libre = if choix == "poser_ksam" then "ksam" else "tekni"
         vise.storage.set("mur_libre", self.mur_libre)
@@ -253,11 +311,10 @@ function Mode:choisir(choix: string): string?
     elseif choix == "acheter" then
         if self:agir("acheter") then
             self:sauver()
-            self.say("Pose ta teuf", "Nouveau matos : " .. Partie.MURS[self.etat.carriere.mur].nom)
+            self.say("Nouveau matos", Partie.MURS[self.etat.carriere.mur].nom)
         end
     elseif choix == "partie" then
-        self.etat, self.joue = self.etat or Partie.nouvelle(), true
-        self:sauver()
+        self:commencer()
         self.say("Pose ta teuf", "Ta partie : trouve un champ, loin des voisins")
     elseif choix == "libre" then
         self.joue = false
@@ -267,6 +324,30 @@ function Mode:choisir(choix: string): string?
         return choix
     end
     return nil
+end
+
+-- Dit ce que vaut le terrain. `route` : voir Partie.poser.
+function Mode:reperer(x: number, y: number, route: number?)
+    local avis, grille = Partie.reperer(self.etat.carriere, x, y, route)
+    self.say("Repérage", avis)
+    if grille then
+        self.say("Repérage", grille)
+    end
+end
+
+-- Reprend la partie, ou en commence une.
+function Mode:commencer()
+    self.etat, self.joue = self.etat or Partie.nouvelle(), true
+    self:sauver()
+end
+
+-- Les actions du menu ouvert, dans l'ordre.
+function Mode:rangs(): { string }
+    local out = {}
+    for _, l in self.choix do
+        table.insert(out, l[2])
+    end
+    return out
 end
 
 function Mode:raconter(e: Partie.Evenement)
@@ -328,8 +409,8 @@ function Mode:tick(dt: number, sonne: boolean): string?
             return action
         end
     end
-    if not self.joue then
-        if sonne then
+    if not self:active() then
+        if sonne and not self.scene then
             self:avancer_libre(dt)
         end
         return nil
@@ -354,38 +435,38 @@ local function panneau(textes: { string }, rouge: boolean)
 end
 
 function Mode:draw(posee: boolean)
-    if not self.joue then
+    if not self:active() then
         return
     end
     local c, s, b = self.etat.carriere, self.etat.soiree, self.bilan
     if posee and s then
         local textes = {
-            string.format("%s, %.1f h", self:moment().nom, s.temps / Partie.HEURE),
-            string.format("Public : %d", s.public), string.format("Ambiance : %d %%", s.ambiance),
-            string.format("Voisins et police : %d %%", c.chaleur), string.format("Dons : %d galettes", s.dons),
-            "Son : " .. Partie.FORCES[s.force].nom,
+            string.format("%s, %.1f h", T(self:moment().nom), s.temps / Partie.HEURE),
+            string.format(T("Public : %d"), s.public), string.format(T("Ambiance : %d %%"), s.ambiance),
+            string.format(T("Voisins et police : %d %%"), c.chaleur), string.format(T("Dons : %d galettes"), s.dons),
+            T(Partie.FORCES[s.force].nom),
         }
         if s.ultimatum then
-            table.insert(textes, string.format("BAISSE LE SON : %d s", math.ceil(s.ultimatum)))
+            table.insert(textes, string.format(T("BAISSE LE SON : %d s"), math.ceil(s.ultimatum)))
         end
         local souci = self:souci()
         if souci then
-            table.insert(textes, string.format("Suppr : %s (%d s)", souci.choix, math.ceil(s.suivi.reste)))
+            table.insert(textes, string.format(T("Suppr : %s (%d s)"), T(souci.choix), math.ceil(s.suivi.reste)))
         end
         panneau(textes, s.ultimatum ~= nil or souci ~= nil)
     elseif b and self.bilan_reste > 0 then
         panneau({
-            TITRES[b.fin] or "Bilan", string.format("%d personnes au plus fort, %.1f h", b.sommet, b.heures),
-            string.format("Dons : %d, essence : -%d", b.dons, b.essence), string.format("Casse : -%d, amende : -%d", b.frais, b.amende),
-            string.format("Total : %+d galettes", b.gain), string.format("Notoriété : +%.1f", b.noto),
+            T(TITRES[b.fin] or "Teuf finie"), string.format(T("%d personnes au plus fort, %.1f h"), b.sommet, b.heures),
+            string.format(T("Dons : %d, essence : -%d"), b.dons, b.essence), string.format(T("Casse : -%d, amende : -%d"), b.frais, b.amende),
+            string.format(T("Total : %+d galettes"), b.gain), string.format(T("Notoriété : +%.1f"), b.noto),
         }, b.fin == "saisie")
     elseif ListMenu.is_open() then
         local mur, refus = Partie.prochain_mur(c)
         panneau({
-            "Ma partie", string.format("%d galettes, notoriété %.1f", c.galettes, c.noto),
-            string.format("Police : %d %%", c.chaleur), string.format("%d teufs, record %d personnes", c.teufs, c.record),
-            "Matos : " .. Partie.MURS[c.mur].nom,
-            refus or (if mur then string.format("À vendre : %s, %d galettes", mur.nom, mur.prix) else ""),
+            T("Ma partie"), string.format(T("%d galettes, notoriété %.1f"), c.galettes, c.noto),
+            string.format(T("Police : %d %%"), c.chaleur), string.format(T("%d teufs, record %d personnes"), c.teufs, c.record),
+            string.format(T("Matos : %s"), T(Partie.MURS[c.mur].nom)),
+            refus or (if mur then string.format(T("À vendre : %s, %d galettes"), T(mur.nom), mur.prix) else ""),
         }, false)
     end
 end

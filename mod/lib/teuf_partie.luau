@@ -6,6 +6,7 @@
 -- Chaque fonction rend un nouvel état, sans toucher à celui qu'on lui donne.
 
 local Deroule = require("teuf_deroule")
+local T = require("teuf_textes").t
 
 local Partie = {}
 
@@ -31,19 +32,23 @@ export type Action = { par: string, genre: "force" | "acheter" | "regler", valeu
 -- `quoi` : le genre du souci, ou le nom du moment.
 export type Evenement = { genre: "alerte" | "ultimatum" | "calme" | "saisie" | "moment" | "souci" | "rate", quoi: string? }
 
-export type Mur = { nom: string, prix: number, noto: number, attire: number, essence: number }
+-- `caissons` : un petit mur fait avec les enceintes du jeu. `tekni` : le teknival, plus ou moins complet (voir teuf_site).
+-- Le mur de Ksam Ostranyt n'est pas à vendre : c'est celui de Ksam, on le croise dans l'histoire.
+export type Mur = { nom: string, prix: number, noto: number, attire: number, essence: number, caissons: number?, tekni: number? }
 Partie.MURS = {
-    { nom = "Mur Ksam Ostranyt", prix = 0, noto = 0, attire = 1, essence = 3 },
-    { nom = "Mur MHB et MT", prix = 400, noto = 8, attire = 2, essence = 12 },
-    { nom = "Void et Funktion-One", prix = 1500, noto = 25, attire = 3, essence = 30 },
-    { nom = "Teknival complet", prix = 4000, noto = 50, attire = 4.5, essence = 60 },
+    { nom = "Deux vieux caissons", prix = 0, noto = 0, attire = 0.5, essence = 1, caissons = 2 },
+    { nom = "Huit caissons", prix = 120, noto = 3, attire = 0.7, essence = 2, caissons = 8 },
+    { nom = "Vingt-quatre caissons", prix = 250, noto = 5, attire = 1, essence = 3, caissons = 24 },
+    { nom = "Mur MHB et MT", prix = 400, noto = 8, attire = 2, essence = 12, tekni = 2 },
+    { nom = "Void et Funktion-One", prix = 1500, noto = 25, attire = 3, essence = 30, tekni = 3 },
+    { nom = "Teknival complet", prix = 4000, noto = 50, attire = 4.5, essence = 60, tekni = 4 },
 } :: { Mur }
 
 export type Force = { nom: string, attire: number, bruit: number, ambiance: number }
 Partie.FORCES = {
-    { nom = "bas", attire = 0.6, bruit = 0.25, ambiance = 45 },
-    { nom = "normal", attire = 1, bruit = 1, ambiance = 65 },
-    { nom = "à fond", attire = 1.3, bruit = 2, ambiance = 80 },
+    { nom = "Son bas", attire = 0.6, bruit = 0.25, ambiance = 45 },
+    { nom = "Son normal", attire = 1, bruit = 1, ambiance = 65 },
+    { nom = "Son à fond", attire = 1.3, bruit = 2, ambiance = 80 },
 } :: { Force }
 
 -- Plus la route est proche, plus les gens viennent, et plus les voisins se plaignent.
@@ -53,7 +58,8 @@ local ACCES = {
 }
 local PERDU = { acces = 0.5, voisins = 0.08 } -- aucune route à 300 m
 
-local VERSION = 1
+local VERSION = 2
+local DECALAGE = { [1] = 2 } -- la version 1 n'avait pas les deux petits murs du début
 local DEPART = 100 -- galettes
 local PUBLIC_BASE = 40
 local ARRIVEE = 150 -- secondes pour que le gros du public arrive
@@ -89,9 +95,10 @@ end
 
 -- Relit une sauvegarde sans lui faire confiance. nil : pas de partie, ou une version inconnue.
 function Partie.lire(brut: any): Etat?
-    if type(brut) ~= "table" or brut.version ~= VERSION then
+    if type(brut) ~= "table" or (brut.version ~= VERSION and not DECALAGE[brut.version]) then
         return nil
     end
+    local decalage = DECALAGE[brut.version] or 0
     local spots: { Spot } = {}
     for _, s in if type(brut.spots) == "table" then brut.spots else {} do
         if type(s) == "table" and type(s.x) == "number" and type(s.y) == "number" and #spots < SPOTS_RETENUS then
@@ -101,7 +108,7 @@ function Partie.lire(brut: any): Etat?
     return { carriere = {
         version = VERSION, spots = spots,
         galettes = nombre(brut.galettes, DEPART, 0, LIMITE), noto = nombre(brut.noto, 0, 0, LIMITE),
-        chaleur = nombre(brut.chaleur, 0, 0, 100), mur = math.floor(nombre(brut.mur, 1, 1, #Partie.MURS)),
+        chaleur = nombre(brut.chaleur, 0, 0, 100), mur = math.min(#Partie.MURS, math.floor(nombre(brut.mur, 1, 1, #Partie.MURS)) + decalage),
         teufs = math.floor(nombre(brut.teufs, 0, 0, LIMITE)), record = math.floor(nombre(brut.record, 0, 0, LIMITE)),
     } }
 end
@@ -124,6 +131,15 @@ local function deja_grille(c: Carriere, x: number, y: number): boolean
         end
     end
     return false
+end
+
+-- Ce qu'on devine d'un terrain avant d'y poser : une phrase pour le monde et les voisins, une autre s'il a déjà servi.
+function Partie.reperer(c: Carriere, x: number, y: number, route: number?): (string, string?)
+    local _, voisins = acces(route)
+    local avis = if voisins >= 0.7 then T("La route est tout près : du monde facile, des voisins aussi")
+        elseif voisins >= 0.2 then T("Bon coin : on y vient sans mal, et ça dérange peu")
+        else T("Loin de tout : tranquille, mais peu de gens trouveront")
+    return avis, if deja_grille(c, x, y) then T("T'as déjà posé par ici, les voisins s'en souviennent") else nil
 end
 
 -- `route` : distance de la route la plus proche en mètres, ou nil s'il n'y en a pas.
@@ -238,11 +254,11 @@ end
 function Partie.prochain_mur(c: Carriere): (Mur?, string?)
     local mur = Partie.MURS[c.mur + 1]
     if not mur then
-        return nil, "T'as déjà tout le matos"
+        return nil, T("T'as déjà tout le matos")
     elseif c.noto < mur.noto then
-        return mur, string.format("%s : il faut %d de notoriété", mur.nom, mur.noto)
+        return mur, string.format(T("%s : il faut %d de notoriété"), T(mur.nom), mur.noto)
     elseif c.galettes < mur.prix then
-        return mur, string.format("%s : il faut %d galettes", mur.nom, mur.prix)
+        return mur, string.format(T("%s : il faut %d galettes"), T(mur.nom), mur.prix)
     end
     return mur, nil
 end
@@ -253,19 +269,19 @@ function Partie.agir(etat: Etat, action: Action): (Etat, string?)
     if action.genre == "force" then
         local force = action.valeur
         if not s then
-            return etat, "Le son n'est pas posé"
+            return etat, T("Le son n'est pas posé")
         elseif type(force) ~= "number" or not Partie.FORCES[force] then
-            return etat, "Réglage inconnu"
+            return etat, T("Réglage inconnu")
         end
         return { carriere = c, soiree = avec(s, { force = force }) }, nil
     elseif action.genre == "regler" then
         if not s or not s.suivi.genre then
-            return etat, "Rien à régler"
+            return etat, T("Rien à régler")
         end
         return { carriere = c, soiree = avec(s, { suivi = Deroule.regler(s.suivi, s.temps / Partie.HEURE) }) }, nil
     elseif action.genre == "acheter" then
         if s then
-            return etat, "Remballe d'abord"
+            return etat, T("Remballe d'abord")
         end
         local mur, refus = Partie.prochain_mur(c)
         if refus or not mur then
@@ -273,7 +289,7 @@ function Partie.agir(etat: Etat, action: Action): (Etat, string?)
         end
         return { carriere = avec(c, { mur = c.mur + 1, galettes = c.galettes - mur.prix }) }, nil
     end
-    return etat, "Action inconnue"
+    return etat, T("Action inconnue")
 end
 
 -- `fin` : « remballe », « saisie » ou « abandon » (parti trop loin, les dons restent sur place).
