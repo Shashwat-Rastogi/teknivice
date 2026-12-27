@@ -1,4 +1,5 @@
 local T = require("vise_test")
+local Deroule = require("teuf_deroule")
 local Partie = require("teuf_partie")
 
 -- Fait tourner la soirée seconde par seconde et note le moment de chaque événement.
@@ -151,6 +152,7 @@ T.test("les moments se suivent, du calage au petit matin", function()
         if i % 40 == 0 then T.wait(20) end
     end
     T.equal(table.concat(noms, ", "), "Calage, Ouverture, Ça monte, Plein feu, Petit matin")
+    T.equal(Deroule.MOMENTS[5].heure, 7) -- à 6 h il fait encore nuit noire dans le jeu
 end)
 
 T.test("même graine, même soirée ; un souci ignoré coûte plus qu'un souci réglé", function()

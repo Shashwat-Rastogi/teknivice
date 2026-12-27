@@ -160,7 +160,9 @@ T.test("on ramasse tout, on remballe, et on repart avec deux vieux caissons", fu
     end
     T.equal(histoire.flow:current_state(), "demontage")
     placer(MUR.x, MUR.y + 2); avancer(0.5)
+    local avant = T.log_count("Merci pour le coup de main")
     appuyer()
+    T.equal(T.log_count("Merci pour le coup de main"), avant) -- le SMS suffit, pas de message en double
     T.equal(teuf, nil); T.equal(histoire:active(), false); T.equal(bouton(), nil)
     T.equal(vise.storage.get("histoire").chapitre, 1)
     T.equal(mode:active(), true)

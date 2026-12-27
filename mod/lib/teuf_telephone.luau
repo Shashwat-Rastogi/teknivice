@@ -66,10 +66,13 @@ function Telephone:appel(sens: string, lignes: { Ligne }, manque: string?, fini:
 end
 
 function Telephone:ecrire(texte: string)
-    self.say("Infoline", texte)
     if self.contact then
-        pcall(self.contact.send_text, self.contact, T(texte))
+        local ok, parti = pcall(self.contact.send_text, self.contact, T(texte))
+        if ok and parti then
+            return
+        end
     end
+    self.say("Infoline", texte)
 end
 
 return Telephone

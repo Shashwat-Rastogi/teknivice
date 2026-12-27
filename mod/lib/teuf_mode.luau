@@ -257,6 +257,10 @@ function Mode:menu(posee: boolean, radio: boolean?)
     self:ouvrir(menu_principal(self), 1)
 end
 
+function Mode:menu_ouvert(): boolean
+    return ListMenu.is_open()
+end
+
 function Mode:menu_reglages(ligne: number)
     local choix = self.reglages:lignes()
     table.insert(choix, { T("Retour"), "retour" })

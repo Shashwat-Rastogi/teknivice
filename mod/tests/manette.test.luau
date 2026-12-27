@@ -1,4 +1,5 @@
 local T = require("vise_test")
+local ListMenu = require("list_menu_helpers")
 local Mode = require("teuf_mode")
 local Touches = require("teuf_touches")
 
@@ -68,11 +69,29 @@ T.test("LB + croix droite ouvre le menu du vrai script, croix droite seule ne fa
     T.assert_called("HUD::_OPEN_LIST_MENU_AT_COORDS")
 end)
 
-T.test("l'astuce de la manette ne sort qu'une fois", function()
+local function decouvrir_la_manette()
+    ListMenu.close()
+    T.storage_seed("teuf", {})
+    T.reload("teuf")
     monde()
-    T.pad_axis("LY", 1); T.wait(600)
+end
+
+T.test("l'astuce de la manette ne sort qu'une fois", function()
+    decouvrir_la_manette()
+    T.pad_axis("LY", 1); T.wait(2600)
     T.equal(T.log_count("Le menu à la manette : LB (L1) + croix droite"), 1)
     T.reload("teuf")
-    T.pad_axis("LY", 1); T.wait(600)
-    T.equal(T.log_count("Le menu à la manette"), 1)
+    monde()
+    T.pad_axis("LY", 1); T.wait(2600)
+    T.equal(T.log_count("Le menu à la manette"), 1) -- déjà dite
+    T.pad_axis("LY", 0)
+end)
+
+T.test("pas d'astuce pour qui ouvre le menu tout seul", function()
+    decouvrir_la_manette()
+    local avant = T.log_count("Le menu à la manette")
+    T.pad_hold("LB"); T.wait(50)
+    T.pad_press("DPAD_RIGHT"); T.wait(2600)
+    T.pad_release("LB")
+    T.equal(T.log_count("Le menu à la manette"), avant)
 end)

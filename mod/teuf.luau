@@ -415,7 +415,9 @@ local function new_sound(size: Taille): any
     return Son.new({
         audio = vise.audio, heure = vise.time.clock, tracks = Sons.tracks, beats = Sons.beats, reach = SOUND[size],
         recents = mode:recents(), random = math.random, dire = function(titre)
-            say("Teknivice", titre)
+            if not mode:coupure() then -- sans courant, personne n'entend le morceau
+                say("Teknivice", titre)
+            end
         end,
     })
 end
@@ -609,14 +611,24 @@ local function keys_tick()
     end
 end
 
--- La première fois qu'on joue à la manette, dit comment ouvrir le menu. Une seule fois pour toutes.
+-- La première fois qu'on joue à la manette, dit comment ouvrir le menu. Une seule fois pour toutes,
+-- et pas du tout si le joueur l'a déjà ouvert tout seul.
+local ASTUCE = 2 -- secondes de manette avant de le dire
 local pad_hint = vise.storage.get("astuce_manette") == true
+local pad_since: number? = nil
 local function hint_tick()
     Touches.tick(clock)
-    if not pad_hint and Touches.manette() and Jeu.joueur() then
+    if pad_hint or not Touches.manette() or not Jeu.joueur() then
+        return
+    end
+    pad_since = pad_since or clock
+    local trouve = mode:menu_ouvert()
+    if trouve or clock - (pad_since :: number) > ASTUCE then
         pad_hint = true
         vise.storage.set("astuce_manette", true)
-        say("Teknivice", "Le menu à la manette : {menu}")
+        if not trouve then
+            say("Teknivice", "Le menu à la manette : {menu}")
+        end
     end
 end
 

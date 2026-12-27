@@ -16,7 +16,7 @@ Deroule.MOMENTS = {
     { nom = "Ouverture", debut = 0.5, attire = 0.8, energie = 0.5, fumee = false, retenue = 0.1, genres = { "tribe" }, message = "Premier DJ, les gens arrivent" },
     { nom = "Ça monte", debut = 2, attire = 1, energie = 0.8, fumee = true, retenue = 0, genres = { "tekno" }, message = "La piste se remplit, les lasers partent" },
     { nom = "Plein feu", debut = 4, attire = 1.2, energie = 1, fumee = true, retenue = 0, genres = { "acid" }, libre = 0.25, message = "Plein feu, tout est allumé" },
-    { nom = "Petit matin", debut = 7, attire = 0.8, energie = 0.6, fumee = true, retenue = 0, genres = { "melo", "acid", "tekno" }, heure = 6, jour = true, message = "Le jour se lève, les plus motivés restent" },
+    { nom = "Petit matin", debut = 7, attire = 0.8, energie = 0.6, fumee = true, retenue = 0, genres = { "melo", "acid", "tekno" }, heure = 7, jour = true, message = "Le jour se lève, les plus motivés restent" },
 } :: { Moment }
 
 -- `delai` : secondes pour réagir. Si on ne fait rien : `fuite` (part du public), `morosite` (ambiance), `tension` (voisins et police), `frais` (dollars).
