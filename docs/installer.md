@@ -14,6 +14,17 @@ Installe et essaie d'abord VISE tout seul : sa touche Inser doit ouvrir son menu
 
 Essayé pour l'instant sur une seule machine, sous Linux (CachyOS), avec VISE 1.0.1. Si tu essaies ailleurs, surtout sous Windows, raconte comment ça s'est passé dans une *issue*.
 
+## Le plus simple
+
+1. **Copie une sauvegarde de ta partie.** Le mod n'y touche pas, mais c'est une bonne habitude avec n'importe quel mod.
+2. Télécharge le projet : bouton vert « Code », puis « Download ZIP ». Décompresse-le là où il restera.
+3. Ferme le jeu. Double-clique sur `installer.bat` sous Windows ; sous Linux, lance `./installer.sh`.
+4. Réponds aux questions : le dossier de VISE, celui du jeu, et openrage-cli. Tu peux glisser les dossiers dans la fenêtre.
+
+Il prépare Python à côté du projet, fabrique les modèles 3D et copie le mod. Relance-le quand tu veux, par exemple après une mise à jour : il ne redemande que ce qui manque.
+
+La suite de cette page fait la même chose étape par étape.
+
 ## Pas à pas
 
 1. **Copie une sauvegarde de ta partie.** Le mod n'y touche pas, mais c'est une bonne habitude avec n'importe quel mod.
@@ -42,11 +53,17 @@ Essayé pour l'instant sur une seule machine, sous Linux (CachyOS), avec VISE 1.
 7. Si tu veux : `python teuf.py musique`, voir [musique.md](musique.md).
 8. `python teuf.py installer`, puis lance le jeu.
 
+`python teuf.py` sans rien derrière pose les questions et enchaîne les étapes 3, 5, 6 et 8.
+
 **Les modèles 3D ne se chargent qu'au lancement du jeu.** Sans eux, F5 pose quand même un petit mur fait avec les enceintes de GTA.
 
 ## Enlever le mod
 
 `python teuf.py retirer`. Le jeu n'ayant pas été modifié, il ne reste rien.
+
+## Dans le jeu
+
+**Suppr** ouvre le menu. Commence par « Histoire : ta première teuf », ou pose directement un mur. Dans « Réglages » : les flashs, la force des lumières, le volume, le nombre de personnes et la langue.
 
 ## Si ça coince
 
@@ -56,6 +73,6 @@ Essayé pour l'instant sur une seule machine, sous Linux (CachyOS), avec VISE 1.
 | « Trop en pente » ou « la route » | cherche plus plat, ou plus loin de la route ; **Début** t'emmène sur un terrain qui marche |
 | Un petit mur au lieu du grand | les modèles ne sont pas chargés : relance le jeu |
 | Les lumières sont en avance ou en retard | `SOUND.lead`, en haut de `mod/teuf.luau`, en millisecondes |
-| Le jeu rame | commence par le mur Ksam, le teknival est bien plus lourd |
+| Le jeu rame | menu, « Réglages », « Monde : peu » ; et commence par le mur Ksam, le teknival est bien plus lourd |
 
 Pour une *issue*, joins les lignes du journal qui contiennent `teuf`. Relis-les avant : elles peuvent contenir le nom de tes dossiers.

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Pose ta teuf : une seule commande pour tout.
 
+    python teuf.py              installe le mod en posant les questions une par une
     python teuf.py verifier     ce qui est réglé, ce qui manque
     python teuf.py musique      prépare ta musique (dossier musique/)
     python teuf.py donneurs     sort de ton jeu ce qu'il faut pour les modèles 3D (une seule fois)
@@ -52,10 +53,13 @@ def modeles() -> None:
 def main() -> int:
     sys.stdout.reconfigure(encoding='utf-8')
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('commande', choices=['verifier', 'musique', 'donneurs', 'modeles', 'installer', 'retirer', 'tester', 'apercu'])
+    a.add_argument('commande', nargs='?', default='assistant', choices=['assistant', 'verifier', 'musique', 'donneurs', 'modeles', 'installer', 'retirer', 'tester', 'apercu'])
     a.add_argument('nom', nargs='?', help='avec apercu : le caisson ou le mur voulu')
     lu = a.parse_args()
     commande = lu.commande
+    if commande == 'assistant':
+        import assistant
+        return assistant.lancer(modeles)
     if commande == 'verifier':
         verifier()
     elif commande == 'modeles':
