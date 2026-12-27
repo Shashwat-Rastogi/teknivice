@@ -1,8 +1,8 @@
 # Pose ta teuf
 
-**Pose ton mur, cale le son, fais venir les gens.** Un mod solo et open source pour GTA VI, autour des free parties et des sound systems.
+**Pose ton mur, cale le son, fais venir les gens.** Un mod solo et open source pour GTA VI, autour des free parties et des sound systems. Le but : un vrai mode histoire, où tu pars de rien et tu montes ton sound.
 
-[English version](README.en.md) · [Installer](docs/installer.md) · [Mettre sa musique](docs/musique.md) · [Les caissons](docs/caissons.md) · [Le mode histoire](docs/histoire.md) · [Participer](CONTRIBUTING.md)
+[English version](README.en.md) · [Installer](docs/installer.md) · [Mettre sa musique](docs/musique.md) · [Les caissons](docs/caissons.md) · [Le mode histoire](docs/histoire.md) · [Feuille de route](docs/feuille-de-route.md) · [Boîte à idées](docs/idees.md) · [Participer](CONTRIBUTING.md)
 
 ![Une teuf dans une clairière, la nuit : le mur, la déco mappée, la régie face au mur](docs/images/jeu_ouverture.jpg)
 
@@ -63,7 +63,18 @@ Relance le jeu, va sur un terrain plat, appuie sur **F5**. Le pas à pas est dan
 | Mode histoire : tutoriel, camtar, transport, bar, équipe | [écrit sur le papier](docs/histoire.md), à coder ; son décor, la teuf de Ksam Ostranyt, tourne déjà |
 | Windows | commandes prévues pour, **pas encore essayées** : développé sous Linux |
 
-La suite est dans la [feuille de route](docs/feuille-de-route.md).
+## Où on va
+
+Tu reçois un message, tu trouves ta première teuf, chez Ksam Ostranyt, et tu en ressors avec une envie : poser la tienne. Ensuite, à toi de jouer.
+
+- **Gagner ta vie** : dons, petits boulots, location de sono, livraisons, bar, réparations.
+- **Poser partout** : clairière, hangar, plage, marais, camion-sono, défilé, soirée légale, et un jour le teknival.
+- **Régler ta sono** à l'oreille, en trois boutons ou avec tout le rack.
+- **Acheter ton camtar**, charger, livrer, tomber en panne au pire moment.
+- **Monter une équipe** et te faire une place parmi les autres sounds.
+- **Plus tard, peut-être, à plusieurs** : le mod est solo et local aujourd'hui, [le chemin est long mais il est écrit](docs/multi.md).
+
+Rien de tout ça n'est encore codé, sauf le décor de la première teuf. L'ordre des versions est dans la [feuille de route](docs/feuille-de-route.md), et tes idées sont attendues dans la [boîte à idées](docs/idees.md).
 
 ## Participer
 
@@ -83,7 +94,7 @@ L'idée vient de là. [**Pose ton son**](https://posetonson.com) est un jeu grat
 
 C'est un énorme travail, fait par quelqu'un qui connaît le sujet, et c'est en y jouant qu'est venue l'envie de vivre la même chose dans GTA VI. Le nom « Pose ta teuf » et les « galettes » du mode partie sont des clins d'œil. **Si ce mod te plaît, commence par jouer à [Pose ton son](https://posetonson.com/jeu) et parles-en autour de toi.**
 
-Les deux projets sont séparés : celui-ci n'est pas un produit officiel de Pose ton son, et n'en reprend ni le code, ni les modèles 3D, ni les images.
+Les deux projets sont séparés : celui-ci n'est pas un produit officiel de Pose ton son, et n'en reprend ni le code, ni les modèles 3D, ni les images. Plusieurs chiffres de départ du mode partie (public de base, effet de la notoriété, seuil de saisie) suivent sa [documentation publique](https://posetonson.com/documentation/) ; ils changeront avec nos essais.
 
 ## Mentions
 

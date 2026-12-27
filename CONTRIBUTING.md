@@ -10,9 +10,18 @@ Bienvenue. Tu peux aider sans coder, sans le jeu, et sans être un pro du son. F
 | des soirées au compteur | raconter une galère ou une bonne idée dans une *issue* « Idée » |
 | des morceaux à toi | en proposer sous licence libre, *issue* « Morceau libre » |
 | le jeu | essayer, puis dire ce qui cloche, *issue* « Bug » |
-| envie de coder le mode histoire | lire [le plan](docs/histoire.md) et dire quel morceau tu prends |
+| envie de coder le mode histoire | lire [le plan](docs/histoire.md) et la [feuille de route](docs/feuille-de-route.md), et dire quel morceau tu prends |
 
 Pour un gros changement, ouvre d'abord une *issue*. Ça évite de travailler à deux sur la même chose.
+
+## Ce que devient une idée
+
+1. Tu la racontes dans une *issue* « Idée ». Deux phrases suffisent.
+2. On en parle. Les 👍 comptent, l'envie de quelqu'un de la coder aussi.
+3. Si elle est retenue, elle entre dans la [feuille de route](docs/feuille-de-route.md), et devient une ou plusieurs tâches « help wanted ».
+4. Sinon, elle reste dans la [boîte à idées](docs/idees.md). Une idée refusée aujourd'hui peut revenir.
+
+On choisit d'abord ce qui rend la prochaine version jouable. Pas besoin d'attendre pour proposer.
 
 ## Proposer un changement
 

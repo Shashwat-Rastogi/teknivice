@@ -6,7 +6,7 @@
 
 ![A free party in a clearing at night](docs/images/jeu_ouverture.jpg)
 
-> **Inspired by [Pose ton son](https://posetonson.com)**, a free party game you can play for free in your browser, also in English. This mod would not exist without it: if you like the idea, go play it first. The two projects are separate, and no code, 3D model or image was taken from it.
+> **Inspired by [Pose ton son](https://posetonson.com)**, a free party game you can play for free in your browser, also in English. This mod would not exist without it: if you like the idea, go play it first. The two projects are separate, and no code, 3D model or image was taken from it. Some starting numbers of the career mode follow its public documentation.
 
 > **Early days.** Free mode and the speaker walls run in game. Career mode is coded and tested outside the game, not played yet. Story mode is only a plan.
 
@@ -18,6 +18,12 @@
 - Moving heads, lasers, strobes and projection mapping synced to the kicks.
 - Your own music, or the game's radio if you add none.
 - Career mode: money, reputation, noise complaints, police, walls to buy.
+
+## Where it is going
+
+A real story mode. You get a text, find your first party, and leave wanting to throw your own. Then you earn money, tune your rig by ear, buy a van, run a bar, build a crew and set up in ten different kinds of places. None of this is coded yet, apart from the setting of that first party. Playing with friends is a hope for later: the mod is single-player and local today.
+
+See the [roadmap](docs/feuille-de-route.md), the [story](docs/histoire.md), the [idea box](docs/idees.md) and the [multiplayer notes](docs/multi.md) (in French). Ideas in English are welcome: open an issue.
 
 ## Quick start
 

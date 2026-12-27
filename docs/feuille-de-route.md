@@ -1,28 +1,122 @@
 # Feuille de route
 
-Dans l'ordre. Une étape commence quand la précédente est jouable.
+**Le but :** un vrai mode histoire dans GTA VI, où tu pars de rien, tu gagnes ta vie dans la teuf et tu poses ton son partout, de dix manières différentes. Et plus tard, entre potes.
 
-| Étape | Quoi | État |
-| :--- | :--- | :--- |
-| 1 | Mode libre : murs, DJ, régie, lumières, mapping, fumée | jouable, à peaufiner |
-| 2 | Essayer en jeu le mode partie et la radio du jeu, régler les chiffres | **en cours** |
-| 3 | [Histoire](histoire.md), chapitre 0, le tutoriel : la première teuf, chez Ksam Ostranyt | décor prêt (la teuf actuelle), missions à coder |
-| 4 | Histoire, chapitres 1 et 2 : ton premier mur, le camtar et le transport | à coder |
-| 5 | Histoire, chapitre 3 : le bar | à coder |
-| 6 | Histoire, chapitres 4 et 5 : l'équipe, le teknival | à coder |
-| Plus tard | Jouer à plusieurs, entre potes, avec des rôles | une idée |
+C'est un projet ouvert : l'ordre peut bouger, les idées aussi. Il n'y a **pas de dates**, on avance sur le temps libre.
 
-## Où un coup de main change tout
+- Le scénario : [histoire.md](histoire.md)
+- Le réservoir d'idées, par thème : [idees.md](idees.md)
+- Jouer à plusieurs, plus tard : [multi.md](multi.md)
+- Donner un coup de main : [en bas de cette page](#où-tu-peux-aider)
 
-- **Des caissons** : plans, cotes, photos de face, de dos et de côté. Les Punisher V4 et TMS4 du projet sont mesurés sur photo, les vraies cotes seraient mieux.
-- **Des essais sous Windows** : personne ne l'a encore fait.
-- **De la musique libre** pour un pack prêt à écouter.
-- **Des déco et du mapping** : `modeles/deco.py` n'a qu'un soleil blanc.
-- **Des galères de teuf** vécues, drôles ou pas, pour le mode partie.
-- **Des traductions** : tous les textes sont en français.
+## En un coup d'œil
+
+| Version | Nom | Ce qu'on pourra faire | État |
+| :--- | :--- | :--- | :--- |
+| **0.1** | La teuf tient debout | poser un mur, un DJ, une régie, des lumières, voir la soirée se dérouler | **jouable** |
+| **0.2** | On peaufine | jouer une partie complète, avec une radio du jeu qui marche et un essai sous Windows | en cours |
+| **0.3** | Chez Ksam | vivre sa première teuf : le tutoriel, du message reçu au lever du jour | à coder |
+| **0.4** | Ton premier mur | fonder ton sound, faire des petits boulots, acheter tes caissons, régler ta sono | à coder |
+| **0.5** | Le camtar | acheter un camion, charger, livrer, tomber en panne | à coder |
+| **0.6** | Le bar et l'équipe | tenir un bar, recruter, confier des postes | à coder |
+| **0.7** | Toutes les teufs | poser ailleurs et autrement : hangar, plage, camion-sono, soirée légale... | à coder |
+| **0.8** | Ton mur à toi | composer ton mur caisson par caisson, installer les créations des autres | à prouver |
+| **1.0** | Le teknival | finir l'histoire : plusieurs sounds, plusieurs nuits | à coder |
+| **Après** | Entre potes | poser à plusieurs, chacun son rôle | une envie, [étape par étape](multi.md) |
+
+Une version est finie quand quelqu'un d'autre que son auteur l'a jouée du début à la fin.
+
+## Le détail
+
+### 0.1, La teuf tient debout
+
+- [x] 15 caissons, 6 murs, un teknival
+- [x] un DJ qui enchaîne au kick, une régie façade, un vidéoprojecteur
+- [x] lumières, lasers et mapping calés sur la musique
+- [x] cinq moments, du calage au petit matin
+- [x] chacun met sa musique
+- [x] argent, notoriété, plaintes, police et soucis : codés et testés hors du jeu
+
+### 0.2, On peaufine
+
+- [ ] jouer une partie entière et régler les chiffres
+- [ ] écouter la radio du jeu sortir du mur
+- [ ] un premier essai sous Windows
+- [ ] des réglages simples dans le menu : stroboscopes, force des lumières, volume, nombre de personnes
+- [ ] une installation plus facile, sans ligne de commande si possible
+- [ ] les textes dans des fichiers à part, pour pouvoir traduire
+
+### 0.3, Chez Ksam
+
+- [ ] le message, l'infoline, le point sur la carte
+- [ ] arriver à pied, au son, dans la teuf qui tourne déjà
+- [ ] quatre coups de main qui apprennent le jeu
+- [ ] le lever du jour, le rangement, et deux vieux caissons pour commencer
+
+### 0.4, Ton premier mur
+
+- [ ] le nom, le logo et la couleur de ton sound
+- [ ] un petit mur de départ
+- [ ] les premiers [moyens de gagner de l'argent](histoire.md#gagner-sa-vie)
+- [ ] le magasin et l'occasion : du neuf cher, du vieux à réparer
+- [ ] la [sono à régler](histoire.md#régler-la-sono), en version simple
+- [ ] repérer un terrain avant d'y poser
+
+### 0.5, Le camtar
+
+- [ ] acheter un fourgon d'occasion, puis plus grand
+- [ ] charger : la place et le poids comptent
+- [ ] livrer jusqu'au terrain, décharger, repartir
+- [ ] pannes, embourbement, contrôles
+- [ ] le décorer, dormir dedans
+
+### 0.6, Le bar et l'équipe
+
+- [ ] les courses, le stock, le prix libre
+- [ ] l'eau gratuite, le coin calme, la prévention
+- [ ] recruter DJ, lumières, montage, bar, parking, secours
+- [ ] des personnages avec un caractère, une histoire, de bons et de mauvais jours
+
+### 0.7, Toutes les teufs
+
+- [ ] au moins cinq [façons de poser](histoire.md#dix-façons-de-poser), chacune avec ses règles
+- [ ] la météo et les saisons qui comptent vraiment
+- [ ] les voisins : aller leur parler avant, plutôt que fuir après
+- [ ] les autres sounds : prêter, inviter, se fâcher, se réconcilier
+
+### 0.8, Ton mur à toi
+
+- [ ] un éditeur : empiler ses caissons un par un, enregistrer son mur
+- [ ] des **packs** : un dossier avec un mur, une déco, un terrain, un souci ou une mission, à installer sans toucher au code
+- [ ] un code à partager pour montrer son mur
+
+*À prouver : le jeu limite le nombre d'objets, alors qu'un mur est aujourd'hui un seul modèle.*
+
+### 1.0, Le teknival
+
+- [ ] le dernier chapitre : plusieurs murs, plusieurs nuits, tous ceux que tu as croisés
+- [ ] une suite sans fin après l'histoire
+- [ ] le mod en français et en anglais au moins
+
+## Où tu peux aider
+
+| Tu aimes... | Commence par... |
+| :--- | :--- |
+| raconter | une galère vécue, un personnage, un dialogue : *issue* « Idée » |
+| le son | relire [régler la sono](histoire.md#régler-la-sono), donner des cotes de [caissons](caissons.md) |
+| faire de la musique | un morceau sous [licence libre](musique.md#3-de-la-musique-libre) |
+| dessiner | une déco, un motif de mapping, des affiches, l'écran du camion |
+| tester | la 0.2, surtout sous Windows |
+| coder en Python | les caissons, la déco, l'installation |
+| coder en Luau | les missions, le bar, le camion |
+| coder en C ou C++ | la [recherche pour le multi](multi.md) |
+| les langues | une traduction, dès que les textes sont à part |
+
+Les tâches prêtes à prendre sont dans les [*issues* « help wanted »](https://github.com/mrfrenchbox/pose-ta-teuf/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22). Une idée te plaît ? Mets un 👍 dessus : ça nous aide à choisir.
 
 ## Ce qu'on ne fera pas
 
-- Rien sur les serveurs en ligne de Rockstar. VISE ne le permet pas et ce projet non plus : c'est le meilleur moyen de perdre son compte.
+- Rien sur les serveurs en ligne de Rockstar.
 - Publier de la musique sans licence, ou des fichiers du jeu.
-- Faire payer quoi que ce soit.
+- Faire payer quoi que ce soit : ni le mod, ni un avantage, ni un accès en avance.
+- Recopier [Pose ton son](https://posetonson.com). Il nous a donné l'envie ; à nous de trouver ce que seul GTA permet : marcher dans sa teuf, conduire son camion, vivre la nuit de l'intérieur.
