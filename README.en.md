@@ -39,7 +39,7 @@ python teuf.py            # asks where the game and VISE are, builds the walls, 
 
 No command line? Download the project as a ZIP, unpack it, then double-click `installer.bat` on Windows or run `installer.sh` on Linux. The installer asks its questions in French for now.
 
-The mod itself speaks English: **Delete**, « Réglages », then « Langue ».
+The mod itself speaks English, Italian, Spanish, German, Dutch, Portuguese, Polish and Czech: **Delete**, « Réglages », then « Langue » until yours comes up. All but English are AI translations nobody has proofread yet: corrections are welcome.
 
 Restart the game, find flat ground, press **F5**. **End** packs up, **Delete** opens the menu, **Home** takes you to a party.
 

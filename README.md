@@ -60,7 +60,7 @@ Relance le jeu, va sur un terrain plat, appuie sur **F5**. Le pas à pas est dan
 | Mode libre : mur de Ksam Ostranyt, teknival, DJ, régie, lumières, mapping, fumée | joué en jeu |
 | Histoire, premier chapitre : la teuf de Ksam Ostranyt | codé et testé hors du jeu, à jouer |
 | Mode partie : argent, public, police, soucis, achats | codé et testé hors du jeu, à jouer |
-| Réglages : flashs, lumières, volume, monde, vibrations, français ou anglais | codés et testés hors du jeu |
+| Réglages : flashs, lumières, volume, monde, vibrations, neuf langues (français, anglais, italien, espagnol, allemand, néerlandais, portugais, polonais, tchèque ; sept traduites par une IA, à relire) | codés et testés hors du jeu |
 | Manette | codée et testée hors du jeu, à essayer en jeu |
 | Radio du jeu quand on n'a pas mis de musique | codée et testée hors du jeu, à écouter en jeu |
 | Suite de l'histoire : camtar, transport, bar, équipe | [écrite sur le papier](docs/histoire.md), à coder |

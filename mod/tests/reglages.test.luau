@@ -20,7 +20,7 @@ T.test("chaque réglage fait le tour de ses choix et revient", function()
         repeat
             r:changer(cle); tours += 1
         until r:valeur(cle) == depart or tours > 9
-        T.truthy(tours >= 2 and tours <= 3, cle)
+        T.truthy(tours >= 2 and tours <= (if cle == "langue" then 9 else 3), cle)
     end
 end)
 
@@ -40,8 +40,10 @@ T.test("changer la langue traduit tout de suite, et une phrase inconnue reste en
     r:changer("langue")
     T.equal(Textes.t("Remballer"), "Pack up")
     T.equal(Textes.t("phrase jamais traduite"), "phrase jamais traduite")
-    r:changer("langue")
-    T.equal(Textes.t("Remballer"), "Remballer")
+    for _, attendu in { "Smonta", "Recoger todo", "Abbauen", "Inpakken", "Arrumar", "Spakuj się", "Sbalit", "Remballer" } do
+        r:changer("langue")
+        T.equal(Textes.t("Remballer"), attendu)
+    end
 end)
 
 T.test("sans flash, rien ne change plus de trois fois par seconde", function()

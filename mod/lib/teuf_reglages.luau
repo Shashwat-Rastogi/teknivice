@@ -19,7 +19,16 @@ local CHOIX: { [string]: { defaut: number, choix: { Choix } } } = {
     monde = { defaut = 2, choix = { -- à la teuf suivante
         { nom = "Monde : peu, pour un petit PC", valeur = 0.5 }, { nom = "Monde : normal", valeur = 1 }, { nom = "Monde : beaucoup", valeur = 1.5 } } },
     vibrations = { defaut = 1, choix = { { nom = "Vibrations : oui", valeur = true }, { nom = "Vibrations : non", valeur = false } } },
-    langue = { defaut = 1, choix = { { nom = "Langue : français", valeur = "fr" }, { nom = "Language: English", valeur = "en" } } },
+    langue = { defaut = 1, choix = {
+        { nom = "Langue : français", valeur = "fr" }, { nom = "Language: English", valeur = "en" },
+        { nom = "Lingua: italiano", valeur = "it" },
+        { nom = "Idioma: español", valeur = "es" },
+        { nom = "Sprache: Deutsch", valeur = "de" },
+        { nom = "Taal: Nederlands", valeur = "nl" },
+        { nom = "Língua: português", valeur = "pt" },
+        { nom = "Język: polski", valeur = "pl" },
+        { nom = "Jazyk: čeština", valeur = "cs" },
+    } },
 }
 local ORDRE = { "flashs", "lumieres", "volume", "monde", "vibrations", "langue" }
 

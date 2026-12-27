@@ -33,7 +33,7 @@ musique/              ta musique, jamais en ligne
 | `teuf_objectif`, `teuf_telephone` | l'objectif affiché et le point sur la carte ; l'infoline | oui |
 | `teuf_touches` | clavier ou manette : le raccourci du menu, la touche écrite dans les messages, les vibrations | par VISE |
 | `teuf_reglages` | les réglages du menu, gardés entre deux parties | par VISE |
-| `teuf_textes`, `teuf_langue_en` | la langue choisie, et une traduction par fichier | non |
+| `teuf_textes`, `teuf_langue_xx` | la langue choisie, et une traduction par fichier | non |
 | `teuf_jeu`, `teuf_gens` | les appels au jeu dont tout le monde se sert ; les danseurs et l'équipe | oui |
 | `teuf_plan`, `teuf_site` | où va chaque objet | non |
 | `teuf_show` | la conduite lumière, à partir des kicks | non |

@@ -13,7 +13,7 @@ CHAMPS = {
     'teuf_reglages.luau': 'nom', 'teuf_histoire.luau': 'texte',
 }
 # ce qui ne se traduit pas : noms propres, et la ligne qui change de langue
-TELS_QUELS = {'Ksam Ostranyt', 'Infoline', 'Teknivice', 'Langue : français', 'Language: English', '%s, %.1f h'}
+TELS_QUELS = {'Ksam Ostranyt', 'Infoline', 'Teknivice', 'Langue : français', 'Language: English', 'Lingua: italiano', 'Idioma: español', 'Sprache: Deutsch', 'Taal: Nederlands', 'Língua: português', 'Język: polski', 'Jazyk: čeština', '%s, %.1f h'}
 
 
 def _phrases() -> set[str]:

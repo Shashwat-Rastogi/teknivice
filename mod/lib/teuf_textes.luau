@@ -5,7 +5,11 @@
 
 local Textes = {}
 
-local LANGUES: { [string]: { [string]: string } } = { fr = {}, en = require("teuf_langue_en") }
+local LANGUES: { [string]: { [string]: string } } = {
+    fr = {}, en = require("teuf_langue_en"), it = require("teuf_langue_it"), es = require("teuf_langue_es"),
+    de = require("teuf_langue_de"), nl = require("teuf_langue_nl"), pt = require("teuf_langue_pt"),
+    pl = require("teuf_langue_pl"), cs = require("teuf_langue_cs"),
+}
 
 local langue = LANGUES.fr
 
